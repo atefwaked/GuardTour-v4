@@ -1,24 +1,93 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout/base.html" %}
 
-<head>
+{% block content %}
 
-    <title>{{ APP_NAME }}</title>
+<div class="row g-4">
 
-    <link rel="stylesheet" href="/static/css/style.css">
+    <div class="col-md-3">
 
-</head>
+        <div class="card shadow">
 
-<body>
+            <div class="card-body">
 
-    <div class="page">
+                <h6>Total Guards</h6>
 
-        <h1>{{ APP_NAME }}</h1>
+                <h1>25</h1>
 
-        <p>Version {{ APP_VERSION }}</p>
+            </div>
+
+        </div>
 
     </div>
 
-</body>
+    <div class="col-md-3">
 
-</html>
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h6>Patrols Today</h6>
+
+                <h1>12</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h6>Checkpoints</h6>
+
+                <h1>180</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow">
+
+            <div class="card-body">
+
+                <h6>System Status</h6>
+
+                <h3 class="text-success">
+
+                    Online
+
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow mt-4">
+
+    <div class="card-header">
+
+        Live Map
+
+    </div>
+
+    <div class="card-body">
+
+        <div id="map" style="height:500px;"></div>
+
+    </div>
+
+</div>
+
+{% endblock %}

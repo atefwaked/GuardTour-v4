@@ -1,31 +1,99 @@
-body {
+:root{
 
-    margin: 0;
+    --bg:#f4f6f9;
 
-    background: #0f172a;
+    --card:#ffffff;
 
-    color: white;
+    --primary:#0d6efd;
 
-    font-family: Segoe UI;
+    --text:#1f2937;
 
-}
-
-.page {
-
-    text-align: center;
-
-    margin-top: 150px;
+    --muted:#6b7280;
 
 }
 
-h1 {
+body{
 
-    font-size: 48px;
+    margin:0;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:Segoe UI,Tahoma,sans-serif;
 
 }
 
-p {
+.navbar{
 
-    color: #94a3b8;
+    height:65px;
+
+}
+
+.navbar-brand{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:14px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.card-body h6{
+
+    color:var(--muted);
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+.card-body h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin:0;
+
+}
+
+#map{
+
+    width:100%;
+
+    height:500px;
+
+    border-radius:12px;
+
+}
+
+.btn-outline-light{
+
+    border-radius:8px;
+
+}
+
+.container-fluid{
+
+    padding:25px;
 
 }
