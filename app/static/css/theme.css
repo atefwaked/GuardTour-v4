@@ -1,0 +1,39 @@
+.sidebar {
+
+    width: 250px;
+
+    height: 100vh;
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    overflow: auto;
+
+}
+
+.main {
+
+    margin-left: 250px;
+
+}
+
+.list-group-item {
+
+    padding: 15px 20px;
+
+    font-weight: 500;
+
+}
+
+.list-group-item:hover {
+
+    background: #198754 !important;
+
+    color: white !important;
+
+    transition: .2s;
+
+}
