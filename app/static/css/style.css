@@ -1,0 +1,31 @@
+body {
+
+    margin: 0;
+
+    background: #0f172a;
+
+    color: white;
+
+    font-family: Segoe UI;
+
+}
+
+.page {
+
+    text-align: center;
+
+    margin-top: 150px;
+
+}
+
+h1 {
+
+    font-size: 48px;
+
+}
+
+p {
+
+    color: #94a3b8;
+
+}
