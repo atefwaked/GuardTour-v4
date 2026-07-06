@@ -2,7 +2,10 @@ fastapi
 uvicorn
 jinja2
 python-multipart
-psycopg2-binary
 python-dotenv
-passlib[bcrypt]
 itsdangerous
+
+psycopg2-binary
+SQLAlchemy>=2.0
+alembic
+passlib[bcrypt]
