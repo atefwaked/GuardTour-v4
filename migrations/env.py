@@ -8,6 +8,7 @@ from database.connection import engine
 # Import models
 from models.user import User  # noqa: F401
 
+from models.guard import Guard  # noqa: F401
 config = context.config
 
 if config.config_file_name is not None:
