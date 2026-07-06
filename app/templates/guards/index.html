@@ -1,0 +1,85 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between mb-4">
+
+    <h3>Guards</h3>
+
+    <button class="btn btn-primary">
+
+        Add Guard
+
+    </button>
+
+</div>
+
+<table class="table table-bordered table-hover bg-white">
+
+    <thead>
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Code</th>
+
+        <th>Name</th>
+
+        <th>Mobile</th>
+
+        <th>Company</th>
+
+        <th>Status</th>
+
+    </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% for g in guards %}
+
+    <tr>
+
+        <td>{{ g.id }}</td>
+
+        <td>{{ g.guard_code }}</td>
+
+        <td>{{ g.full_name }}</td>
+
+        <td>{{ g.mobile }}</td>
+
+        <td>{{ g.company }}</td>
+
+        <td>
+
+            {% if g.is_active %}
+
+            <span class="badge bg-success">
+
+                Active
+
+            </span>
+
+            {% else %}
+
+            <span class="badge bg-danger">
+
+                Inactive
+
+            </span>
+
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

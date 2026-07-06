@@ -3,7 +3,7 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from starlette.middleware.sessions import SessionMiddleware
-
+from routes.guards import router as guards_router
 from routes.auth import router as auth_router
 from core.auth import login_required
 from config.settings import SECRET_KEY
@@ -20,7 +20,7 @@ templates = Jinja2Templates(directory="templates")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.include_router(auth_router)
-
+app.include_router(guards_router)
 
 @app.get("/")
 async def dashboard(request: Request):
