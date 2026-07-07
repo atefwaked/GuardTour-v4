@@ -1,4 +1,6 @@
+from sqlalchemy import or_
 from sqlalchemy.orm import Session
+
 from models.company import Company
 
 
@@ -6,11 +8,34 @@ class CompanyService:
 
     @staticmethod
     def get_all(db: Session):
-        return db.query(Company).order_by(Company.id.desc()).all()
+        return (
+            db.query(Company)
+            .order_by(Company.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def search(db: Session, keyword: str):
+        return (
+            db.query(Company)
+            .filter(
+                or_(
+                    Company.company_code.ilike(f"%{keyword}%"),
+                    Company.company_name.ilike(f"%{keyword}%"),
+                    Company.mobile.ilike(f"%{keyword}%"),
+                )
+            )
+            .order_by(Company.id.desc())
+            .all()
+        )
 
     @staticmethod
     def get(db: Session, company_id: int):
-        return db.query(Company).filter(Company.id == company_id).first()
+        return (
+            db.query(Company)
+            .filter(Company.id == company_id)
+            .first()
+        )
 
     @staticmethod
     def create(db: Session, data: dict):
@@ -27,6 +52,7 @@ class CompanyService:
 
         db.commit()
         db.refresh(company)
+
         return company
 
     @staticmethod

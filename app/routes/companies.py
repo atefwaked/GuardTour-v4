@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request, Form
+from fastapi import APIRouter, Request, Form, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
@@ -18,7 +18,6 @@ templates = Jinja2Templates(directory="templates")
 def companies(request: Request):
 
     auth = login_required(request)
-
     if auth:
         return auth
 
@@ -26,13 +25,19 @@ def companies(request: Request):
 
     try:
 
-        companies = CompanyService.get_all(db)
+        keyword = request.query_params.get("search", "").strip()
+
+        if keyword:
+            companies = CompanyService.search(db, keyword)
+        else:
+            companies = CompanyService.get_all(db)
 
         return templates.TemplateResponse(
             "companies/index.html",
             {
                 "request": request,
                 "companies": companies,
+                "search": keyword,
                 "username": request.session["username"],
                 "APP_NAME": "GuardTour Enterprise",
             },
@@ -77,3 +82,36 @@ def create_company(
         "/companies",
         status_code=303,
     )
+
+
+@router.get("/{company_id}")
+def company_details(
+    company_id: int,
+    request: Request,
+):
+
+    auth = login_required(request)
+
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        company = CompanyService.get(db, company_id)
+
+        if not company:
+            raise HTTPException(status_code=404)
+
+        return templates.TemplateResponse(
+            "companies/details.html",
+            {
+                "request": request,
+                "company": company,
+                "username": request.session["username"],
+            },
+        )
+
+    finally:
+        db.close()
