@@ -22,7 +22,7 @@
 
         <div class="card-body">
 
-            <form method="post">
+            <form method="post" enctype="multipart/form-data">
 
                 <div class="row g-3">
 
@@ -32,10 +32,7 @@
                             Guard Code
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="guard_code"
-                            value="{{ guard.guard_code }}"
+                        <input type="text" class="form-control" name="guard_code" value="{{ guard.guard_code }}"
                             required>
 
                     </div>
@@ -46,11 +43,7 @@
                             Full Name
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="full_name"
-                            value="{{ guard.full_name }}"
-                            required>
+                        <input type="text" class="form-control" name="full_name" value="{{ guard.full_name }}" required>
 
                     </div>
 
@@ -60,10 +53,7 @@
                             Mobile
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="mobile"
-                            value="{{ guard.mobile or '' }}">
+                        <input type="text" class="form-control" name="mobile" value="{{ guard.mobile or '' }}">
 
                     </div>
 
@@ -73,20 +63,42 @@
                             Company
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="company"
-                            value="{{ guard.company or '' }}">
+                        <input type="text" class="form-control" name="company" value="{{ guard.company or '' }}">
 
                     </div>
+
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            Guard Photo
+                        </label>
+
+                        <input type="file" class="form-control" name="photo" accept="image/*">
+
+                    </div>
+
+                    {% if guard.photo %}
+
+                    <div class="col-md-12">
+
+                        <label class="form-label">
+                            Current Photo
+                        </label>
+
+                        <br>
+
+                        <img src="/static/uploads/guards/{{ guard.photo }}" class="img-thumbnail"
+                            style="max-width:180px">
+
+                    </div>
+
+                    {% endif %}
 
                 </div>
 
                 <hr>
 
-                <button
-                    type="submit"
-                    class="btn btn-success">
+                <button type="submit" class="btn btn-success">
 
                     <i class="fa-solid fa-floppy-disk"></i>
 
@@ -94,9 +106,7 @@
 
                 </button>
 
-                <a
-                    href="/guards"
-                    class="btn btn-secondary">
+                <a href="/guards" class="btn btn-secondary">
 
                     Cancel
 

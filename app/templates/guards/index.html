@@ -15,10 +15,7 @@
         </p>
     </div>
 
-    <button
-        class="btn btn-success"
-        data-bs-toggle="modal"
-        data-bs-target="#addGuardModal">
+    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#addGuardModal">
 
         <i class="fa-solid fa-user-plus"></i>
         Add Guard
@@ -57,12 +54,8 @@
 
                 <form method="get">
 
-                    <input
-                        type="text"
-                        name="search"
-                        class="form-control"
-                        placeholder="Search by Code, Name or Company..."
-                        value="{{ search }}">
+                    <input type="text" name="search" class="form-control"
+                        placeholder="Search by Code, Name or Company..." value="{{ search }}">
 
                 </form>
 
@@ -93,7 +86,7 @@
             <thead class="table-light">
 
                 <tr>
-
+                    <th width="70">Photo</th>
                     <th>ID</th>
                     <th>Code</th>
                     <th>Name</th>
@@ -108,10 +101,24 @@
 
             <tbody>
 
-            {% for g in guards %}
+                {% for g in guards %}
 
                 <tr>
+                    <td>
 
+                        {% if g.photo %}
+
+                        <img src="/static/uploads/guards/{{ g.photo }}" class="rounded-circle border"
+                            style="width:45px;height:45px;object-fit:cover;">
+
+                        {% else %}
+
+                        <img src="https://ui-avatars.com/api/?name={{ g.full_name }}" class="rounded-circle border"
+                            width="45" height="45">
+
+                        {% endif %}
+
+                    </td>
                     <td>{{ g.id }}</td>
                     <td>{{ g.guard_code }}</td>
                     <td>{{ g.full_name }}</td>
@@ -122,11 +129,11 @@
 
                         {% if g.is_active %}
 
-                            <span class="badge bg-success">Active</span>
+                        <span class="badge bg-success">Active</span>
 
                         {% else %}
 
-                            <span class="badge bg-danger">Inactive</span>
+                        <span class="badge bg-danger">Inactive</span>
 
                         {% endif %}
 
@@ -134,30 +141,21 @@
 
                     <td class="text-nowrap">
 
-                        <a
-                            href="/guards/{{ g.id }}"
-                            class="btn btn-sm btn-dark">
+                        <a href="/guards/{{ g.id }}" class="btn btn-sm btn-dark">
 
                             <i class="fa-solid fa-eye"></i>
 
                         </a>
 
-                        <a
-                            href="/guards/{{ g.id }}/edit"
-                            class="btn btn-sm btn-primary">
+                        <a href="/guards/{{ g.id }}/edit" class="btn btn-sm btn-primary">
 
                             <i class="fa-solid fa-pen"></i>
 
                         </a>
 
-                        <form
-                            method="post"
-                            action="/guards/{{ g.id }}/delete"
-                            style="display:inline;">
+                        <form method="post" action="/guards/{{ g.id }}/delete" style="display:inline;">
 
-                            <button
-                                type="submit"
-                                class="btn btn-sm btn-danger"
+                            <button type="submit" class="btn btn-sm btn-danger"
                                 onclick="return confirm('Delete this guard?');">
 
                                 <i class="fa-solid fa-trash"></i>
@@ -170,7 +168,7 @@
 
                 </tr>
 
-            {% endfor %}
+                {% endfor %}
 
             </tbody>
 

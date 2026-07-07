@@ -2,6 +2,9 @@ from fastapi import APIRouter, Request, Form, Depends, HTTPException
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
+from fastapi import UploadFile, File
+import os
+import uuid
 
 from core.auth import login_required
 from database.connection import SessionLocal, get_db
@@ -145,8 +148,6 @@ def edit_guard_page(
 
     finally:
         db.close()
-
-
 @router.post("/{guard_id}/edit")
 def edit_guard(
     guard_id: int,
@@ -154,6 +155,7 @@ def edit_guard(
     full_name: str = Form(...),
     mobile: str = Form(""),
     company: str = Form(""),
+    photo: UploadFile | None = File(None),
 ):
 
     db = SessionLocal()
@@ -164,6 +166,23 @@ def edit_guard(
 
         if not guard:
             raise HTTPException(status_code=404)
+
+        photo_name = guard.photo
+
+        if photo and photo.filename:
+
+            os.makedirs("static/uploads/guards", exist_ok=True)
+
+            ext = photo.filename.rsplit(".", 1)[-1]
+
+            photo_name = f"{uuid.uuid4()}.{ext}"
+
+            with open(
+                f"static/uploads/guards/{photo_name}",
+                "wb",
+            ) as buffer:
+
+                buffer.write(photo.file.read())
 
         GuardService.update(
             db,
@@ -173,38 +192,14 @@ def edit_guard(
                 "full_name": full_name,
                 "mobile": mobile,
                 "company": company,
+                "photo": photo_name,
             },
         )
 
     finally:
         db.close()
 
-    return RedirectResponse("/guards", status_code=303)
-
-
-@router.post("/{guard_id}/delete")
-def delete_guard(
-    guard_id: int,
-    request: Request,
-):
-
-    auth = login_required(request)
-
-    if auth:
-        return auth
-
-    db = SessionLocal()
-
-    try:
-
-        guard = GuardService.get(db, guard_id)
-
-        if not guard:
-            raise HTTPException(status_code=404)
-
-        GuardService.delete(db, guard)
-
-    finally:
-        db.close()
-
-    return RedirectResponse("/guards", status_code=303)
+    return RedirectResponse(
+        "/guards",
+        status_code=303,
+    )
