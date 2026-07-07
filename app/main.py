@@ -7,9 +7,15 @@ from routes.guards import router as guards_router
 from routes.auth import router as auth_router
 from core.auth import login_required
 from config.settings import SECRET_KEY
+from routes.companies import router as companies_router
+from database.base import Base
+from database.connection import engine
+
+from models.guard import Guard
+from models.company import Company
 
 app = FastAPI(title="GuardTour Enterprise V4")
-
+Base.metadata.create_all(bind=engine)
 app.add_middleware(
     SessionMiddleware,
     secret_key=SECRET_KEY,
@@ -21,7 +27,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.include_router(auth_router)
 app.include_router(guards_router)
-
+app.include_router(companies_router)
 @app.get("/")
 async def dashboard(request: Request):
 
