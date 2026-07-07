@@ -52,3 +52,29 @@ class GuardService:
         db.delete(guard)
 
         db.commit()
+    @staticmethod
+    def search(db: Session, keyword: str):
+
+        return (
+            db.query(Guard)
+            .filter(
+                (Guard.guard_code.ilike(f"%{keyword}%")) |
+                (Guard.full_name.ilike(f"%{keyword}%")) |
+                (Guard.company.ilike(f"%{keyword}%"))
+            )
+            .order_by(Guard.id.desc())
+            .all()
+        )    @staticmethod
+    def search(db: Session, keyword: str):
+
+        return (
+            db.query(Guard)
+            .filter(
+                (Guard.guard_code.ilike(f"%{keyword}%")) |
+                (Guard.full_name.ilike(f"%{keyword}%")) |
+                (Guard.company.ilike(f"%{keyword}%"))
+            )
+            .order_by(Guard.id.desc())
+            .all()
+        )
+    

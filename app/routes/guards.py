@@ -1,8 +1,11 @@
-from fastapi import APIRouter, Request
-from fastapi.templating import Jinja2Templates
-from fastapi import Form
+from fastapi import APIRouter, Request, Form, Depends, HTTPException
 from fastapi.responses import RedirectResponse
-from database.connection import SessionLocal
+from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
+
+from core.auth import login_required
+from database.connection import SessionLocal, get_db
+from models.guard import Guard
 from services.guard_service import GuardService
 
 router = APIRouter(prefix="/guards", tags=["Guards"])
@@ -13,17 +16,28 @@ templates = Jinja2Templates(directory="templates")
 @router.get("")
 def guards(request: Request):
 
+    auth = login_required(request)
+
+    if auth:
+        return auth
+
     db = SessionLocal()
 
     try:
 
-        guards = GuardService.get_all(db)
+        keyword = request.query_params.get("search", "").strip()
+
+        if keyword:
+            guards = GuardService.search(db, keyword)
+        else:
+            guards = GuardService.get_all(db)
 
         return templates.TemplateResponse(
             "guards/index.html",
             {
                 "request": request,
                 "guards": guards,
+                "search": keyword,
                 "username": request.session["username"],
                 "APP_NAME": "GuardTour Enterprise",
             },
@@ -32,14 +46,13 @@ def guards(request: Request):
     finally:
         db.close()
 
+
 @router.post("/create")
 def create_guard(
-
     guard_code: str = Form(...),
     full_name: str = Form(...),
     mobile: str = Form(""),
     company: str = Form(""),
-
 ):
 
     db = SessionLocal()
@@ -69,10 +82,129 @@ def create_guard(
         )
 
     finally:
-
         db.close()
 
-    return RedirectResponse(
-        "/guards",
-        status_code=303,
+    return RedirectResponse("/guards", status_code=303)
+
+
+@router.get("/{guard_id}")
+def guard_details(
+    guard_id: int,
+    request: Request,
+    db: Session = Depends(get_db),
+):
+
+    auth = login_required(request)
+
+    if auth:
+        return auth
+
+    guard = GuardService.get(db, guard_id)
+
+    if not guard:
+        raise HTTPException(status_code=404)
+
+    return templates.TemplateResponse(
+        "guards/details.html",
+        {
+            "request": request,
+            "guard": guard,
+            "username": request.session["username"],
+        },
     )
+
+
+@router.get("/{guard_id}/edit")
+def edit_guard_page(
+    guard_id: int,
+    request: Request,
+):
+
+    auth = login_required(request)
+
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        guard = GuardService.get(db, guard_id)
+
+        if not guard:
+            raise HTTPException(status_code=404)
+
+        return templates.TemplateResponse(
+            "guards/edit.html",
+            {
+                "request": request,
+                "guard": guard,
+                "username": request.session["username"],
+            },
+        )
+
+    finally:
+        db.close()
+
+
+@router.post("/{guard_id}/edit")
+def edit_guard(
+    guard_id: int,
+    guard_code: str = Form(...),
+    full_name: str = Form(...),
+    mobile: str = Form(""),
+    company: str = Form(""),
+):
+
+    db = SessionLocal()
+
+    try:
+
+        guard = GuardService.get(db, guard_id)
+
+        if not guard:
+            raise HTTPException(status_code=404)
+
+        GuardService.update(
+            db,
+            guard,
+            {
+                "guard_code": guard_code,
+                "full_name": full_name,
+                "mobile": mobile,
+                "company": company,
+            },
+        )
+
+    finally:
+        db.close()
+
+    return RedirectResponse("/guards", status_code=303)
+
+
+@router.post("/{guard_id}/delete")
+def delete_guard(
+    guard_id: int,
+    request: Request,
+):
+
+    auth = login_required(request)
+
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        guard = GuardService.get(db, guard_id)
+
+        if not guard:
+            raise HTTPException(status_code=404)
+
+        GuardService.delete(db, guard)
+
+    finally:
+        db.close()
+
+    return RedirectResponse("/guards", status_code=303)

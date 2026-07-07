@@ -1,33 +1,55 @@
-document.addEventListener("DOMContentLoaded", function () {
+const form = document.getElementById("guardForm");
 
-    new DataTable("#guardsTable", {
+if (form) {
 
-        pageLength: 10,
+    form.addEventListener("submit", async function (e) {
 
-        responsive: true,
+        e.preventDefault();
 
-        language: {
+        const formData = new FormData(form);
 
-            search: "Search:",
+        const response = await fetch("/guards/create", {
 
-            lengthMenu: "Show _MENU_",
+            method: "POST",
 
-            info: "Showing _START_ to _END_ of _TOTAL_",
+            body: formData
 
-            paginate: {
+        });
 
-                first: "First",
+        if (response.ok) {
 
-                last: "Last",
+            Swal.fire({
 
-                next: "Next",
+                icon: "success",
 
-                previous: "Prev"
+                title: "Saved",
 
-            }
+                text: "Guard added successfully",
+
+                timer: 1500,
+
+                showConfirmButton: false
+
+            }).then(() => {
+
+                location.reload();
+
+            });
+
+        } else {
+
+            Swal.fire({
+
+                icon: "error",
+
+                title: "Error",
+
+                text: "Unable to save guard"
+
+            });
 
         }
 
     });
 
-});
+}

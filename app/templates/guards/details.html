@@ -1,0 +1,68 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="page-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+            <i class="fa-solid fa-user-shield text-success"></i>
+            Guard Details
+        </h2>
+
+        <a href="/guards" class="btn btn-secondary">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back
+        </a>
+
+    </div>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th width="250">ID</th>
+            <td>{{ guard.id }}</td>
+        </tr>
+
+        <tr>
+            <th>Guard Code</th>
+            <td>{{ guard.guard_code }}</td>
+        </tr>
+
+        <tr>
+            <th>Full Name</th>
+            <td>{{ guard.full_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Company</th>
+            <td>{{ guard.company }}</td>
+        </tr>
+
+        <tr>
+            <th>Mobile</th>
+            <td>{{ guard.mobile }}</td>
+        </tr>
+
+        <tr>
+            <th>National ID</th>
+            <td>{{ guard.national_id }}</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>
+                {% if guard.is_active %}
+                    <span class="badge bg-success">Active</span>
+                {% else %}
+                    <span class="badge bg-danger">Inactive</span>
+                {% endif %}
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+{% endblock %}
