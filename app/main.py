@@ -13,6 +13,8 @@ from database.connection import engine
 
 from models.guard import Guard
 from models.company import Company
+from models.checkpoint import Checkpoint
+from routes.checkpoints import router as checkpoints_router
 
 app = FastAPI(title="GuardTour Enterprise V4")
 Base.metadata.create_all(bind=engine)
@@ -28,6 +30,8 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 app.include_router(auth_router)
 app.include_router(guards_router)
 app.include_router(companies_router)
+app.include_router(checkpoints_router)
+
 @app.get("/")
 async def dashboard(request: Request):
 

@@ -1,0 +1,132 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2>
+            <i class="fa-solid fa-location-dot text-danger"></i>
+            Checkpoints Management
+        </h2>
+
+        <p class="text-muted">
+            Manage Patrol Checkpoints
+        </p>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <form method="post" action="/checkpoints/create">
+
+            <div class="row g-3">
+
+                <div class="col-md-3">
+
+                    <input
+                        class="form-control"
+                        name="checkpoint_code"
+                        placeholder="Checkpoint Code"
+                        required>
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <input
+                        class="form-control"
+                        name="checkpoint_name"
+                        placeholder="Checkpoint Name"
+                        required>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <input
+                        class="form-control"
+                        name="location"
+                        placeholder="Location">
+
+                </div>
+
+                <div class="col-md-2 d-grid">
+
+                    <button class="btn btn-success">
+
+                        <i class="fa-solid fa-floppy-disk"></i>
+
+                        Save
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm mt-4">
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Code</th>
+                    <th>Name</th>
+                    <th>Location</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for cp in checkpoints %}
+
+                <tr>
+
+                    <td>{{ cp.id }}</td>
+                    <td>{{ cp.checkpoint_code }}</td>
+                    <td>{{ cp.checkpoint_name }}</td>
+                    <td>{{ cp.location }}</td>
+
+                    <td>
+
+                        {% if cp.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-danger">Inactive</span>
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
