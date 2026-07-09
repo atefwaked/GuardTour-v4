@@ -91,6 +91,7 @@
                     <th>Name</th>
                     <th>Location</th>
                     <th>Status</th>
+                    <th width="90">Actions</th>
 
                 </tr>
 
@@ -103,19 +104,68 @@
                 <tr>
 
                     <td>{{ cp.id }}</td>
+
                     <td>{{ cp.checkpoint_code }}</td>
+
                     <td>{{ cp.checkpoint_name }}</td>
+
                     <td>{{ cp.location }}</td>
 
                     <td>
 
                         {% if cp.is_active %}
-                            <span class="badge bg-success">Active</span>
+
+                        <span class="badge bg-success">
+                            Active
+                        </span>
+
                         {% else %}
-                            <span class="badge bg-danger">Inactive</span>
+
+                        <span class="badge bg-danger">
+                            Inactive
+                        </span>
+
                         {% endif %}
 
                     </td>
+
+                    <td class="text-nowrap">
+
+    <a
+        href="/checkpoints/{{ cp.id }}"
+        class="btn btn-sm btn-dark"
+        title="View">
+
+        <i class="fa-solid fa-eye"></i>
+
+    </a>
+
+    <a
+        href="/checkpoints/{{ cp.id }}/edit"
+        class="btn btn-sm btn-primary"
+        title="Edit">
+
+        <i class="fa-solid fa-pen"></i>
+
+    </a>
+
+    <form
+        method="post"
+        action="/checkpoints/{{ cp.id }}/delete"
+        style="display:inline;">
+
+        <button
+            type="submit"
+            class="btn btn-sm btn-danger"
+            onclick="return confirm('Delete this checkpoint?');">
+
+            <i class="fa-solid fa-trash"></i>
+
+        </button>
+
+    </form>
+
+</td>
 
                 </tr>
 
