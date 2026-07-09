@@ -15,7 +15,10 @@ from models.guard import Guard
 from models.company import Company
 from models.checkpoint import Checkpoint
 from routes.checkpoints import router as checkpoints_router
+from models.patrol_template import PatrolTemplate
+from models.patrol_template_detail import PatrolTemplateDetail
 
+from routes.patrol_templates import router as patrol_templates_router
 app = FastAPI(title="GuardTour Enterprise V4")
 Base.metadata.create_all(bind=engine)
 app.add_middleware(
@@ -31,7 +34,7 @@ app.include_router(auth_router)
 app.include_router(guards_router)
 app.include_router(companies_router)
 app.include_router(checkpoints_router)
-
+app.include_router(patrol_templates_router)
 @app.get("/")
 async def dashboard(request: Request):
 
