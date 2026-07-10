@@ -1,0 +1,141 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2>
+            <i class="fa-solid fa-person-walking text-primary"></i>
+            Patrol Runs
+        </h2>
+
+        <p class="text-muted">
+            Execute and Monitor Patrols
+        </p>
+    </div>
+
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+        <strong>Start New Patrol</strong>
+    </div>
+
+    <div class="card-body">
+
+        <form method="post" action="/patrol-runs/create">
+
+            <div class="row g-3">
+
+                <div class="col-md-5">
+
+                    <label class="form-label">Patrol</label>
+
+                    <select class="form-select" name="patrol_template_id" required>
+
+                        {% for patrol in patrols %}
+                        <option value="{{ patrol.id }}">
+                            {{ patrol.patrol_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-5">
+
+                    <label class="form-label">Guard</label>
+
+                    <select class="form-select" name="guard_id" required>
+
+                        {% for guard in guards %}
+                        <option value="{{ guard.id }}">
+                            {{ guard.full_name }}
+                        </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2 d-grid">
+
+                    <label class="form-label">&nbsp;</label>
+
+                    <button class="btn btn-success">
+
+                        <i class="fa-solid fa-play"></i>
+
+                        Start
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+        <strong>Patrol Runs</strong>
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Patrol Template</th>
+                    <th>Guard</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for run in runs %}
+
+                <tr>
+
+                    <td>{{ run.id }}</td>
+
+                    <td>{{ run.patrol_template_id }}</td>
+
+                    <td>{{ run.guard_id }}</td>
+
+                    <td>
+
+                        <span class="badge bg-primary">
+                            {{ run.status }}
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

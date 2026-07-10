@@ -1,5 +1,5 @@
 from sqlalchemy import ForeignKey, Integer
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base import Base
 
@@ -31,4 +31,9 @@ class PatrolTemplateDetail(Base):
     expected_minutes: Mapped[int] = mapped_column(
         Integer,
         default=5,
+    )
+
+    checkpoint = relationship(
+        "Checkpoint",
+        lazy="joined",
     )

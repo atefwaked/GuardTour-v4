@@ -19,6 +19,14 @@ class PatrolTemplateDetailService:
         )
 
     @staticmethod
+    def get(db: Session, detail_id: int):
+        return (
+            db.query(PatrolTemplateDetail)
+            .filter(PatrolTemplateDetail.id == detail_id)
+            .first()
+        )
+
+    @staticmethod
     def create(db: Session, data: dict):
 
         item = PatrolTemplateDetail(**data)
@@ -37,3 +45,21 @@ class PatrolTemplateDetailService:
         db.delete(item)
 
         db.commit()
+          
+    def next_sequence(db: Session, patrol_id: int):
+
+        last = (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == patrol_id
+            )
+            .order_by(
+                PatrolTemplateDetail.sequence_no.desc()
+            )
+            .first()
+        )
+
+        if last:
+            return last.sequence_no + 1
+
+        return 1
