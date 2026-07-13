@@ -128,19 +128,69 @@ def add_checkpoint(
 
     try:
 
-        sequence_no = PatrolTemplateDetailService.next_sequence(
-            db,
-            patrol_id,
-        )
-
         PatrolTemplateDetailService.create(
             db,
             {
                 "patrol_template_id": patrol_id,
                 "checkpoint_id": checkpoint_id,
-                "sequence_no": sequence_no,
                 "expected_minutes": 5,
             },
+        )
+
+    finally:
+        db.close()
+
+    return RedirectResponse(
+        url=f"/patrol-templates/{patrol_id}",
+        status_code=303,
+    )
+
+
+@router.post("/details/{detail_id}/move-up")
+def move_up(detail_id: int):
+
+    db = SessionLocal()
+
+    try:
+
+        item = PatrolTemplateDetailService.get(db, detail_id)
+
+        if not item:
+            raise HTTPException(status_code=404)
+
+        patrol_id = item.patrol_template_id
+
+        PatrolTemplateDetailService.move_up(
+            db,
+            detail_id,
+        )
+
+    finally:
+        db.close()
+
+    return RedirectResponse(
+        url=f"/patrol-templates/{patrol_id}",
+        status_code=303,
+    )
+
+
+@router.post("/details/{detail_id}/move-down")
+def move_down(detail_id: int):
+
+    db = SessionLocal()
+
+    try:
+
+        item = PatrolTemplateDetailService.get(db, detail_id)
+
+        if not item:
+            raise HTTPException(status_code=404)
+
+        patrol_id = item.patrol_template_id
+
+        PatrolTemplateDetailService.move_down(
+            db,
+            detail_id,
         )
 
     finally:

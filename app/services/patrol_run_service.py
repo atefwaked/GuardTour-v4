@@ -22,14 +22,37 @@ class PatrolRunService:
         )
 
     @staticmethod
+    def get_running_by_guard(
+        db: Session,
+        guard_id: int,
+    ):
+        return (
+            db.query(PatrolRun)
+            .filter(
+                PatrolRun.guard_id == guard_id,
+                PatrolRun.status == "Running",
+            )
+            .order_by(PatrolRun.id.desc())
+            .first()
+        )
+
+    @staticmethod
     def create(db: Session, data: dict):
+
+        running = PatrolRunService.get_running_by_guard(
+            db,
+            data["guard_id"],
+        )
+
+        if running:
+            raise ValueError(
+                f"Guard #{data['guard_id']} already has a running patrol."
+            )
 
         item = PatrolRun(**data)
 
         db.add(item)
-
         db.commit()
-
         db.refresh(item)
 
         return item

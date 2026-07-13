@@ -41,11 +41,13 @@ def checkpoints(request: Request):
                 "search": keyword,
                 "username": request.session["username"],
                 "APP_NAME": "GuardTour Enterprise",
+                "error": request.query_params.get("error"),
             },
         )
 
     finally:
         db.close()
+
 
 @router.post("/create")
 def create_checkpoint(
@@ -90,9 +92,10 @@ def create_checkpoint(
         db.close()
 
     return RedirectResponse(
-        url="/checkpoints",
+        "/checkpoints",
         status_code=303,
     )
+
 
 @router.get("/{checkpoint_id}")
 def checkpoint_details(
@@ -122,6 +125,7 @@ def checkpoint_details(
                 "APP_NAME": "GuardTour Enterprise",
             },
         )
+
     finally:
         db.close()
 
@@ -208,12 +212,27 @@ def delete_checkpoint(
 
     try:
 
-        checkpoint = CheckpointService.get(db, checkpoint_id)
+        checkpoint = CheckpointService.get(
+            db,
+            checkpoint_id,
+        )
 
         if not checkpoint:
             raise HTTPException(status_code=404)
 
-        CheckpointService.delete(db, checkpoint)
+        try:
+
+            CheckpointService.delete(
+                db,
+                checkpoint,
+            )
+
+        except ValueError:
+
+            return RedirectResponse(
+                "/checkpoints?error=inuse",
+                status_code=303,
+            )
 
     finally:
         db.close()

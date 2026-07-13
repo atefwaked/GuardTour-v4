@@ -101,11 +101,11 @@
                     <th>Patrol Template</th>
                     <th>Guard</th>
                     <th>Status</th>
+                    <th width="120">Actions</th>
 
                 </tr>
 
             </thead>
-
             <tbody>
 
                 {% for run in runs %}
@@ -114,15 +114,35 @@
 
                     <td>{{ run.id }}</td>
 
-                    <td>{{ run.patrol_template_id }}</td>
+                    <td>{{ run.patrol.patrol_name }}</td>
 
-                    <td>{{ run.guard_id }}</td>
+                    <td>{{ run.guard.full_name }}</td>
 
                     <td>
 
+                        {% if run.status == "Running" %}
+                        <span class="badge bg-success">
+                            {{ run.status }}
+                        </span>
+                        {% elif run.status == "Completed" %}
                         <span class="badge bg-primary">
                             {{ run.status }}
                         </span>
+                        {% else %}
+                        <span class="badge bg-secondary">
+                            {{ run.status }}
+                        </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <a href="/patrol-runs/{{ run.id }}" class="btn btn-sm btn-dark">
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </a>
 
                     </td>
 

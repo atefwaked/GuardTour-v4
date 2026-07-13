@@ -10,6 +10,9 @@ from config.settings import SECRET_KEY
 from routes.companies import router as companies_router
 from database.base import Base
 from database.connection import engine
+from models.device import Device
+from routes.devices import router as devices_router
+from routes.live_api import router as live_api_router
 
 from models.guard import Guard
 from models.company import Company
@@ -19,6 +22,9 @@ from models.patrol_template import PatrolTemplate
 from models.patrol_template_detail import PatrolTemplateDetail
 from models.patrol_run import PatrolRun
 from models.patrol_log import PatrolLog
+from routes.mobile import router as mobile_router
+from routes.dashboard import router as dashboard_router
+from routes.device_api import router as device_api_router
 
 from routes.patrol_templates import router as patrol_templates_router
 from routes.patrol_runs import router as patrol_runs_router
@@ -39,22 +45,8 @@ app.include_router(companies_router)
 app.include_router(checkpoints_router)
 app.include_router(patrol_templates_router)
 app.include_router(patrol_runs_router)
-
-
-@app.get("/")
-async def dashboard(request: Request):
-
-    auth = login_required(request)
-
-    if auth:
-        return auth
-
-    return templates.TemplateResponse(
-        "dashboard/index.html",
-        {
-            "request": request,
-            "APP_NAME": "GuardTour Enterprise",
-            "APP_VERSION": "4.0.0-dev",
-            "username": request.session["username"],
-        },
-    )
+app.include_router(mobile_router)
+app.include_router(dashboard_router)
+app.include_router(devices_router)
+app.include_router(device_api_router)
+app.include_router(live_api_router)

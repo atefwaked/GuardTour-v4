@@ -2,6 +2,8 @@ from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
 from models.checkpoint import Checkpoint
+from models.patrol_template_detail import PatrolTemplateDetail
+from models.patrol_log import PatrolLog
 
 
 class CheckpointService:
@@ -40,21 +42,59 @@ class CheckpointService:
     @staticmethod
     def create(db: Session, data: dict):
         checkpoint = Checkpoint(**data)
+
         db.add(checkpoint)
         db.commit()
         db.refresh(checkpoint)
+
         return checkpoint
 
     @staticmethod
     def update(db: Session, checkpoint: Checkpoint, data: dict):
+
         for key, value in data.items():
             setattr(checkpoint, key, value)
 
         db.commit()
         db.refresh(checkpoint)
+
         return checkpoint
 
     @staticmethod
+    def is_used(db: Session, checkpoint_id: int):
+
+        if (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.checkpoint_id == checkpoint_id
+            )
+            .count()
+            > 0
+        ):
+            return True
+
+        if (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.checkpoint_id == checkpoint_id
+            )
+            .count()
+            > 0
+        ):
+            return True
+
+        return False
+
+    @staticmethod
     def delete(db: Session, checkpoint: Checkpoint):
+
+        if CheckpointService.is_used(
+            db,
+            checkpoint.id,
+        ):
+            raise ValueError(
+                "Checkpoint is used by Patrol Templates or Patrol Runs."
+            )
+
         db.delete(checkpoint)
         db.commit()

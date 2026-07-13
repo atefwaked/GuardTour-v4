@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, Integer, String
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database.base import Base
 
@@ -44,3 +44,15 @@ class PatrolRun(Base):
         DateTime,
         default=datetime.utcnow,
     )
+
+    patrol = relationship(
+        "PatrolTemplate",
+        foreign_keys=[patrol_template_id],
+        lazy="joined",
+    )
+
+    guard = relationship(
+        "Guard",
+        foreign_keys=[guard_id],
+        lazy="joined",
+   )

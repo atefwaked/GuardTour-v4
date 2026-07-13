@@ -1,0 +1,218 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2>
+            <i class="fa-solid fa-person-walking text-primary"></i>
+            {{ run.patrol.patrol_name }}
+        </h2>
+
+        <p class="text-muted">
+            Patrol Run #{{ run.id }}
+        </p>
+
+    </div>
+
+    <a href="/patrol-runs" class="btn btn-secondary">
+
+        <i class="fa-solid fa-arrow-left"></i>
+
+        Back
+
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-3">
+
+                <strong>Guard</strong><br>
+
+                {{ run.guard.full_name }}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Status</strong><br>
+
+                {% if run.status == "Completed" %}
+
+                <span class="badge bg-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                    Completed
+                </span>
+
+                {% elif run.status == "Running" %}
+
+                <span class="badge bg-warning text-dark">
+                    <i class="fa-solid fa-person-running"></i>
+                    Running
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-secondary">
+                    {{ run.status }}
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-3">
+
+                <strong>Started</strong><br>
+
+                {{ run.created_at.strftime('%Y-%m-%d %H:%M') }}
+
+            </div>
+
+            <div class="col-md-3">
+                <strong>Progress</strong><br>
+
+                {{ progress }}%
+
+                <br>
+
+                <small class="text-muted">
+                    {{ completed }} / {{ total }} Checkpoints
+                </small>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="progress" style="height:30px;">
+            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                style="width: {{ progress }}%;">
+
+                {{ progress }}%
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+
+        <strong>
+            <i class="fa-solid fa-location-dot text-primary"></i>
+            Patrol Checkpoints
+        </strong>
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th width="80">Seq</th>
+
+                    <th>Checkpoint</th>
+
+                    <th>Status</th>
+
+                    <th>Scan Time</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for log in logs %}
+
+                <tr>
+
+                    <td>{{ log.sequence_no }}</td>
+
+                    <td>{{ log.checkpoint.checkpoint_name }}</td>
+
+                    <td>
+
+                        {% if log.scan_time %}
+
+                        <span class="badge bg-success">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            Completed
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-warning text-dark">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Pending
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if log.scan_time %}
+
+                        {{ log.scan_time.strftime('%Y-%m-%d %H:%M') }}
+
+                        {% else %}
+
+                        -
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+    setInterval(function () {
+
+        location.reload();
+
+    }, 5000);
+
+</script>
+
+{% endblock %}
