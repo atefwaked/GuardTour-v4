@@ -1,0 +1,155 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<div class="container-fluid">
+
+    <div class="row mb-3">
+        <div class="col">
+            <h2>
+                <i class="fa-solid fa-map-location-dot text-primary"></i>
+                Live Tracking
+            </h2>
+            <p class="text-muted">
+                Real-Time Guard Tracking
+            </p>
+        </div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-3">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    <b>Live Guards</b>
+                </div>
+
+                <div id="guardsList"
+                     class="list-group list-group-flush"
+                     style="height:700px;overflow:auto;">
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-9">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body p-0">
+
+                    <div id="map"
+                         style="height:700px;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+const map = L.map("map").setView([30.0444,31.2357],11);
+
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom:19,
+        attribution:"© OpenStreetMap"
+    }
+).addTo(map);
+
+const markers = {};
+
+async function loadLive(){
+
+    const response = await fetch("/api/live/dashboard");
+    const data = await response.json();
+
+    const list = document.getElementById("guardsList");
+
+    list.innerHTML="";
+
+    data.devices.forEach(device=>{
+
+        const row=document.createElement("a");
+
+        row.className="list-group-item list-group-item-action";
+
+        row.innerHTML=`
+            <b>${device.guard ?? "Unknown Guard"}</b><br>
+            <small>${device.device_code}</small>
+        `;
+
+        row.onclick=()=>{
+
+            if(device.latitude!=null && device.longitude!=null){
+
+                map.flyTo(
+                    [device.latitude,device.longitude],
+                    18
+                );
+
+                if(markers[device.device_code]){
+                    markers[device.device_code].openPopup();
+                }
+
+            }
+
+        };
+
+        list.appendChild(row);
+
+        if(device.latitude==null || device.longitude==null)
+            return;
+
+        const popup=`
+            <b>${device.guard ?? "Unknown Guard"}</b><br>
+            Device: ${device.device_code}<br>
+            Battery: ${device.battery}%<br>
+            Status: ${device.online ? "🟢 Online" : "⚪ Offline"}
+        `;
+
+        if(markers[device.device_code]){
+
+            markers[device.device_code]
+                .setLatLng([
+                    device.latitude,
+                    device.longitude
+                ])
+                .setPopupContent(popup);
+
+        }else{
+
+            markers[device.device_code]=L.marker([
+                device.latitude,
+                device.longitude
+            ])
+            .addTo(map)
+            .bindPopup(popup);
+
+        }
+
+    });
+
+}
+
+loadLive();
+
+setInterval(loadLive,2000);
+
+</script>
+
+{% endblock %}
