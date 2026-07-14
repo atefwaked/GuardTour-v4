@@ -1,0 +1,136 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>
+                <i class="fa-solid fa-users text-primary"></i>
+                Users Management
+            </h2>
+
+            <p class="text-muted">
+                Manage System Users
+            </p>
+
+        </div>
+
+        <button class="btn btn-primary">
+
+            <i class="fa-solid fa-plus"></i>
+
+            Add User
+
+        </button>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Username</th>
+
+                        <th>Full Name</th>
+
+                        <th>Email</th>
+
+                        <th>Role</th>
+
+                        <th>Status</th>
+
+                        <th width="150">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td>{{ user.id }}</td>
+
+                        <td>{{ user.username }}</td>
+
+                        <td>{{ user.full_name }}</td>
+
+                        <td>{{ user.email or "-" }}</td>
+
+                        <td>
+
+                            <span class="badge bg-primary">
+
+                                {{ user.role }}
+
+                            </span>
+
+                        </td>
+
+                        <td>
+
+                            {% if user.is_active %}
+
+                            <span class="badge bg-success">
+
+                                Active
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-danger">
+
+                                Disabled
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <button class="btn btn-sm btn-warning">
+
+                                <i class="fa-solid fa-pen"></i>
+
+                            </button>
+
+                            <button class="btn btn-sm btn-danger">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

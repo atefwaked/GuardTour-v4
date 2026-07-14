@@ -8,13 +8,14 @@ from database.connection import engine
 # استيراد جميع الـ Models حتى يراها Alembic
 from models.company import Company
 from models.guard import Guard
+from models.user import User
+from models.alert import Alert
 from models.checkpoint import Checkpoint
 from models.device import Device
 from models.patrol_template import PatrolTemplate
 from models.patrol_template_detail import PatrolTemplateDetail
 from models.patrol_run import PatrolRun
 from models.patrol_log import PatrolLog
-
 config = context.config
 
 if config.config_file_name is not None:
