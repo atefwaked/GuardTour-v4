@@ -1,0 +1,947 @@
+]633;E;for f in $(find app/services -maxdepth 1 -type f -name "*.py" | sort);52cdf445-a2dd-4178-93f7-8583ded2b450]633;C
+==============================
+app/services/alert_service.py
+==============================
+from database.connection import SessionLocal
+from models.alert import Alert
+
+
+def create_alert(
+    alert_type,
+    title,
+    message,
+    severity="Info"
+):
+
+    db = SessionLocal()
+
+    try:
+
+        db.add(
+            Alert(
+                alert_type=alert_type,
+                title=title,
+                message=message,
+                severity=severity,
+            )
+        )
+
+        db.commit()
+
+    finally:
+
+        db.close()
+==============================
+app/services/auth_service.py
+==============================
+
+==============================
+app/services/checkpoint_service.py
+==============================
+from sqlalchemy import or_
+from sqlalchemy.orm import Session
+
+from models.checkpoint import Checkpoint
+from models.patrol_template_detail import PatrolTemplateDetail
+from models.patrol_log import PatrolLog
+
+
+class CheckpointService:
+
+    @staticmethod
+    def get_all(db: Session):
+        return (
+            db.query(Checkpoint)
+            .order_by(Checkpoint.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def search(db: Session, keyword: str):
+        return (
+            db.query(Checkpoint)
+            .filter(
+                or_(
+                    Checkpoint.checkpoint_code.ilike(f"%{keyword}%"),
+                    Checkpoint.checkpoint_name.ilike(f"%{keyword}%"),
+                    Checkpoint.location.ilike(f"%{keyword}%"),
+                )
+            )
+            .order_by(Checkpoint.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, checkpoint_id: int):
+        return (
+            db.query(Checkpoint)
+            .filter(Checkpoint.id == checkpoint_id)
+            .first()
+        )
+
+    @staticmethod
+    def create(db: Session, data: dict):
+        checkpoint = Checkpoint(**data)
+
+        db.add(checkpoint)
+        db.commit()
+        db.refresh(checkpoint)
+
+        return checkpoint
+
+    @staticmethod
+    def update(db: Session, checkpoint: Checkpoint, data: dict):
+
+        for key, value in data.items():
+            setattr(checkpoint, key, value)
+
+        db.commit()
+        db.refresh(checkpoint)
+
+        return checkpoint
+
+    @staticmethod
+    def is_used(db: Session, checkpoint_id: int):
+
+        if (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.checkpoint_id == checkpoint_id
+            )
+            .count()
+            > 0
+        ):
+            return True
+
+        if (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.checkpoint_id == checkpoint_id
+            )
+            .count()
+            > 0
+        ):
+            return True
+
+        return False
+
+    @staticmethod
+    def delete(db: Session, checkpoint: Checkpoint):
+
+        if CheckpointService.is_used(
+            db,
+            checkpoint.id,
+        ):
+            raise ValueError(
+                "Checkpoint is used by Patrol Templates or Patrol Runs."
+            )
+
+        db.delete(checkpoint)
+        db.commit()
+==============================
+app/services/company_service.py
+==============================
+from sqlalchemy import or_
+from sqlalchemy.orm import Session
+
+from models.company import Company
+
+
+class CompanyService:
+
+    @staticmethod
+    def get_all(db: Session):
+        return (
+            db.query(Company)
+            .order_by(Company.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def search(db: Session, keyword: str):
+        return (
+            db.query(Company)
+            .filter(
+                or_(
+                    Company.company_code.ilike(f"%{keyword}%"),
+                    Company.company_name.ilike(f"%{keyword}%"),
+                    Company.mobile.ilike(f"%{keyword}%"),
+                )
+            )
+            .order_by(Company.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, company_id: int):
+        return (
+            db.query(Company)
+            .filter(Company.id == company_id)
+            .first()
+        )
+
+    @staticmethod
+    def create(db: Session, data: dict):
+        company = Company(**data)
+        db.add(company)
+        db.commit()
+        db.refresh(company)
+        return company
+
+    @staticmethod
+    def update(db: Session, company: Company, data: dict):
+        for key, value in data.items():
+            setattr(company, key, value)
+
+        db.commit()
+        db.refresh(company)
+
+        return company
+
+    @staticmethod
+    def delete(db: Session, company: Company):
+        db.delete(company)
+        db.commit()
+==============================
+app/services/device_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from models.device import Device
+
+
+class DeviceService:
+
+    @staticmethod
+    def get_all(db: Session):
+
+        return (
+            db.query(Device)
+            .order_by(Device.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, device_id: int):
+
+        return (
+            db.query(Device)
+            .filter(Device.id == device_id)
+            .first()
+        )
+
+    @staticmethod
+    def create(db: Session, data: dict):
+
+        item = Device(**data)
+
+        db.add(item)
+        db.commit()
+        db.refresh(item)
+
+        return item
+
+    @staticmethod
+    def update(
+        db: Session,
+        device: Device,
+        data: dict,
+    ):
+
+        for key, value in data.items():
+            setattr(device, key, value)
+
+        db.commit()
+        db.refresh(device)
+
+        return device
+
+    @staticmethod
+    def delete(
+        db: Session,
+        device: Device,
+    ):
+
+        db.delete(device)
+        db.commit()
+==============================
+app/services/gps_service.py
+==============================
+from math import radians, sin, cos, sqrt, atan2
+
+
+class GPSService:
+
+    EARTH_RADIUS = 6371000  # meters
+
+    @staticmethod
+    def distance(
+        lat1: float,
+        lon1: float,
+        lat2: float,
+        lon2: float,
+    ) -> float:
+
+        lat1 = radians(lat1)
+        lon1 = radians(lon1)
+        lat2 = radians(lat2)
+        lon2 = radians(lon2)
+
+        dlat = lat2 - lat1
+        dlon = lon2 - lon1
+
+        a = (
+            sin(dlat / 2) ** 2
+            + cos(lat1)
+            * cos(lat2)
+            * sin(dlon / 2) ** 2
+        )
+
+        c = 2 * atan2(
+            sqrt(a),
+            sqrt(1 - a),
+        )
+
+        return GPSService.EARTH_RADIUS * c
+
+    @staticmethod
+    def inside_radius(
+        current_lat,
+        current_lon,
+        checkpoint_lat,
+        checkpoint_lon,
+        radius=20,
+    ):
+
+        if (
+            current_lat is None
+            or current_lon is None
+            or checkpoint_lat is None
+            or checkpoint_lon is None
+        ):
+            return False, None
+
+        distance = GPSService.distance(
+            current_lat,
+            current_lon,
+            checkpoint_lat,
+            checkpoint_lon,
+        )
+
+        return (
+            distance <= radius,
+            round(distance, 2),
+        )
+==============================
+app/services/guard_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from models.guard import Guard
+
+
+class GuardService:
+
+    @staticmethod
+    def get_all(db: Session):
+        return (
+            db.query(Guard)
+            .order_by(Guard.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, guard_id: int):
+        return (
+            db.query(Guard)
+            .filter(Guard.id == guard_id)
+            .first()
+        )
+
+    @staticmethod
+    def create(db: Session, data: dict):
+
+        guard = Guard(**data)
+
+        db.add(guard)
+
+        db.commit()
+
+        db.refresh(guard)
+
+        return guard
+
+    @staticmethod
+    def update(db: Session, guard: Guard, data: dict):
+
+        for key, value in data.items():
+            setattr(guard, key, value)
+
+        db.commit()
+
+        db.refresh(guard)
+
+        return guard
+
+    @staticmethod
+    def delete(db: Session, guard: Guard):
+
+        db.delete(guard)
+
+        db.commit()
+    @staticmethod
+    def search(db: Session, keyword: str):
+
+        return (
+            db.query(Guard)
+            .filter(
+                (Guard.guard_code.ilike(f"%{keyword}%")) |
+                (Guard.full_name.ilike(f"%{keyword}%")) |
+                (Guard.company.ilike(f"%{keyword}%"))
+            )
+            .order_by(Guard.id.desc())
+            .all()
+        )    @staticmethod
+    def search(db: Session, keyword: str):
+
+        return (
+            db.query(Guard)
+            .filter(
+                (Guard.guard_code.ilike(f"%{keyword}%")) |
+                (Guard.full_name.ilike(f"%{keyword}%")) |
+                (Guard.company.ilike(f"%{keyword}%"))
+            )
+            .order_by(Guard.id.desc())
+            .all()
+        )
+    
+==============================
+app/services/patrol_log_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from models.patrol_log import PatrolLog
+
+
+class PatrolLogService:
+
+    @staticmethod
+    def create(db: Session, data: dict):
+
+        item = PatrolLog(**data)
+
+        db.add(item)
+        db.commit()
+        db.refresh(item)
+
+        return item
+
+    @staticmethod
+    def get_by_run(db: Session, run_id: int):
+
+        return (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.patrol_run_id == run_id
+            )
+            .order_by(
+                PatrolLog.sequence_no.asc()
+            )
+            .all()
+        )
+
+    @staticmethod
+    def get_pending(
+        db: Session,
+        patrol_run_id: int,
+        checkpoint_id: int,
+    ):
+
+        return (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.patrol_run_id == patrol_run_id,
+                PatrolLog.checkpoint_id == checkpoint_id,
+                PatrolLog.scan_time.is_(None),
+            )
+            .first()
+        )
+
+    @staticmethod
+    def get_next_pending(
+        db: Session,
+        patrol_run_id: int,
+    ):
+
+        return (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.patrol_run_id == patrol_run_id,
+                PatrolLog.scan_time.is_(None),
+            )
+            .order_by(
+                PatrolLog.sequence_no.asc()
+            )
+            .first()
+        )
+
+    @staticmethod
+    def all_completed(
+        db: Session,
+        patrol_run_id: int,
+    ):
+
+        remaining = (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.patrol_run_id == patrol_run_id,
+                PatrolLog.scan_time.is_(None),
+            )
+            .count()
+        )
+
+        return remaining == 0
+==============================
+app/services/patrol_run_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from models.patrol_run import PatrolRun
+
+
+class PatrolRunService:
+
+    @staticmethod
+    def get_all(db: Session):
+        return (
+            db.query(PatrolRun)
+            .order_by(PatrolRun.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, run_id: int):
+        return (
+            db.query(PatrolRun)
+            .filter(PatrolRun.id == run_id)
+            .first()
+        )
+
+    @staticmethod
+    def get_running_by_guard(
+        db: Session,
+        guard_id: int,
+    ):
+        return (
+            db.query(PatrolRun)
+            .filter(
+                PatrolRun.guard_id == guard_id,
+                PatrolRun.status == "Running",
+            )
+            .order_by(PatrolRun.id.desc())
+            .first()
+        )
+
+    @staticmethod
+    def create(db: Session, data: dict):
+
+        running = PatrolRunService.get_running_by_guard(
+            db,
+            data["guard_id"],
+        )
+
+        if running:
+            raise ValueError(
+                f"Guard #{data['guard_id']} already has a running patrol."
+            )
+
+        item = PatrolRun(**data)
+
+        db.add(item)
+        db.commit()
+        db.refresh(item)
+
+        return item
+==============================
+app/services/patrol_template_detail_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from models.patrol_template_detail import PatrolTemplateDetail
+
+
+class PatrolTemplateDetailService:
+
+    @staticmethod
+    def get_by_patrol(db: Session, patrol_id: int):
+        return (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == patrol_id
+            )
+            .order_by(
+                PatrolTemplateDetail.sequence_no.asc()
+            )
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, detail_id: int):
+        return (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.id == detail_id
+            )
+            .first()
+        )
+
+    @staticmethod
+    def next_sequence(db: Session, patrol_id: int):
+
+        last = (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == patrol_id
+            )
+            .order_by(
+                PatrolTemplateDetail.sequence_no.desc()
+            )
+            .first()
+        )
+
+        if last:
+            return last.sequence_no + 1
+
+        return 1
+
+    @staticmethod
+    def create(db: Session, data: dict):
+
+        exists = (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == data["patrol_template_id"],
+                PatrolTemplateDetail.checkpoint_id == data["checkpoint_id"],
+            )
+            .first()
+        )
+
+        if exists:
+            return exists
+
+        data["sequence_no"] = PatrolTemplateDetailService.next_sequence(
+            db,
+            data["patrol_template_id"],
+        )
+
+        item = PatrolTemplateDetail(**data)
+
+        db.add(item)
+        db.commit()
+        db.refresh(item)
+
+        return item
+
+    @staticmethod
+    def renumber(db: Session, patrol_id: int):
+
+        items = (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == patrol_id
+            )
+            .order_by(
+                PatrolTemplateDetail.sequence_no.asc()
+            )
+            .all()
+        )
+
+        for index, item in enumerate(items, start=1):
+            item.sequence_no = index
+
+        db.commit()
+
+    @staticmethod
+    def move_up(db: Session, detail_id: int):
+
+        item = PatrolTemplateDetailService.get(db, detail_id)
+
+        if not item or item.sequence_no == 1:
+            return
+
+        previous = (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == item.patrol_template_id,
+                PatrolTemplateDetail.sequence_no == item.sequence_no - 1,
+            )
+            .first()
+        )
+
+        if not previous:
+            return
+
+        previous.sequence_no, item.sequence_no = (
+            item.sequence_no,
+            previous.sequence_no,
+        )
+
+        db.commit()
+
+    @staticmethod
+    def move_down(db: Session, detail_id: int):
+
+        item = PatrolTemplateDetailService.get(db, detail_id)
+
+        if not item:
+            return
+
+        next_item = (
+            db.query(PatrolTemplateDetail)
+            .filter(
+                PatrolTemplateDetail.patrol_template_id == item.patrol_template_id,
+                PatrolTemplateDetail.sequence_no == item.sequence_no + 1,
+            )
+            .first()
+        )
+
+        if not next_item:
+            return
+
+        next_item.sequence_no, item.sequence_no = (
+            item.sequence_no,
+            next_item.sequence_no,
+        )
+
+        db.commit()
+
+    @staticmethod
+    def delete(db: Session, item):
+
+        patrol_id = item.patrol_template_id
+
+        db.delete(item)
+
+        db.commit()
+
+        PatrolTemplateDetailService.renumber(
+            db,
+            patrol_id,
+        )
+==============================
+app/services/patrol_template_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from models.patrol_template import PatrolTemplate
+
+
+class PatrolTemplateService:
+
+    @staticmethod
+    def get_all(db: Session):
+        return (
+            db.query(PatrolTemplate)
+            .order_by(PatrolTemplate.id.desc())
+            .all()
+        )
+
+    @staticmethod
+    def get(db: Session, patrol_id: int):
+        return (
+            db.query(PatrolTemplate)
+            .filter(PatrolTemplate.id == patrol_id)
+            .first()
+        )
+
+    @staticmethod
+    def create(db: Session, data: dict):
+        patrol = PatrolTemplate(**data)
+        db.add(patrol)
+        db.commit()
+        db.refresh(patrol)
+        return patrol
+
+    @staticmethod
+    def update(db: Session, patrol: PatrolTemplate, data: dict):
+
+        for key, value in data.items():
+            setattr(patrol, key, value)
+
+        db.commit()
+        db.refresh(patrol)
+
+        return patrol
+
+    @staticmethod
+    def delete(db: Session, patrol: PatrolTemplate):
+
+        db.delete(patrol)
+        db.commit()
+==============================
+app/services/qr_service.py
+==============================
+import os
+import qrcode
+
+
+class QRService:
+
+    @staticmethod
+    def generate(filename: str, data: str):
+
+        os.makedirs(
+            "static/uploads/qrcodes",
+            exist_ok=True,
+        )
+
+        path = f"static/uploads/qrcodes/{filename}.png"
+
+        img = qrcode.make(data)
+
+        img.save(path)
+
+        return f"{filename}.png"
+==============================
+app/services/user_service.py
+==============================
+from sqlalchemy.orm import Session
+
+from core.security import hash_password
+from models.user import User
+from schemas.user import UserCreate, UserUpdate
+
+
+class UserService:
+
+    @staticmethod
+    def get_all(db: Session):
+        return db.query(User).order_by(User.id).all()
+
+    @staticmethod
+    def get_by_id(db: Session, user_id: int):
+        return db.query(User).filter(User.id == user_id).first()
+
+    @staticmethod
+    def get_by_username(db: Session, username: str):
+        return db.query(User).filter(User.username == username).first()
+
+    @staticmethod
+    def create(db: Session, data: UserCreate):
+
+        if UserService.get_by_username(db, data.username):
+            raise ValueError("Username already exists")
+
+        user = User(
+            username=data.username,
+            password_hash=hash_password(data.password),
+            full_name=data.full_name,
+            email=data.email,
+            phone=data.phone,
+            role=data.role,
+            is_active=data.is_active,
+        )
+
+        db.add(user)
+        db.commit()
+        db.refresh(user)
+
+        return user
+
+    @staticmethod
+    def update(db: Session, user_id: int, data: UserUpdate):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return None
+
+        user.full_name = data.full_name
+        user.email = data.email
+        user.phone = data.phone
+        user.role = data.role
+        user.is_active = data.is_active
+
+        db.commit()
+        db.refresh(user)
+
+        return user
+
+    @staticmethod
+    def delete(db: Session, user_id: int):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return False
+
+        db.delete(user)
+        db.commit()
+
+        return True
+
+    @staticmethod
+    def change_password(db: Session, user_id: int, new_password: str):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return False
+
+        user.password_hash = hash_password(new_password)
+
+        db.commit()
+
+        return True
+
+    @staticmethod
+    def enable(db: Session, user_id: int):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return False
+
+        user.is_active = True
+        db.commit()
+
+        return True
+
+    @staticmethod
+    def disable(db: Session, user_id: int):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return False
+
+        user.is_active = False
+        db.commit()
+
+        return True
+    @staticmethod
+    def update(
+        db: Session,
+        user_id: int,
+        full_name: str,
+        email: str | None,
+        phone: str | None,
+        role: str,
+        is_active: bool,
+    ):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return None
+
+        user.full_name = full_name
+        user.email = email
+        user.phone = phone
+        user.role = role
+        user.is_active = is_active
+
+        db.commit()
+        db.refresh(user)
+
+        return user

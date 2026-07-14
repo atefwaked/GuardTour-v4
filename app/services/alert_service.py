@@ -1,29 +1,28 @@
-from database.connection import SessionLocal
+from sqlalchemy.orm import Session
+
 from models.alert import Alert
 
 
-def create_alert(
-    alert_type,
-    title,
-    message,
-    severity="Info"
-):
+class AlertService:
 
-    db = SessionLocal()
+    @staticmethod
+    def create(
+        db: Session,
+        alert_type: str,
+        title: str,
+        message: str,
+        severity: str = "Info",
+    ):
 
-    try:
-
-        db.add(
-            Alert(
-                alert_type=alert_type,
-                title=title,
-                message=message,
-                severity=severity,
-            )
+        alert = Alert(
+            alert_type=alert_type,
+            title=title,
+            message=message,
+            severity=severity,
         )
 
+        db.add(alert)
         db.commit()
+        db.refresh(alert)
 
-    finally:
-
-        db.close()
+        return alert

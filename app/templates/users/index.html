@@ -7,17 +7,16 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
 
         <div>
-
             <h2>
                 <i class="fa-solid fa-users text-primary"></i>
                 Users Management
             </h2>
 
-            <p class="text-muted">
+            <p class="text-muted mb-0">
                 Manage System Users
             </p>
-
         </div>
+
         <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addUserModal">
 
             <i class="fa-solid fa-plus"></i>
@@ -31,105 +30,140 @@
 
         <div class="card-body">
 
-            <table class="table table-hover align-middle">
+            <div class="row mb-3">
 
-                <thead>
+                <div class="col-md-4">
 
-                    <tr>
+                    <input id="searchInput" class="form-control" placeholder="Search user...">
 
-                        <th>ID</th>
+                </div>
 
-                        <th>Username</th>
+            </div>
 
-                        <th>Full Name</th>
+            <div class="table-responsive">
 
-                        <th>Email</th>
+                <table class="table table-hover align-middle">
 
-                        <th>Role</th>
+                    <thead class="table-light">
 
-                        <th>Status</th>
+                        <tr>
 
-                        <th width="150">Actions</th>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Full Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th width="170">Actions</th>
 
-                    </tr>
+                        </tr>
 
-                </thead>
+                    </thead>
 
-                <tbody>
+                    <tbody>
 
-                    {% for user in users %}
+                        {% for user in users %}
 
-                    <tr>
+                        <tr>
 
-                        <td>{{ user.id }}</td>
+                            <td>{{ user.id }}</td>
 
-                        <td>{{ user.username }}</td>
+                            <td>
+                                <strong>{{ user.username }}</strong>
+                            </td>
 
-                        <td>{{ user.full_name }}</td>
+                            <td>{{ user.full_name }}</td>
 
-                        <td>{{ user.email or "-" }}</td>
+                            <td>{{ user.phone or "-" }}</td>
 
-                        <td>
+                            <td>{{ user.email or "-" }}</td>
 
-                            <span class="badge bg-primary">
+                            <td>
 
-                                {{ user.role }}
+                                <span class="badge bg-primary">
 
-                            </span>
+                                    {{ user.role|upper }}
 
-                        </td>
+                                </span>
 
-                        <td>
+                            </td>
 
-                            {% if user.is_active %}
+                            <td>
 
-                            <span class="badge bg-success">
+                                {% if user.is_active %}
 
-                                Active
+                                <span class="badge bg-success">
 
-                            </span>
+                                    Active
 
-                            {% else %}
+                                </span>
 
-                            <span class="badge bg-danger">
+                                {% else %}
 
-                                Disabled
+                                <span class="badge bg-danger">
 
-                            </span>
+                                    Disabled
 
-                            {% endif %}
+                                </span>
 
-                        </td>
+                                {% endif %}
 
-                        <td>
+                            </td>
 
-                            <button class="btn btn-sm btn-warning">
+                            <td>
 
-                                <i class="fa-solid fa-pen"></i>
+                                {% if user.last_login %}
 
-                            </button>
+                                {{ user.last_login.strftime("%Y-%m-%d %H:%M") }}
 
-                            <button class="btn btn-sm btn-danger">
+                                {% else %}
 
-                                <i class="fa-solid fa-trash"></i>
+                                Never
 
-                            </button>
+                                {% endif %}
 
-                        </td>
+                            </td>
 
-                    </tr>
+                            <td>
 
-                    {% endfor %}
+                                <button class="btn btn-warning btn-sm" title="Edit">
 
-                </tbody>
+                                    <i class="fa-solid fa-pen"></i>
 
-            </table>
+                                </button>
+
+                                <button class="btn btn-secondary btn-sm" title="Reset Password">
+
+                                    <i class="fa-solid fa-key"></i>
+
+                                </button>
+
+                                <button class="btn btn-danger btn-sm" title="Delete">
+
+                                    <i class="fa-solid fa-trash"></i>
+
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
     </div>
 
 </div>
+
 <div class="modal fade" id="addUserModal" tabindex="-1">
 
     <div class="modal-dialog modal-lg">
@@ -141,10 +175,12 @@
                 <div class="modal-header">
 
                     <h5 class="modal-title">
+
                         Add New User
+
                     </h5>
 
-                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    <button class="btn-close" type="button" data-bs-dismiss="modal">
                     </button>
 
                 </div>
@@ -155,7 +191,7 @@
 
                         <div class="col-md-6 mb-3">
 
-                            <label>Username</label>
+                            <label class="form-label">Username</label>
 
                             <input name="username" class="form-control" required>
 
@@ -163,7 +199,7 @@
 
                         <div class="col-md-6 mb-3">
 
-                            <label>Password</label>
+                            <label class="form-label">Password</label>
 
                             <input type="password" name="password" class="form-control" required>
 
@@ -171,7 +207,7 @@
 
                         <div class="col-md-6 mb-3">
 
-                            <label>Full Name</label>
+                            <label class="form-label">Full Name</label>
 
                             <input name="full_name" class="form-control" required>
 
@@ -179,7 +215,7 @@
 
                         <div class="col-md-6 mb-3">
 
-                            <label>Email</label>
+                            <label class="form-label">Email</label>
 
                             <input type="email" name="email" class="form-control">
 
@@ -187,7 +223,7 @@
 
                         <div class="col-md-6 mb-3">
 
-                            <label>Phone</label>
+                            <label class="form-label">Phone</label>
 
                             <input name="phone" class="form-control">
 
@@ -195,7 +231,7 @@
 
                         <div class="col-md-6 mb-3">
 
-                            <label>Role</label>
+                            <label class="form-label">Role</label>
 
                             <select name="role" class="form-select">
 
@@ -229,7 +265,7 @@
 
                 <div class="modal-footer">
 
-                    <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">
+                    <button class="btn btn-secondary" type="button" data-bs-dismiss="modal">
 
                         Cancel
 
@@ -252,5 +288,23 @@
     </div>
 
 </div>
+
+<script>
+
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+
+        const value = this.value.toLowerCase();
+
+        document.querySelectorAll("tbody tr").forEach(function (row) {
+
+            row.style.display = row.innerText.toLowerCase().includes(value)
+                ? ""
+                : "none";
+
+        });
+
+    });
+
+</script>
 
 {% endblock %}

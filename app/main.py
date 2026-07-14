@@ -11,8 +11,7 @@ from database.base import Base
 from database.connection import engine
 
 # Import all models so SQLAlchemy registers them
-from models import *
-
+import models
 # Routers
 from routes import routers
 
