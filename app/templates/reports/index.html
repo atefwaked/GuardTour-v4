@@ -1,0 +1,118 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>Patrol Reports</h2>
+
+            <p class="text-muted">
+                Patrol History & Live Status
+            </p>
+
+        </div>
+
+        <div>
+
+            <button class="btn btn-success">
+                <i class="fa-solid fa-file-excel"></i>
+                Excel
+            </button>
+
+            <button class="btn btn-danger">
+                <i class="fa-solid fa-file-pdf"></i>
+                PDF
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+                        <th>Patrol</th>
+                        <th>Guard</th>
+                        <th>Status</th>
+                        <th>Started</th>
+                        <th>Completed</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for run in patrols %}
+
+                    <tr>
+
+                        <td>{{ run.id }}</td>
+
+                        <td>{{ run.patrol.patrol_name }}</td>
+
+                        <td>{{ run.guard.full_name }}</td>
+
+                        <td>
+
+                            {% if run.status=="Running" %}
+
+                                <span class="badge bg-success">
+                                    Running
+                                </span>
+
+                            {% elif run.status=="Completed" %}
+
+                                <span class="badge bg-primary">
+                                    Completed
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-secondary">
+                                    {{ run.status }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {{ run.started_at or "-" }}
+
+                        </td>
+
+                        <td>
+
+                            {{ run.completed_at or "-" }}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

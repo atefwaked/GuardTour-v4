@@ -1,0 +1,144 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>GuardTour Enterprise</h2>
+
+            <p class="text-muted mb-0">
+                Security Patrol Management System
+            </p>
+
+        </div>
+
+        <span class="badge bg-success fs-6">
+            Version {{ version }}
+        </span>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+
+                    <strong>System Information</strong>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th width="40%">Backend</th>
+                            <td>FastAPI</td>
+                        </tr>
+
+                        <tr>
+                            <th>Database</th>
+                            <td>PostgreSQL</td>
+                        </tr>
+
+                        <tr>
+                            <th>Python</th>
+                            <td>{{ python_version }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Version</th>
+                            <td>{{ version }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+
+                    <strong>System Statistics</strong>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-borderless">
+
+                        <tr>
+                            <th width="60%">Guards</th>
+                            <td>{{ guard_count }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Devices</th>
+                            <td>{{ device_count }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Checkpoints</th>
+                            <td>{{ checkpoint_count }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Running Patrols</th>
+                            <td>{{ running_patrols }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <strong>About GuardTour</strong>
+
+        </div>
+
+        <div class="card-body">
+
+            <p>
+
+                GuardTour Enterprise is a professional security patrol
+                management system designed for industrial facilities,
+                factories, commercial buildings and enterprise environments.
+
+            </p>
+
+            <p class="mb-0">
+
+                Features include Live GPS Tracking, Patrol Management,
+                Checkpoints, Reports, Device Management and Real-Time Dashboard.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

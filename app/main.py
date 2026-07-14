@@ -25,6 +25,9 @@ from models.patrol_log import PatrolLog
 from routes.mobile import router as mobile_router
 from routes.dashboard import router as dashboard_router
 from routes.device_api import router as device_api_router
+from routes.reports import router as reports_router
+from routes.settings import router as settings_router
+from routes.about import router as about_router
 
 from routes.patrol_templates import router as patrol_templates_router
 from routes.patrol_runs import router as patrol_runs_router
@@ -50,3 +53,6 @@ app.include_router(dashboard_router)
 app.include_router(devices_router)
 app.include_router(device_api_router)
 app.include_router(live_api_router)
+app.include_router(reports_router)
+app.include_router(settings_router)
+app.include_router(about_router)
