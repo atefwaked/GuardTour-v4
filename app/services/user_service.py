@@ -112,3 +112,29 @@ class UserService:
         db.commit()
 
         return True
+    @staticmethod
+    def update(
+        db: Session,
+        user_id: int,
+        full_name: str,
+        email: str | None,
+        phone: str | None,
+        role: str,
+        is_active: bool,
+    ):
+
+        user = UserService.get_by_id(db, user_id)
+
+        if not user:
+            return None
+
+        user.full_name = full_name
+        user.email = email
+        user.phone = phone
+        user.role = role
+        user.is_active = is_active
+
+        db.commit()
+        db.refresh(user)
+
+        return user

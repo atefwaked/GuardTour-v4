@@ -65,3 +65,36 @@ def create_user(
 
     finally:
         db.close()
+
+
+@router.post("/users/{user_id}/edit")
+def edit_user(
+    user_id: int,
+    full_name: str = Form(...),
+    email: str = Form(""),
+    phone: str = Form(""),
+    role: str = Form(...),
+    is_active: bool = Form(False),
+):
+
+    db = SessionLocal()
+
+    try:
+
+        UserService.update(
+            db=db,
+            user_id=user_id,
+            full_name=full_name,
+            email=email if email else None,
+            phone=phone if phone else None,
+            role=role,
+            is_active=is_active,
+        )
+
+        return RedirectResponse(
+            "/users",
+            status_code=303,
+        )
+
+    finally:
+        db.close()
