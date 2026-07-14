@@ -440,6 +440,15 @@
     ).addTo(map);
 
     const deviceMarkers = {};
+
+    let followGuard = true;
+
+    const guardIcon = L.icon({
+        iconUrl: "/static/images/guard-marker.png",
+        iconSize: [40, 40],
+        iconAnchor: [20, 40],
+        popupAnchor: [0, -35]
+    });
     const checkpointMarkers = {};
     let patrolLines = [];
 
@@ -472,7 +481,6 @@
         `;
 
             if (deviceMarkers[device.device_code]) {
-
                 deviceMarkers[device.device_code]
                     .setLatLng([
                         device.latitude,
@@ -480,16 +488,28 @@
                     ])
                     .setPopupContent(popup);
 
+                if (followGuard) {
+
+                    map.panTo([
+                        device.latitude,
+                        device.longitude
+                    ]);
+
+                }
             } else {
 
                 deviceMarkers[device.device_code] =
-                    L.marker([
-                        device.latitude,
-                        device.longitude
-                    ])
+                    L.marker(
+                        [
+                            device.latitude,
+                            device.longitude
+                        ],
+                        {
+                            icon: guardIcon
+                        }
+                    )
                         .addTo(map)
                         .bindPopup(popup);
-
             }
 
         });

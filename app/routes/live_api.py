@@ -46,7 +46,7 @@ def dashboard_live():
                         if d.last_seen
                         else None
                     ),
-
+                     "guard_id": d.guard_id,
                 }
 
                 for d in devices
@@ -74,6 +74,7 @@ def dashboard_live():
                 {
 
                     "id": run.id,
+                    "guard_id": run.guard_id,
                     "guard": run.guard.full_name,
                     "patrol": run.patrol.patrol_name,
 
