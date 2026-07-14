@@ -1,14 +1,17 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 
-class UserCreate(BaseModel):
+class UserBase(BaseModel):
     username: str
-    password: str
     full_name: str
     email: str | None = None
     phone: str | None = None
     role: str = "viewer"
     is_active: bool = True
+
+
+class UserCreate(UserBase):
+    password: str
 
 
 class UserUpdate(BaseModel):
@@ -19,14 +22,12 @@ class UserUpdate(BaseModel):
     is_active: bool
 
 
-class UserResponse(BaseModel):
-    id: int
-    username: str
-    full_name: str
-    email: str | None = None
-    phone: str | None = None
-    role: str
-    is_active: bool
+class UserPasswordChange(BaseModel):
+    password: str
 
-    class Config:
-        from_attributes = True
+
+class UserResponse(UserBase):
+    id: int
+    last_login: object | None = None
+
+    model_config = ConfigDict(from_attributes=True)

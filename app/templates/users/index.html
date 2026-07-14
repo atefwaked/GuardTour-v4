@@ -127,24 +127,35 @@
                             </td>
 
                             <td>
-
-                                <button class="btn btn-warning btn-sm" title="Edit">
+                                <a href="/users/{{ user.id }}/edit" class="btn btn-warning btn-sm" title="Edit">
 
                                     <i class="fa-solid fa-pen"></i>
 
+                                </a>
+                                <form method="post" action="/users/{{ user.id }}/reset-password" class="d-inline"
+                                    onsubmit="return confirm('Reset password for {{ user.username }}?');">
+
+                                    <button type="submit" class="btn btn-secondary btn-sm" title="Reset Password">
+
+                                        <i class="fa-solid fa-key"></i>
+
+                                    </button>
+
+                                </form>
+                                <i class="fa-solid fa-key"></i>
+
                                 </button>
 
-                                <button class="btn btn-secondary btn-sm" title="Reset Password">
+                                <form method="post" action="/users/{{ user.id }}/delete" class="d-inline"
+                                    onsubmit="return confirm('Are you sure you want to delete {{ user.username }}?');">
 
-                                    <i class="fa-solid fa-key"></i>
+                                    <button type="submit" class="btn btn-danger btn-sm" title="Delete">
 
-                                </button>
+                                        <i class="fa-solid fa-trash"></i>
 
-                                <button class="btn btn-danger btn-sm" title="Delete">
+                                    </button>
 
-                                    <i class="fa-solid fa-trash"></i>
-
-                                </button>
+                                </form>
 
                             </td>
 
