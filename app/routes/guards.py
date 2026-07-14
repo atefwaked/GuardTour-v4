@@ -1,17 +1,18 @@
-from fastapi import APIRouter, Request, Form, Depends, HTTPException
+from fastapi import APIRouter, Request, Form, Depends, HTTPException, UploadFile, File
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
-from fastapi import UploadFile, File
 import os
 import uuid
 
 from core.auth import login_required
 from database.connection import SessionLocal, get_db
-from models.guard import Guard
 from services.guard_service import GuardService
 
-router = APIRouter(prefix="/guards", tags=["Guards"])
+router = APIRouter(
+    prefix="/guards",
+    tags=["Guards"],
+)
 
 templates = Jinja2Templates(directory="templates")
 
@@ -20,7 +21,6 @@ templates = Jinja2Templates(directory="templates")
 def guards(request: Request):
 
     auth = login_required(request)
-
     if auth:
         return auth
 
@@ -52,11 +52,16 @@ def guards(request: Request):
 
 @router.post("/create")
 def create_guard(
+    request: Request,
     guard_code: str = Form(...),
     full_name: str = Form(...),
     mobile: str = Form(""),
     company: str = Form(""),
 ):
+
+    auth = login_required(request)
+    if auth:
+        return auth
 
     db = SessionLocal()
 
@@ -84,10 +89,13 @@ def create_guard(
             },
         )
 
+        return RedirectResponse(
+            "/guards",
+            status_code=303,
+        )
+
     finally:
         db.close()
-
-    return RedirectResponse("/guards", status_code=303)
 
 
 @router.get("/{guard_id}")
@@ -98,7 +106,6 @@ def guard_details(
 ):
 
     auth = login_required(request)
-
     if auth:
         return auth
 
@@ -124,7 +131,6 @@ def edit_guard_page(
 ):
 
     auth = login_required(request)
-
     if auth:
         return auth
 
@@ -148,8 +154,11 @@ def edit_guard_page(
 
     finally:
         db.close()
+
+
 @router.post("/{guard_id}/edit")
 def edit_guard(
+    request: Request,
     guard_id: int,
     guard_code: str = Form(...),
     full_name: str = Form(...),
@@ -157,6 +166,10 @@ def edit_guard(
     company: str = Form(""),
     photo: UploadFile | None = File(None),
 ):
+
+    auth = login_required(request)
+    if auth:
+        return auth
 
     db = SessionLocal()
 
@@ -174,7 +187,6 @@ def edit_guard(
             os.makedirs("static/uploads/guards", exist_ok=True)
 
             ext = photo.filename.rsplit(".", 1)[-1]
-
             photo_name = f"{uuid.uuid4()}.{ext}"
 
             with open(
@@ -196,10 +208,47 @@ def edit_guard(
             },
         )
 
+        return RedirectResponse(
+            "/guards",
+            status_code=303,
+        )
+
     finally:
         db.close()
 
-    return RedirectResponse(
-        "/guards",
-        status_code=303,
-    )
+@router.post("/{guard_id}/delete")
+def delete_guard(
+    request: Request,
+    guard_id: int,
+):
+
+    auth = login_required(request)
+
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        guard = GuardService.get(db, guard_id)
+
+        if not guard:
+            raise HTTPException(status_code=404)
+
+        deleted = GuardService.delete(db, guard)
+
+        if not deleted:
+
+            return RedirectResponse(
+                "/guards?error=assigned",
+                status_code=303,
+            )
+
+        return RedirectResponse(
+            "/guards",
+            status_code=303,
+        )
+
+    finally:
+        db.close()

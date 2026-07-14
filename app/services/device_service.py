@@ -1,3 +1,5 @@
+from sqlalchemy import or_
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from models.device import Device
@@ -7,7 +9,6 @@ class DeviceService:
 
     @staticmethod
     def get_all(db: Session):
-
         return (
             db.query(Device)
             .order_by(Device.id.desc())
@@ -15,8 +16,23 @@ class DeviceService:
         )
 
     @staticmethod
-    def get(db: Session, device_id: int):
+    def search(db: Session, keyword: str):
+        return (
+            db.query(Device)
+            .filter(
+                or_(
+                    Device.device_code.ilike(f"%{keyword}%"),
+                    Device.imei.ilike(f"%{keyword}%"),
+                    Device.android_id.ilike(f"%{keyword}%"),
+                    Device.model.ilike(f"%{keyword}%"),
+                )
+            )
+            .order_by(Device.id.desc())
+            .all()
+        )
 
+    @staticmethod
+    def get(db: Session, device_id: int):
         return (
             db.query(Device)
             .filter(Device.id == device_id)
@@ -26,13 +42,13 @@ class DeviceService:
     @staticmethod
     def create(db: Session, data: dict):
 
-        item = Device(**data)
+        device = Device(**data)
 
-        db.add(item)
+        db.add(device)
         db.commit()
-        db.refresh(item)
+        db.refresh(device)
 
-        return item
+        return device
 
     @staticmethod
     def update(
@@ -55,5 +71,15 @@ class DeviceService:
         device: Device,
     ):
 
-        db.delete(device)
-        db.commit()
+        try:
+
+            db.delete(device)
+            db.commit()
+
+            return True
+
+        except IntegrityError:
+
+            db.rollback()
+
+            return False

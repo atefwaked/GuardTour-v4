@@ -1,7 +1,8 @@
-from fastapi import APIRouter, Form, Request
+from fastapi import APIRouter, Request, Form
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
+from core.auth import login_required
 from database.connection import SessionLocal
 from schemas.user import UserCreate, UserUpdate
 from services.user_service import UserService
@@ -14,6 +15,10 @@ templates = Jinja2Templates(directory="templates")
 @router.get("/users")
 def users_page(request: Request):
 
+    auth = login_required(request)
+    if auth:
+        return auth
+
     db = SessionLocal()
 
     try:
@@ -25,6 +30,7 @@ def users_page(request: Request):
             {
                 "request": request,
                 "users": users,
+                "username": request.session["username"],
             },
         )
 
@@ -38,6 +44,10 @@ def edit_user_page(
     user_id: int,
 ):
 
+    auth = login_required(request)
+    if auth:
+        return auth
+
     db = SessionLocal()
 
     try:
@@ -49,6 +59,7 @@ def edit_user_page(
             {
                 "request": request,
                 "user": user,
+                "username": request.session["username"],
             },
         )
 
@@ -58,6 +69,7 @@ def edit_user_page(
 
 @router.post("/users/create")
 def create_user(
+    request: Request,
     username: str = Form(...),
     password: str = Form(...),
     full_name: str = Form(...),
@@ -66,6 +78,10 @@ def create_user(
     role: str = Form("viewer"),
     is_active: bool = Form(True),
 ):
+
+    auth = login_required(request)
+    if auth:
+        return auth
 
     db = SessionLocal()
 
@@ -94,6 +110,7 @@ def create_user(
 
 @router.post("/users/{user_id}/edit")
 def edit_user(
+    request: Request,
     user_id: int,
     full_name: str = Form(...),
     email: str = Form(""),
@@ -101,6 +118,10 @@ def edit_user(
     role: str = Form(...),
     is_active: bool = Form(False),
 ):
+
+    auth = login_required(request)
+    if auth:
+        return auth
 
     db = SessionLocal()
 
@@ -130,7 +151,14 @@ def edit_user(
 
 
 @router.post("/users/{user_id}/delete")
-def delete_user(user_id: int):
+def delete_user(
+    request: Request,
+    user_id: int,
+):
+
+    auth = login_required(request)
+    if auth:
+        return auth
 
     db = SessionLocal()
 

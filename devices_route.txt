@@ -1,0 +1,207 @@
+     1	from fastapi import APIRouter, Request, Form, HTTPException
+     2	from fastapi.responses import RedirectResponse
+     3	from fastapi.templating import Jinja2Templates
+     4	
+     5	from core.auth import login_required
+     6	from database.connection import SessionLocal
+     7	from services.device_service import DeviceService
+     8	from services.guard_service import GuardService
+     9	
+    10	router = APIRouter(
+    11	    prefix="/devices",
+    12	    tags=["Devices"],
+    13	)
+    14	
+    15	templates = Jinja2Templates(directory="templates")
+    16	
+    17	
+    18	@router.get("")
+    19	def devices(request: Request):
+    20	
+    21	    auth = login_required(request)
+    22	    if auth:
+    23	        return auth
+    24	
+    25	    db = SessionLocal()
+    26	
+    27	    try:
+    28	
+    29	        keyword = request.query_params.get("search", "").strip()
+    30	
+    31	        if keyword:
+    32	            devices = DeviceService.search(db, keyword)
+    33	        else:
+    34	            devices = DeviceService.get_all(db)
+    35	
+    36	        guards = GuardService.get_all(db)
+    37	
+    38	        return templates.TemplateResponse(
+    39	            "devices/index.html",
+    40	            {
+    41	                "request": request,
+    42	                "devices": devices,
+    43	                "guards": guards,
+    44	                "search": keyword,
+    45	                "username": request.session["username"],
+    46	                "APP_NAME": "GuardTour Enterprise",
+    47	            },
+    48	        )
+    49	
+    50	    finally:
+    51	        db.close()
+    52	
+    53	
+    54	@router.post("/create")
+    55	def create_device(
+    56	    request: Request,
+    57	    device_code: str = Form(...),
+    58	    imei: str = Form(...),
+    59	    android_id: str = Form(...),
+    60	    model: str = Form(...),
+    61	    battery: int = Form(100),
+    62	):
+    63	
+    64	    auth = login_required(request)
+    65	    if auth:
+    66	        return auth
+    67	
+    68	    db = SessionLocal()
+    69	
+    70	    try:
+    71	
+    72	        DeviceService.create(
+    73	            db,
+    74	            {
+    75	                "device_code": device_code,
+    76	                "imei": imei,
+    77	                "android_id": android_id,
+    78	                "model": model,
+    79	                "battery": battery,
+    80	                "is_online": False,
+    81	            },
+    82	        )
+    83	
+    84	        return RedirectResponse(
+    85	            "/devices",
+    86	            status_code=303,
+    87	        )
+    88	
+    89	    finally:
+    90	        db.close()
+    91	
+    92	
+    93	@router.get("/{device_id}/edit")
+    94	def edit_device_page(
+    95	    request: Request,
+    96	    device_id: int,
+    97	):
+    98	
+    99	    auth = login_required(request)
+   100	    if auth:
+   101	        return auth
+   102	
+   103	    db = SessionLocal()
+   104	
+   105	    try:
+   106	
+   107	        device = DeviceService.get(db, device_id)
+   108	
+   109	        if not device:
+   110	            raise HTTPException(status_code=404)
+   111	
+   112	        guards = GuardService.get_all(db)
+   113	
+   114	        return templates.TemplateResponse(
+   115	            "devices/edit.html",
+   116	            {
+   117	                "request": request,
+   118	                "device": device,
+   119	                "guards": guards,
+   120	                "username": request.session["username"],
+   121	            },
+   122	        )
+   123	
+   124	    finally:
+   125	        db.close()
+   126	
+   127	
+   128	@router.post("/{device_id}/edit")
+   129	def edit_device(
+   130	    request: Request,
+   131	    device_id: int,
+   132	    device_code: str = Form(...),
+   133	    imei: str = Form(...),
+   134	    android_id: str = Form(...),
+   135	    model: str = Form(...),
+   136	    battery: int = Form(...),
+   137	    guard_id: int | None = Form(None),
+   138	):
+   139	
+   140	    auth = login_required(request)
+   141	    if auth:
+   142	        return auth
+   143	
+   144	    db = SessionLocal()
+   145	
+   146	    try:
+   147	
+   148	        device = DeviceService.get(db, device_id)
+   149	
+   150	        if not device:
+   151	            raise HTTPException(status_code=404)
+   152	
+   153	        DeviceService.update(
+   154	            db,
+   155	            device,
+   156	            {
+   157	                "device_code": device_code,
+   158	                "imei": imei,
+   159	                "android_id": android_id,
+   160	                "model": model,
+   161	                "battery": battery,
+   162	                "guard_id": guard_id,
+   163	            },
+   164	        )
+   165	
+   166	        return RedirectResponse(
+   167	            "/devices",
+   168	            status_code=303,
+   169	        )
+   170	
+   171	    finally:
+   172	        db.close()
+   173	@router.post("/assign")
+   174	def assign_device(
+   175	    request: Request,
+   176	    device_id: int = Form(...),
+   177	    guard_id: int = Form(...),
+   178	):
+   179	
+   180	    auth = login_required(request)
+   181	    if auth:
+   182	        return auth
+   183	
+   184	    db = SessionLocal()
+   185	
+   186	    try:
+   187	
+   188	        device = DeviceService.get(db, device_id)
+   189	
+   190	        if not device:
+   191	            raise HTTPException(status_code=404)
+   192	
+   193	        DeviceService.update(
+   194	            db,
+   195	            device,
+   196	            {
+   197	                "guard_id": guard_id,
+   198	            },
+   199	        )
+   200	
+   201	        return RedirectResponse(
+   202	            "/devices",
+   203	            status_code=303,
+   204	        )
+   205	
+   206	    finally:
+   207	        db.close()       

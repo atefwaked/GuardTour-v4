@@ -1,3 +1,5 @@
+from sqlalchemy import or_
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from models.guard import Guard
@@ -14,6 +16,21 @@ class GuardService:
         )
 
     @staticmethod
+    def search(db: Session, keyword: str):
+        return (
+            db.query(Guard)
+            .filter(
+                or_(
+                    Guard.guard_code.ilike(f"%{keyword}%"),
+                    Guard.full_name.ilike(f"%{keyword}%"),
+                    Guard.company.ilike(f"%{keyword}%"),
+                )
+            )
+            .order_by(Guard.id.desc())
+            .all()
+        )
+
+    @staticmethod
     def get(db: Session, guard_id: int):
         return (
             db.query(Guard)
@@ -23,13 +40,10 @@ class GuardService:
 
     @staticmethod
     def create(db: Session, data: dict):
-
         guard = Guard(**data)
 
         db.add(guard)
-
         db.commit()
-
         db.refresh(guard)
 
         return guard
@@ -41,7 +55,6 @@ class GuardService:
             setattr(guard, key, value)
 
         db.commit()
-
         db.refresh(guard)
 
         return guard
@@ -49,19 +62,15 @@ class GuardService:
     @staticmethod
     def delete(db: Session, guard: Guard):
 
-        db.delete(guard)
+        try:
 
-        db.commit()
-    @staticmethod
-    def search(db: Session, keyword: str):
+            db.delete(guard)
+            db.commit()
 
-        return (
-            db.query(Guard)
-            .filter(
-                (Guard.guard_code.ilike(f"%{keyword}%")) |
-                (Guard.full_name.ilike(f"%{keyword}%")) |
-                (Guard.company.ilike(f"%{keyword}%"))
-            )
-            .order_by(Guard.id.desc())
-            .all()
-        )    @staticmethod
+            return True
+
+        except IntegrityError:
+
+            db.rollback()
+
+            return False

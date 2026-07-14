@@ -2,6 +2,23 @@
 
 {% block content %}
 
+{% if request.query_params.get("error") == "assigned" %}
+
+<div class="alert alert-warning alert-dismissible fade show">
+
+    <i class="fa-solid fa-triangle-exclamation"></i>
+
+    <strong>Warning!</strong>
+
+    This guard cannot be deleted because it has patrol history.
+    Please disable the guard instead.
+
+    <button class="btn-close" data-bs-dismiss="alert"></button>
+
+</div>
+
+{% endif %}
+
 <div class="d-flex justify-content-between align-items-center mb-4">
 
     <div>
