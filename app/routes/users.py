@@ -2,7 +2,7 @@ from fastapi import APIRouter, Request, Form
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
 
-from core.auth import login_required
+from core.auth import login_required, require_role
 from database.connection import SessionLocal
 from schemas.user import UserCreate, UserUpdate
 from services.user_service import UserService
@@ -18,6 +18,8 @@ def users_page(request: Request):
     auth = login_required(request)
     if auth:
         return auth
+
+    require_role(request, ["admin"])
 
     db = SessionLocal()
 
@@ -47,6 +49,8 @@ def edit_user_page(
     auth = login_required(request)
     if auth:
         return auth
+
+    require_role(request, ["admin"])
 
     db = SessionLocal()
 
@@ -82,6 +86,8 @@ def create_user(
     auth = login_required(request)
     if auth:
         return auth
+
+    require_role(request, ["admin"])
 
     db = SessionLocal()
 
@@ -123,6 +129,8 @@ def edit_user(
     if auth:
         return auth
 
+    require_role(request, ["admin"])
+
     db = SessionLocal()
 
     try:
@@ -159,6 +167,8 @@ def delete_user(
     auth = login_required(request)
     if auth:
         return auth
+
+    require_role(request, ["admin"])
 
     db = SessionLocal()
 

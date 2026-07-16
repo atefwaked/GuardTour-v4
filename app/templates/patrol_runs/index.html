@@ -135,17 +135,35 @@
                         {% endif %}
 
                     </td>
+<td class="text-nowrap">
 
-                    <td>
+    <a href="/patrol-runs/{{ run.id }}"
+       class="btn btn-sm btn-dark"
+       title="View">
 
-                        <a href="/patrol-runs/{{ run.id }}" class="btn btn-sm btn-dark">
+        <i class="fa-solid fa-eye"></i>
 
-                            <i class="fa-solid fa-eye"></i>
+    </a>
 
-                        </a>
+    {% if run.status == "Running" %}
 
-                    </td>
+    <form method="post"
+          action="/patrol-runs/{{ run.id }}/complete"
+          style="display:inline;">
 
+        <button class="btn btn-sm btn-success"
+                title="Complete Patrol"
+                onclick="return confirm('Complete this patrol?');">
+
+            <i class="fa-solid fa-check"></i>
+
+        </button>
+
+    </form>
+
+    {% endif %}
+
+</td>
                 </tr>
 
                 {% endfor %}

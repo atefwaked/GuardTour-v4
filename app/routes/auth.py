@@ -1,11 +1,11 @@
-from fastapi import APIRouter, Form, Request, status
+from datetime import datetime
+
+from fastapi import APIRouter, Form, Request
 from fastapi.responses import RedirectResponse
 from fastapi.templating import Jinja2Templates
-from sqlalchemy.orm import Session
 
 from database.connection import SessionLocal
-from models.user import User
-from core.security import verify_password
+from services.auth_service import AuthService
 
 router = APIRouter()
 
@@ -14,11 +14,15 @@ templates = Jinja2Templates(directory="templates")
 
 @router.get("/login")
 def login_page(request: Request):
+
+    if request.session.get("user_id"):
+        return RedirectResponse("/", status_code=302)
+
     return templates.TemplateResponse(
         "auth/login.html",
         {
             "request": request,
-            "error": None,
+            "title": "Login",
         },
     )
 
@@ -30,43 +34,52 @@ def login(
     password: str = Form(...),
 ):
 
-    db: Session = SessionLocal()
+    db = SessionLocal()
 
     try:
 
-        user = db.query(User).filter(User.username == username).first()
+        user = AuthService.authenticate(
+            db,
+            username,
+            password,
+        )
 
         if not user:
+
             return templates.TemplateResponse(
                 "auth/login.html",
                 {
                     "request": request,
+                    "title": "Login",
                     "error": "Invalid username or password",
                 },
-                status_code=401,
             )
 
-        if not verify_password(password, user.password_hash):
-            return templates.TemplateResponse(
-                "auth/login.html",
-                {
-                    "request": request,
-                    "error": "Invalid username or password",
-                },
-                status_code=401,
-            )
+        # Update last login
+        user.last_login = datetime.utcnow()
+        db.commit()
 
+        # Create session
         request.session["user_id"] = user.id
         request.session["username"] = user.username
         request.session["role"] = user.role
 
-        return RedirectResponse("/", status_code=status.HTTP_302_FOUND)
+        return RedirectResponse(
+            "/",
+            status_code=302,
+        )
 
     finally:
+
         db.close()
 
 
 @router.get("/logout")
 def logout(request: Request):
+
     request.session.clear()
-    return RedirectResponse("/login", status_code=status.HTTP_302_FOUND)
+
+    return RedirectResponse(
+        "/login",
+        status_code=302,
+    )

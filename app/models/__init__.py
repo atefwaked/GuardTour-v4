@@ -8,6 +8,7 @@ from .patrol_run import PatrolRun
 from .patrol_template import PatrolTemplate
 from .patrol_template_detail import PatrolTemplateDetail
 from .user import User
+from .alert import Alert
 
 __all__ = [
     "Alert",

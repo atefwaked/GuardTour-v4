@@ -162,13 +162,13 @@ def edit_device(
                 "guard_id": guard_id,
             },
         )
-
+        
         return RedirectResponse(
             "/devices",
             status_code=303,
         )
-    
-       finally:
+
+    finally:
         db.close()
 
 

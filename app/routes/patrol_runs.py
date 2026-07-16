@@ -71,6 +71,7 @@ def create_patrol_run(
                     "patrol_template_id": patrol_template_id,
                     "guard_id": guard_id,
                     "status": "Running",
+                    "started_at": datetime.utcnow(),
                 },
             )
 
@@ -179,3 +180,38 @@ def patrol_run_details(
 
     finally:
         db.close()
+
+@router.post("/{run_id}/complete")
+def complete_patrol(
+    request: Request,
+    run_id: int,
+):
+
+    auth = login_required(request)
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        run = PatrolRunService.get(
+            db,
+            run_id,
+        )
+
+        if not run:
+            raise HTTPException(status_code=404)
+
+        PatrolRunService.complete(
+            db,
+            run,
+        )
+
+        return RedirectResponse(
+            "/patrol-runs",
+            status_code=303,
+        )
+
+    finally:
+        db.close() 

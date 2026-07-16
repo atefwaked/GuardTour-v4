@@ -1,0 +1,211 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <h2>
+
+                <i class="fa-solid fa-bell text-danger"></i>
+
+                Alerts Center
+
+            </h2>
+
+            <p class="text-muted">
+
+                System Alerts & Notifications
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+
+                        Critical Alerts
+
+                    </h6>
+
+                    <h2 class="text-danger">
+
+                        {{ alerts | selectattr("level","equalto","Critical") | list | length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+
+                        Warning Alerts
+
+                    </h6>
+
+                    <h2 class="text-warning">
+
+                        {{ alerts | selectattr("level","equalto","Warning") | list | length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">
+
+                        Information
+
+                    </h6>
+
+                    <h2 class="text-primary">
+
+                        {{ alerts | selectattr("level","equalto","Info") | list | length }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <strong>
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                Active Alerts
+
+            </strong>
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th width="130">
+
+                            Severity
+
+                        </th>
+
+                        <th>
+
+                            Title
+
+                        </th>
+
+                        <th>
+
+                            Description
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for alert in alerts %}
+
+                    <tr>
+
+                        <td>
+
+                            {% if alert.level=="Critical" %}
+
+                            <span class="badge bg-danger">
+
+                                Critical
+
+                            </span>
+
+                            {% elif alert.level=="Warning" %}
+
+                            <span class="badge bg-warning text-dark">
+
+                                Warning
+
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-primary">
+
+                                Info
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {{ alert.title }}
+
+                        </td>
+
+                        <td>
+
+                            {{ alert.message }}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

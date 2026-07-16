@@ -64,12 +64,25 @@ class PatrolLogService:
             )
             .first()
         )
-
+    
     @staticmethod
     def all_completed(
         db: Session,
         patrol_run_id: int,
     ):
+
+        remaining = (
+            db.query(PatrolLog)
+            .filter(
+                PatrolLog.patrol_run_id == patrol_run_id,
+                PatrolLog.scan_time.is_(None),
+            )
+            .count()
+        )
+
+        print(f">>> Remaining checkpoints: {remaining}")
+
+        return remaining == 0
 
         remaining = (
             db.query(PatrolLog)

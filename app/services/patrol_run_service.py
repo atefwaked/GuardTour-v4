@@ -1,4 +1,5 @@
 from sqlalchemy.orm import Session
+from datetime import datetime
 
 from models.patrol_run import PatrolRun
 
@@ -56,3 +57,26 @@ class PatrolRunService:
         db.refresh(item)
 
         return item
+    @staticmethod
+    def complete(
+        db: Session,
+        run: PatrolRun,
+    ):
+
+        run.status = "Completed"
+        run.completed_at = datetime.utcnow()
+
+        db.commit()
+        db.refresh(run)
+
+        return run
+
+    @staticmethod
+    def get_running(db: Session):
+
+        return (
+            db.query(PatrolRun)
+            .filter(PatrolRun.status == "Running")
+            .order_by(PatrolRun.id.desc())
+            .all()
+        )

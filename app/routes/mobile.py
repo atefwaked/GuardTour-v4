@@ -1,12 +1,13 @@
 from datetime import datetime
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Form
 
 from database.connection import SessionLocal
 
 from services.gps_service import GPSService
 from services.patrol_log_service import PatrolLogService
 from services.patrol_run_service import PatrolRunService
+from services.alert_service import AlertService
 
 router = APIRouter(
     prefix="/mobile",
@@ -16,10 +17,10 @@ router = APIRouter(
 
 @router.post("/scan")
 def scan_qr(
-    patrol_run_id: int,
-    checkpoint_id: int,
-    latitude: float,
-    longitude: float,
+    patrol_run_id: int = Form(...),
+    checkpoint_id: int = Form(...),
+    latitude: float = Form(...),
+    longitude: float = Form(...),
 ):
 
     db = SessionLocal()
@@ -32,6 +33,7 @@ def scan_qr(
         )
 
         if not run:
+            print(">>> Patrol Run not found")
             raise HTTPException(
                 status_code=404,
                 detail="Patrol Run not found",
@@ -43,12 +45,17 @@ def scan_qr(
         )
 
         if not next_log:
+            print(">>> Patrol already completed")
             raise HTTPException(
                 status_code=400,
                 detail="Patrol already completed",
             )
 
         if next_log.checkpoint_id != checkpoint_id:
+            print(
+                f">>> Wrong checkpoint order "
+                f"(expected={next_log.checkpoint_id}, got={checkpoint_id})"
+            )
             raise HTTPException(
                 status_code=400,
                 detail="Wrong checkpoint order",
@@ -64,6 +71,8 @@ def scan_qr(
 
         if not inside:
 
+            print(f">>> Too far ({distance:.2f} meters)")
+
             return {
                 "success": False,
                 "message": "Too far from checkpoint",
@@ -71,7 +80,6 @@ def scan_qr(
             }
 
         next_log.scan_time = datetime.utcnow()
-
         db.commit()
 
         if PatrolLogService.all_completed(
@@ -79,10 +87,23 @@ def scan_qr(
             patrol_run_id,
         ):
 
+            print(">>> Patrol completed")
+
             run.status = "Completed"
             run.completed_at = datetime.utcnow()
-
             db.commit()
+
+            print(">>> Creating alert")
+
+            AlertService.create(
+                db,
+                "Patrol",
+                "Patrol Completed",
+                f"{run.patrol.patrol_name} completed successfully by {run.guard.full_name}",
+                "Info",
+            )
+
+            print(">>> Alert created")
 
         return {
             "success": True,

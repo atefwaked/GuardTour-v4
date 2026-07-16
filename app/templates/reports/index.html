@@ -8,25 +8,178 @@
 
         <div>
 
-            <h2>Patrol Reports</h2>
+            <h2>
+                <i class="fa-solid fa-chart-column text-primary"></i>
+                Patrol Reports
+            </h2>
 
             <p class="text-muted">
-                Patrol History & Live Status
+                Patrol History & Performance Reports
             </p>
 
         </div>
 
         <div>
 
-            <button class="btn btn-success">
+            <a href="/reports/export/excel" class="btn btn-success me-2">
+
                 <i class="fa-solid fa-file-excel"></i>
-                Excel
+
+                Export Excel
+
+            </a>
+            <i class="fa-solid fa-file-excel"></i>
+            Export Excel
+            </button>
+            <a href="/reports/export/pdf" class="btn btn-danger">
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                Export PDF
+
+            </a>
+            <i class="fa-solid fa-file-pdf"></i>
+            Export PDF
             </button>
 
-            <button class="btn btn-danger">
-                <i class="fa-solid fa-file-pdf"></i>
-                PDF
-            </button>
+        </div>
+
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">Total Patrols</h6>
+
+                    <h2 class="text-primary">
+
+                        {{ total_patrols }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">Running Patrols</h6>
+
+                    <h2 class="text-warning">
+
+                        {{ running_patrols }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <h6 class="text-muted">Completed Patrols</h6>
+
+                    <h2 class="text-success">
+
+                        {{ completed_patrols }}
+
+                    </h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body">
+
+            <form method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-4">
+
+                        <input type="text" name="search" value="{{ search }}" class="form-control"
+                            placeholder="Search Patrol / Guard">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <input type="date" class="form-control">
+
+                    </div>
+
+                    <div class="col-md-3">
+
+                        <select class="form-select">
+
+                            <option>All Status</option>
+                            <option>Running</option>
+                            <option>Completed</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-2 d-grid">
+
+                        <button class="btn btn-primary">
+
+                            <i class="fa-solid fa-magnifying-glass"></i>
+
+                            Search
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-header">
+
+            <strong>
+
+                <i class="fa-solid fa-chart-line text-primary"></i>
+
+                Patrol Activity
+
+            </strong>
+
+        </div>
+
+        <div class="card-body">
+
+            <canvas id="patrolChart" height="90"></canvas>
 
         </div>
 
@@ -34,9 +187,21 @@
 
     <div class="card shadow-sm">
 
+        <div class="card-header">
+
+            <strong>
+
+                <i class="fa-solid fa-list"></i>
+
+                Patrol History
+
+            </strong>
+
+        </div>
+
         <div class="card-body p-0">
 
-            <table class="table table-hover mb-0">
+            <table class="table table-hover align-middle mb-0">
 
                 <thead class="table-dark">
 
@@ -48,6 +213,8 @@
                         <th>Status</th>
                         <th>Started</th>
                         <th>Completed</th>
+                        <th>Duration</th>
+                        <th width="90">Action</th>
 
                     </tr>
 
@@ -55,7 +222,7 @@
 
                 <tbody>
 
-                {% for run in patrols %}
+                    {% for run in patrols %}
 
                     <tr>
 
@@ -67,23 +234,23 @@
 
                         <td>
 
-                            {% if run.status=="Running" %}
+                            {% if run.status == "Running" %}
 
-                                <span class="badge bg-success">
-                                    Running
-                                </span>
+                            <span class="badge bg-success">
+                                Running
+                            </span>
 
-                            {% elif run.status=="Completed" %}
+                            {% elif run.status == "Completed" %}
 
-                                <span class="badge bg-primary">
-                                    Completed
-                                </span>
+                            <span class="badge bg-primary">
+                                Completed
+                            </span>
 
                             {% else %}
 
-                                <span class="badge bg-secondary">
-                                    {{ run.status }}
-                                </span>
+                            <span class="badge bg-secondary">
+                                {{ run.status }}
+                            </span>
 
                             {% endif %}
 
@@ -91,19 +258,51 @@
 
                         <td>
 
-                            {{ run.started_at or "-" }}
+                            {% if run.started_at %}
+                            {{ run.started_at.strftime("%Y-%m-%d %H:%M") }}
+                            {% else %}
+                            -
+                            {% endif %}
 
                         </td>
 
                         <td>
 
-                            {{ run.completed_at or "-" }}
+                            {% if run.completed_at %}
+                            {{ run.completed_at.strftime("%Y-%m-%d %H:%M") }}
+                            {% else %}
+                            -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if run.started_at and run.completed_at %}
+
+                            {{ run.completed_at - run.started_at }}
+
+                            {% else %}
+
+                            -
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <a href="/patrol-runs/{{ run.id }}" class="btn btn-sm btn-dark" title="View Report">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </a>
 
                         </td>
 
                     </tr>
 
-                {% endfor %}
+                    {% endfor %}
 
                 </tbody>
 
@@ -114,5 +313,75 @@
     </div>
 
 </div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    const ctx = document.getElementById("patrolChart");
+
+    new Chart(ctx, {
+
+        type: "line",
+
+        data: {
+
+            labels: {{ chart_labels | tojson }},
+
+        datasets: [{
+
+            label: "Completed Patrols",
+
+            data: {{ chart_values | tojson }},
+
+        borderWidth: 3,
+
+        tension: 0.3,
+
+        fill: false
+
+        }]
+
+    },
+
+        options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: true
+
+            }
+
+        },
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+
+                ticks: {
+
+                    precision: 0
+
+                }
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
 
 {% endblock %}

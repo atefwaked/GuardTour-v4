@@ -1,9 +1,9 @@
-from datetime import date
+from datetime import datetime, time
 
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 
-from core.auth import login_required
+from core.auth import login_required, require_role
 from database.connection import SessionLocal
 
 from models.guard import Guard
@@ -12,6 +12,7 @@ from models.checkpoint import Checkpoint
 from models.patrol_run import PatrolRun
 from models.patrol_log import PatrolLog
 from models.device import Device
+
 
 router = APIRouter(tags=["Dashboard"])
 
@@ -25,9 +26,16 @@ def dashboard(request: Request):
     if auth:
         return auth
 
+    require_role(request, ["admin", "manager"])
+
     db = SessionLocal()
 
     try:
+
+        today_start = datetime.combine(
+            datetime.today().date(),
+            time.min,
+        )
 
         total_guards = db.query(Guard).count()
 
@@ -51,6 +59,8 @@ def dashboard(request: Request):
             db.query(PatrolRun)
             .filter(
                 PatrolRun.status == "Completed",
+                PatrolRun.completed_at.is_not(None),
+                PatrolRun.completed_at >= today_start,
             )
             .count()
         )

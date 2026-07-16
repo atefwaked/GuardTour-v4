@@ -8,6 +8,7 @@ from .device_api import router as device_api_router
 from .devices import router as devices_router
 from .guards import router as guards_router
 from .live_api import router as live_api_router
+from .patrol_live_api import router as patrol_live_api_router
 from .live_tracking import router as live_tracking_router
 from .mobile import router as mobile_router
 from .patrol_runs import router as patrol_runs_router
@@ -28,6 +29,7 @@ routers = [
     devices_router,
     device_api_router,
     live_api_router,
+    patrol_live_api_router,
     live_tracking_router,
     reports_router,
     settings_router,

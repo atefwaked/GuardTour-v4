@@ -28,77 +28,148 @@
 </div>
 
 
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted">Guard</h6>
+
+                <h4>{{ run.guard.full_name }}</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted">Status</h6>
+
+                <span
+                    id="statusBadge"
+                    class="badge
+                    {% if run.status == 'Completed' %}
+                        bg-success
+                    {% elif run.status == 'Running' %}
+                        bg-warning text-dark
+                    {% else %}
+                        bg-secondary
+                    {% endif %}
+                    fs-6">
+
+                    {{ run.status }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted">Progress</h6>
+
+                <h3 id="progressText">{{ progress }}%</h3>
+
+                <div class="progress">
+
+                    <div
+                        id="progressBar"
+                        class="progress-bar bg-success"
+                        style="width: {{ progress }}%;">
+
+                    </div>
+
+                </div>
+
+                <small class="text-muted">
+
+                    <span id="completedCount">{{ completed }}</span>
+                    /
+                    <span id="totalCount">{{ total }}</span>
+                    Checkpoints
+
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body text-center">
+
+                <h6 class="text-muted">Elapsed Time</h6>
+
+                <h4 id="elapsedTime">{{ elapsed }}</h4>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <div class="card shadow-sm mb-4">
 
     <div class="card-body">
 
         <div class="row">
 
-            <div class="col-md-3">
+            <div class="col-md-6">
 
-                <strong>Guard</strong><br>
+                <strong>Started</strong><br>
 
-                {{ run.guard.full_name }}
+                {% if run.started_at %}
 
-            </div>
-
-            <div class="col-md-3">
-
-                <strong>Status</strong><br>
-
-                {% if run.status == "Completed" %}
-
-                <span class="badge bg-success">
-                    <i class="fa-solid fa-circle-check"></i>
-                    Completed
-                </span>
-
-                {% elif run.status == "Running" %}
-
-                <span class="badge bg-warning text-dark">
-                    <i class="fa-solid fa-person-running"></i>
-                    Running
-                </span>
+                    {{ run.started_at.strftime('%Y-%m-%d %H:%M') }}
 
                 {% else %}
 
-                <span class="badge bg-secondary">
-                    {{ run.status }}
-                </span>
+                    -
 
                 {% endif %}
 
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-6">
 
-                <strong>Started</strong><br>
+                <strong>Next Checkpoint</strong><br>
 
-                {{ run.created_at.strftime('%Y-%m-%d %H:%M') }}
+                <span id="nextCheckpoint">
 
-            </div>
+                    {% if next_checkpoint %}
 
-            <div class="col-md-3">
-                <strong>Progress</strong><br>
+                        {{ next_checkpoint.checkpoint.checkpoint_name }}
 
-                {{ progress }}%
+                    {% else %}
 
-                <br>
+                        Patrol Completed
 
-                <small class="text-muted">
-                    {{ completed }} / {{ total }} Checkpoints
-                </small>
-            </div>
+                    {% endif %}
 
-        </div>
-
-        <hr>
-
-        <div class="progress" style="height:30px;">
-            <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
-                style="width: {{ progress }}%;">
-
-                {{ progress }}%
+                </span>
 
             </div>
 
@@ -114,9 +185,13 @@
     <div class="card-header">
 
         <strong>
+
             <i class="fa-solid fa-location-dot text-primary"></i>
+
             Patrol Checkpoints
+
         </strong>
+
     </div>
 
     <div class="card-body p-0">
@@ -128,18 +203,15 @@
                 <tr>
 
                     <th width="80">Seq</th>
-
                     <th>Checkpoint</th>
-
                     <th>Status</th>
-
                     <th>Scan Time</th>
 
                 </tr>
 
             </thead>
 
-            <tbody>
+            <tbody id="logsTable">
 
                 {% for log in logs %}
 
@@ -153,23 +225,23 @@
 
                         {% if log.scan_time %}
 
-                        <span class="badge bg-success">
+                            <span class="badge bg-success">
 
-                            <i class="fa-solid fa-circle-check"></i>
+                                <i class="fa-solid fa-circle-check"></i>
 
-                            Completed
+                                Completed
 
-                        </span>
+                            </span>
 
                         {% else %}
 
-                        <span class="badge bg-warning text-dark">
+                            <span class="badge bg-warning text-dark">
 
-                            <i class="fa-solid fa-clock"></i>
+                                <i class="fa-solid fa-clock"></i>
 
-                            Pending
+                                Pending
 
-                        </span>
+                            </span>
 
                         {% endif %}
 
@@ -179,11 +251,11 @@
 
                         {% if log.scan_time %}
 
-                        {{ log.scan_time.strftime('%Y-%m-%d %H:%M') }}
+                            {{ log.scan_time.strftime('%Y-%m-%d %H:%M') }}
 
                         {% else %}
 
-                        -
+                            -
 
                         {% endif %}
 
@@ -207,11 +279,97 @@
 
 <script>
 
-    setInterval(function () {
+async function refreshPatrol() {
 
-        location.reload();
+    try {
 
-    }, 5000);
+        const response = await fetch("/api/live/patrol/{{ run.id }}");
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        document.getElementById("progressText").innerText =
+            data.progress + "%";
+
+        document.getElementById("progressBar").style.width =
+            data.progress + "%";
+
+        document.getElementById("elapsedTime").innerText =
+            data.elapsed;
+
+        document.getElementById("completedCount").innerText =
+            data.completed;
+
+        document.getElementById("totalCount").innerText =
+            data.total;
+
+        document.getElementById("nextCheckpoint").innerText =
+            data.next_checkpoint ?? "Patrol Completed";
+
+        const badge = document.getElementById("statusBadge");
+
+        badge.innerText = data.status;
+
+        badge.className = "badge fs-6";
+
+        if (data.status === "Completed") {
+
+            badge.classList.add("bg-success");
+
+        }
+        else if (data.status === "Running") {
+
+            badge.classList.add("bg-warning");
+            badge.classList.add("text-dark");
+
+        }
+        else {
+
+            badge.classList.add("bg-secondary");
+
+        }
+
+        const tbody = document.getElementById("logsTable");
+
+        tbody.innerHTML = "";
+
+        data.logs.forEach(log => {
+
+            tbody.innerHTML += `
+                <tr>
+
+                    <td>${log.sequence}</td>
+
+                    <td>${log.checkpoint}</td>
+
+                    <td>
+                        ${
+                            log.completed
+                            ? '<span class="badge bg-success"><i class="fa-solid fa-circle-check"></i> Completed</span>'
+                            : '<span class="badge bg-warning text-dark"><i class="fa-solid fa-clock"></i> Pending</span>'
+                        }
+                    </td>
+
+                    <td>${log.scan_time ?? "-"}</td>
+
+                </tr>
+            `;
+
+        });
+
+    }
+    catch (e) {
+
+        console.error(e);
+
+    }
+
+}
+
+refreshPatrol();
+
+setInterval(refreshPatrol, 2000);
 
 </script>
 

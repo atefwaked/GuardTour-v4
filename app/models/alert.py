@@ -1,12 +1,17 @@
 from datetime import datetime
 
-from sqlalchemy import Integer, String, DateTime, Boolean
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import Boolean
+from sqlalchemy import DateTime
+from sqlalchemy import Integer
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped
+from sqlalchemy.orm import mapped_column
 
 from database.base import Base
 
 
 class Alert(Base):
+
     __tablename__ = "alerts"
 
     id: Mapped[int] = mapped_column(
@@ -17,19 +22,22 @@ class Alert(Base):
 
     alert_type: Mapped[str] = mapped_column(
         String(50),
+        nullable=False,
     )
 
     title: Mapped[str] = mapped_column(
         String(200),
+        nullable=False,
     )
 
     message: Mapped[str] = mapped_column(
         String(500),
+        nullable=False,
     )
 
     severity: Mapped[str] = mapped_column(
         String(20),
-        default="Info",
+        nullable=False,
     )
 
     is_read: Mapped[bool] = mapped_column(
