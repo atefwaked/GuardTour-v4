@@ -42,7 +42,7 @@
 
                     <h2 class="text-danger">
 
-                        {{ alerts | selectattr("level","equalto","Critical") | list | length }}
+                        {{ alerts | selectattr("severity","equalto","Critical") | list | length }}
 
                     </h2>
 
@@ -66,7 +66,7 @@
 
                     <h2 class="text-warning">
 
-                        {{ alerts | selectattr("level","equalto","Warning") | list | length }}
+                        {{ alerts | selectattr("severity","equalto","Warning")| list | length }}
 
                     </h2>
 
@@ -90,7 +90,7 @@
 
                     <h2 class="text-primary">
 
-                        {{ alerts | selectattr("level","equalto","Info") | list | length }}
+                        {{ alerts | selectattr("severity","equalto","Info") | list | length }}
 
                     </h2>
 
@@ -154,7 +154,7 @@
 
                         <td>
 
-                            {% if alert.level=="Critical" %}
+                            {% if alert.severity=="Critical" %}
 
                             <span class="badge bg-danger">
 
@@ -162,7 +162,7 @@
 
                             </span>
 
-                            {% elif alert.level=="Warning" %}
+                            {% elif alert.severity=="Warning" %}
 
                             <span class="badge bg-warning text-dark">
 

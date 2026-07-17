@@ -1,13 +1,12 @@
 from datetime import datetime
 
-from fastapi import APIRouter, HTTPException, Form
+from fastapi import APIRouter, Form, HTTPException
 
 from database.connection import SessionLocal
-
+from services.alert_service import AlertService
 from services.gps_service import GPSService
 from services.patrol_log_service import PatrolLogService
 from services.patrol_run_service import PatrolRunService
-from services.alert_service import AlertService
 
 router = APIRouter(
     prefix="/mobile",
@@ -27,13 +26,9 @@ def scan_qr(
 
     try:
 
-        run = PatrolRunService.get(
-            db,
-            patrol_run_id,
-        )
+        run = PatrolRunService.get(db, patrol_run_id)
 
         if not run:
-            print(">>> Patrol Run not found")
             raise HTTPException(
                 status_code=404,
                 detail="Patrol Run not found",
@@ -45,20 +40,22 @@ def scan_qr(
         )
 
         if not next_log:
-            print(">>> Patrol already completed")
             raise HTTPException(
                 status_code=400,
                 detail="Patrol already completed",
             )
 
         if next_log.checkpoint_id != checkpoint_id:
-            print(
-                f">>> Wrong checkpoint order "
-                f"(expected={next_log.checkpoint_id}, got={checkpoint_id})"
-            )
             raise HTTPException(
                 status_code=400,
                 detail="Wrong checkpoint order",
+            )
+
+        # منع إعادة مسح نفس النقطة
+        if next_log.scan_time is not None:
+            raise HTTPException(
+                status_code=400,
+                detail="Checkpoint already scanned",
             )
 
         inside, distance = GPSService.inside_radius(
@@ -70,30 +67,32 @@ def scan_qr(
         )
 
         if not inside:
-
-            print(f">>> Too far ({distance:.2f} meters)")
-
             return {
                 "success": False,
                 "message": "Too far from checkpoint",
-                "distance": distance,
+                "distance": round(distance, 2),
             }
 
         next_log.scan_time = datetime.utcnow()
+
+        # إذا كانت هذه الأعمدة موجودة في الموديل
+        if hasattr(next_log, "scan_latitude"):
+            next_log.scan_latitude = latitude
+
+        if hasattr(next_log, "scan_longitude"):
+            next_log.scan_longitude = longitude
+
+        if hasattr(next_log, "scan_distance"):
+            next_log.scan_distance = distance
+
         db.commit()
 
-        if PatrolLogService.all_completed(
-            db,
-            patrol_run_id,
-        ):
-
-            print(">>> Patrol completed")
+        if PatrolLogService.all_completed(db, patrol_run_id):
 
             run.status = "Completed"
             run.completed_at = datetime.utcnow()
-            db.commit()
 
-            print(">>> Creating alert")
+            db.commit()
 
             AlertService.create(
                 db,
@@ -103,12 +102,10 @@ def scan_qr(
                 "Info",
             )
 
-            print(">>> Alert created")
-
         return {
             "success": True,
-            "message": "Checkpoint scanned",
-            "distance": distance,
+            "message": "Checkpoint scanned successfully",
+            "distance": round(distance, 2),
         }
 
     finally:
@@ -116,9 +113,7 @@ def scan_qr(
 
 
 @router.get("/my-patrol/{guard_id}")
-def my_patrol(
-    guard_id: int,
-):
+def my_patrol(guard_id: int):
 
     db = SessionLocal()
 
@@ -130,7 +125,6 @@ def my_patrol(
         )
 
         if not run:
-
             return {
                 "success": False,
                 "message": "No running patrol",
@@ -142,22 +136,23 @@ def my_patrol(
         )
 
         if not next_log:
-
             return {
                 "success": False,
                 "message": "Patrol completed",
             }
 
-        cp = next_log.checkpoint
+        checkpoint = next_log.checkpoint
 
         return {
             "success": True,
             "patrol_run_id": run.id,
+            "guard": run.guard.full_name,
+            "patrol": run.patrol.patrol_name,
             "sequence": next_log.sequence_no,
-            "checkpoint_id": cp.id,
-            "checkpoint_name": cp.checkpoint_name,
-            "latitude": cp.latitude,
-            "longitude": cp.longitude,
+            "checkpoint_id": checkpoint.id,
+            "checkpoint_name": checkpoint.checkpoint_name,
+            "latitude": checkpoint.latitude,
+            "longitude": checkpoint.longitude,
         }
 
     finally:

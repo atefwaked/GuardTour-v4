@@ -7,11 +7,12 @@ from fastapi.templating import Jinja2Templates
 from core.auth import login_required
 from database.connection import SessionLocal
 
+from services.alert_service import AlertService
+from services.patrol_log_service import PatrolLogService
 from services.patrol_run_service import PatrolRunService
 from services.guard_service import GuardService
 from services.patrol_template_service import PatrolTemplateService
 from services.patrol_template_detail_service import PatrolTemplateDetailService
-from services.patrol_log_service import PatrolLogService
 
 router = APIRouter(
     prefix="/patrol-runs",
@@ -52,7 +53,6 @@ def patrol_runs(request: Request):
     finally:
         db.close()
 
-
 @router.post("/create")
 def create_patrol_run(
     patrol_template_id: int = Form(...),
@@ -78,7 +78,7 @@ def create_patrol_run(
         except ValueError:
 
             return RedirectResponse(
-                url="/patrol-runs?error=running",
+                "/patrol-runs?error=running",
                 status_code=303,
             )
 
@@ -87,7 +87,17 @@ def create_patrol_run(
             patrol_template_id,
         )
 
+        print(f">>> RUN ID: {run.id}")
+        print(f">>> PATROL TEMPLATE: {patrol_template_id}")
+        print(f">>> DETAILS COUNT: {len(details)}")
+
         for detail in details:
+
+            print(
+                f">>> Creating PatrolLog: "
+                f"checkpoint={detail.checkpoint_id}, "
+                f"sequence={detail.sequence_no}"
+            )
 
             PatrolLogService.create(
                 db,
@@ -98,15 +108,16 @@ def create_patrol_run(
                 },
             )
 
+        print(">>> Patrol Logs Created")
+
+        return RedirectResponse(
+            "/patrol-runs",
+            status_code=303,
+        )
+
     finally:
         db.close()
-
-    return RedirectResponse(
-        url="/patrol-runs",
-        status_code=303,
-    )
-
-
+        
 @router.get("/{run_id}")
 def patrol_run_details(
     run_id: int,
@@ -135,11 +146,7 @@ def patrol_run_details(
 
         total = len(logs)
 
-        progress = (
-            int((completed / total) * 100)
-            if total
-            else 0
-        )
+        progress = int((completed / total) * 100) if total else 0
 
         elapsed = datetime.utcnow() - run.created_at
 
@@ -181,6 +188,79 @@ def patrol_run_details(
     finally:
         db.close()
 
+
+@router.post("/{run_id}/scan")
+def scan_checkpoint(
+    request: Request,
+    run_id: int,
+):
+
+    auth = login_required(request)
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        run = PatrolRunService.get(db, run_id)
+
+        if not run:
+            raise HTTPException(status_code=404)
+
+        next_log = PatrolLogService.get_next_pending(
+            db,
+            run_id,
+        )
+
+        if not next_log:
+
+            return RedirectResponse(
+                f"/patrol-runs/{run_id}",
+                status_code=303,
+            )
+
+        next_log.scan_time = datetime.utcnow()
+        db.commit()
+
+        print(">>> CHECKPOINT SCANNED")
+
+        if PatrolLogService.all_completed(db, run_id):
+
+            print(">>> ALL COMPLETED")
+
+            PatrolRunService.complete(
+                db,
+                run,
+            )
+
+            print(">>> BEFORE ALERT")
+
+            AlertService.create(
+                db,
+                "Patrol",
+                "Patrol Completed",
+                f"Patrol #{run.id} completed successfully",
+                "Info",
+            )
+
+            print(">>> AFTER ALERT")
+
+        return RedirectResponse(
+            f"/patrol-runs/{run_id}",
+            status_code=303,
+        )
+
+    except Exception as ex:
+
+        db.rollback()
+        print(">>> ERROR:", ex)
+        raise
+
+    finally:
+        db.close()
+
+
 @router.post("/{run_id}/complete")
 def complete_patrol(
     request: Request,
@@ -214,4 +294,4 @@ def complete_patrol(
         )
 
     finally:
-        db.close() 
+        db.close()

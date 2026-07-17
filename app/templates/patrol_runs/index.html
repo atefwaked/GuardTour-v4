@@ -3,19 +3,23 @@
 {% block content %}
 
 <div class="d-flex justify-content-between align-items-center mb-4">
-
     <div>
         <h2>
             <i class="fa-solid fa-person-walking text-primary"></i>
             Patrol Runs
         </h2>
-
-        <p class="text-muted">
+        <p class="text-muted mb-0">
             Execute and Monitor Patrols
         </p>
     </div>
-
 </div>
+
+{% if error == "running" %}
+<div class="alert alert-warning">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    This guard already has a running patrol.
+</div>
+{% endif %}
 
 <div class="card shadow-sm mb-4">
 
@@ -31,7 +35,7 @@
 
                 <div class="col-md-5">
 
-                    <label class="form-label">Patrol</label>
+                    <label class="form-label">Patrol Template</label>
 
                     <select class="form-select" name="patrol_template_id" required>
 
@@ -66,11 +70,8 @@
                     <label class="form-label">&nbsp;</label>
 
                     <button class="btn btn-success">
-
                         <i class="fa-solid fa-play"></i>
-
                         Start
-
                     </button>
 
                 </div>
@@ -86,84 +87,97 @@
 <div class="card shadow-sm">
 
     <div class="card-header">
-        <strong>Patrol Runs</strong>
+        <strong>Patrol History</strong>
     </div>
 
     <div class="card-body p-0">
 
-        <table class="table table-hover mb-0">
+        <table class="table table-hover align-middle mb-0">
 
-            <thead>
+            <thead class="table-dark">
 
                 <tr>
-
                     <th>ID</th>
-                    <th>Patrol Template</th>
+                    <th>Patrol</th>
                     <th>Guard</th>
+                    <th>Started</th>
                     <th>Status</th>
-                    <th width="120">Actions</th>
-
+                    <th width="170">Actions</th>
                 </tr>
 
             </thead>
+
             <tbody>
 
                 {% for run in runs %}
 
                 <tr>
 
-                    <td>{{ run.id }}</td>
+                    <td>#{{ run.id }}</td>
 
                     <td>{{ run.patrol.patrol_name }}</td>
 
                     <td>{{ run.guard.full_name }}</td>
 
                     <td>
+                        {{ run.started_at.strftime("%Y-%m-%d %H:%M") if run.started_at else "-" }}
+                    </td>
+
+                    <td>
 
                         {% if run.status == "Running" %}
                         <span class="badge bg-success">
-                            {{ run.status }}
+                            Running
                         </span>
+
                         {% elif run.status == "Completed" %}
                         <span class="badge bg-primary">
-                            {{ run.status }}
+                            Completed
                         </span>
+
                         {% else %}
                         <span class="badge bg-secondary">
                             {{ run.status }}
                         </span>
+
                         {% endif %}
 
                     </td>
-<td class="text-nowrap">
 
-    <a href="/patrol-runs/{{ run.id }}"
-       class="btn btn-sm btn-dark"
-       title="View">
+                    <td>
 
-        <i class="fa-solid fa-eye"></i>
+                        <a href="/patrol-runs/{{ run.id }}" class="btn btn-sm btn-dark">
+                            <i class="fa-solid fa-eye"></i>
+                        </a>
 
-    </a>
+                        {% if run.status == "Running" %}
 
-    {% if run.status == "Running" %}
+                        <form method="post" action="/patrol-runs/{{ run.id }}/complete" style="display:inline">
 
-    <form method="post"
-          action="/patrol-runs/{{ run.id }}/complete"
-          style="display:inline;">
+                            <button class="btn btn-sm btn-danger" onclick="return confirm('Complete this patrol?')">
 
-        <button class="btn btn-sm btn-success"
-                title="Complete Patrol"
-                onclick="return confirm('Complete this patrol?');">
+                                <i class="fa-solid fa-flag-checkered"></i>
 
-            <i class="fa-solid fa-check"></i>
+                            </button>
 
-        </button>
+                        </form>
 
-    </form>
+                        {% endif %}
 
-    {% endif %}
+                    </td>
 
-</td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center text-muted py-5">
+
+                        No Patrol Runs
+
+                    </td>
+
                 </tr>
 
                 {% endfor %}

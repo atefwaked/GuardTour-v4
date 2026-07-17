@@ -1,60 +1,81 @@
 <div class="sidebar">
 
+    <!-- Logo -->
     <div class="logo">
         <i class="fa-solid fa-shield-halved"></i>
-        &nbsp;
-        GuardTour
+        <span class="ms-2">GuardTour</span>
     </div>
 
-    <a href="/">
+    <!-- Dashboard -->
+    <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">
         <i class="fa-solid fa-gauge"></i>
-        Dashboard
+        <span>Dashboard</span>
     </a>
-    <a href="/live-tracking">
+
+    <!-- Live Tracking -->
+    <a href="/live-tracking" class="{% if request.url.path == '/live-tracking' %}active{% endif %}">
         <i class="fa-solid fa-map-location-dot"></i>
-        Live Tracking
+        <span>Live Tracking</span>
     </a>
 
-    <a href="/guards">
+    <!-- Alerts -->
+    <a href="/alerts" class="{% if request.url.path == '/alerts' %}active{% endif %}">
+        <i class="fa-solid fa-bell"></i>
+        <span>Alerts</span>
+    </a>
+
+    <!-- Guards -->
+    <a href="/guards" class="{% if request.url.path == '/guards' %}active{% endif %}">
         <i class="fa-solid fa-user-shield"></i>
-        Guards
+        <span>Guards</span>
     </a>
 
-    <a href="/companies">
+    <!-- Companies -->
+    <a href="/companies" class="{% if request.url.path == '/companies' %}active{% endif %}">
         <i class="fa-solid fa-building"></i>
-        Companies
+        <span>Companies</span>
     </a>
 
-    <a href="/checkpoints">
+    <!-- Checkpoints -->
+    <a href="/checkpoints" class="{% if request.url.path == '/checkpoints' %}active{% endif %}">
         <i class="fa-solid fa-location-dot"></i>
-        Checkpoints
+        <span>Checkpoints</span>
     </a>
 
-    <a href="/patrol-templates">
+    <!-- Patrol Templates -->
+    <a href="/patrol-templates" class="{% if request.url.path == '/patrol-templates' %}active{% endif %}">
         <i class="fa-solid fa-route"></i>
-        Patrols
+        <span>Patrol Templates</span>
     </a>
 
-    <a href="/devices">
+    <!-- Devices -->
+    <a href="/devices" class="{% if request.url.path == '/devices' %}active{% endif %}">
         <i class="fa-solid fa-mobile-screen"></i>
-        Devices
+        <span>Devices</span>
     </a>
 
-    <a href="/reports">
+    <!-- Reports -->
+    <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}">
         <i class="fa-solid fa-chart-column"></i>
-        Reports
+        <span>Reports</span>
     </a>
 
-    <a href="/settings">
-        <i class="fa-solid fa-gear"></i>
-        Settings
-    </a>
-    <a href="/users">
+    <!-- Users -->
+    <a href="/users" class="{% if request.url.path == '/users' %}active{% endif %}">
         <i class="fa-solid fa-users"></i>
-        Users
+        <span>Users</span>
     </a>
-    <a href="/about">
+
+    <!-- Settings -->
+    <a href="/settings" class="{% if request.url.path == '/settings' %}active{% endif %}">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+    <!-- About -->
+    <a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}">
         <i class="fa-solid fa-circle-info"></i>
-        About
+        <span>About</span>
     </a>
+
 </div>

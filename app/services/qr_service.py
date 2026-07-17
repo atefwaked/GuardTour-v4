@@ -7,15 +7,13 @@ class QRService:
     @staticmethod
     def generate(filename: str, data: str):
 
-        os.makedirs(
-            "static/uploads/qrcodes",
-            exist_ok=True,
-        )
+        folder = "static/uploads/qrcodes"
 
-        path = f"static/uploads/qrcodes/{filename}.png"
+        os.makedirs(folder, exist_ok=True)
+
+        filepath = os.path.join(folder, f"{filename}.png")
 
         img = qrcode.make(data)
-
-        img.save(path)
+        img.save(filepath)
 
         return f"{filename}.png"
