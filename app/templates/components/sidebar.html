@@ -24,6 +24,8 @@
         <span>Alerts</span>
     </a>
 
+    <hr>
+
     <!-- Guards -->
     <a href="/guards" class="{% if request.url.path == '/guards' %}active{% endif %}">
         <i class="fa-solid fa-user-shield"></i>
@@ -34,6 +36,12 @@
     <a href="/companies" class="{% if request.url.path == '/companies' %}active{% endif %}">
         <i class="fa-solid fa-building"></i>
         <span>Companies</span>
+    </a>
+
+    <!-- Devices -->
+    <a href="/devices" class="{% if request.url.path == '/devices' %}active{% endif %}">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <span>Devices</span>
     </a>
 
     <!-- Checkpoints -->
@@ -48,17 +56,21 @@
         <span>Patrol Templates</span>
     </a>
 
-    <!-- Devices -->
-    <a href="/devices" class="{% if request.url.path == '/devices' %}active{% endif %}">
-        <i class="fa-solid fa-mobile-screen"></i>
-        <span>Devices</span>
-    </a>
+    <hr>
 
     <!-- Reports -->
     <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}">
         <i class="fa-solid fa-chart-column"></i>
         <span>Reports</span>
     </a>
+
+    <!-- Audit Logs -->
+    <a href="/audit-logs" class="{% if request.url.path == '/audit-logs' %}active{% endif %}">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Audit Logs</span>
+    </a>
+
+    <hr>
 
     <!-- Users -->
     <a href="/users" class="{% if request.url.path == '/users' %}active{% endif %}">

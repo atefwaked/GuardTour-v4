@@ -8,7 +8,7 @@ from .patrol_run import PatrolRun
 from .patrol_template import PatrolTemplate
 from .patrol_template_detail import PatrolTemplateDetail
 from .user import User
-from .alert import Alert
+from .audit_log import AuditLog
 
 __all__ = [
     "Alert",
@@ -21,4 +21,5 @@ __all__ = [
     "PatrolTemplate",
     "PatrolTemplateDetail",
     "User",
+    "AuditLog"
 ]

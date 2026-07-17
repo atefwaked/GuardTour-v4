@@ -6,6 +6,7 @@ from core.auth import login_required
 from database.connection import SessionLocal
 from services.checkpoint_service import CheckpointService
 from services.qr_service import QRService
+from services.audit_service import AuditService
 
 router = APIRouter(
     prefix="/checkpoints",
@@ -25,7 +26,6 @@ def checkpoints(request: Request):
     db = SessionLocal()
 
     try:
-
         keyword = request.query_params.get("search", "").strip()
 
         if keyword:
@@ -51,6 +51,7 @@ def checkpoints(request: Request):
 
 @router.post("/create")
 def create_checkpoint(
+    request: Request,
     checkpoint_code: str = Form(...),
     checkpoint_name: str = Form(...),
     location: str = Form(""),
@@ -88,13 +89,20 @@ def create_checkpoint(
             },
         )
 
+        AuditService.log(
+            db=db,
+            action="CREATE",
+            module="Checkpoint",
+            record_id=checkpoint.id,
+            description=f"Created checkpoint '{checkpoint.checkpoint_name}'",
+            username=request.session.get("username"),
+            ip_address=request.client.host,
+        )
+
     finally:
         db.close()
 
-    return RedirectResponse(
-        "/checkpoints",
-        status_code=303,
-    )
+    return RedirectResponse("/checkpoints", status_code=303)
 
 
 @router.get("/{checkpoint_id}")
@@ -165,6 +173,7 @@ def edit_checkpoint_page(
 @router.post("/{checkpoint_id}/edit")
 def edit_checkpoint(
     checkpoint_id: int,
+    request: Request,
     checkpoint_code: str = Form(...),
     checkpoint_name: str = Form(...),
     location: str = Form(""),
@@ -189,13 +198,20 @@ def edit_checkpoint(
             },
         )
 
+        AuditService.log(
+            db=db,
+            action="UPDATE",
+            module="Checkpoint",
+            record_id=checkpoint.id,
+            description=f"Updated checkpoint '{checkpoint.checkpoint_name}'",
+            username=request.session.get("username"),
+            ip_address=request.client.host,
+        )
+
     finally:
         db.close()
 
-    return RedirectResponse(
-        "/checkpoints",
-        status_code=303,
-    )
+    return RedirectResponse("/checkpoints", status_code=303)
 
 
 @router.post("/{checkpoint_id}/delete")
@@ -212,19 +228,25 @@ def delete_checkpoint(
 
     try:
 
-        checkpoint = CheckpointService.get(
-            db,
-            checkpoint_id,
-        )
+        checkpoint = CheckpointService.get(db, checkpoint_id)
 
         if not checkpoint:
             raise HTTPException(status_code=404)
 
+        checkpoint_name = checkpoint.checkpoint_name
+
         try:
 
-            CheckpointService.delete(
-                db,
-                checkpoint,
+            CheckpointService.delete(db, checkpoint)
+
+            AuditService.log(
+                db=db,
+                action="DELETE",
+                module="Checkpoint",
+                record_id=checkpoint_id,
+                description=f"Deleted checkpoint '{checkpoint_name}'",
+                username=request.session.get("username"),
+                ip_address=request.client.host,
             )
 
         except ValueError:
@@ -237,7 +259,4 @@ def delete_checkpoint(
     finally:
         db.close()
 
-    return RedirectResponse(
-        "/checkpoints",
-        status_code=303,
-    )
+    return RedirectResponse("/checkpoints", status_code=303)

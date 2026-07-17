@@ -9,6 +9,7 @@ from config.settings import SECRET_KEY
 
 from database.base import Base
 from database.connection import engine
+from routes.audit_logs import router as audit_logs_router
 
 # Import all models so SQLAlchemy registers them
 import models
@@ -39,3 +40,4 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # Register Routers
 for router in routers:
     app.include_router(router)
+app.include_router(audit_logs_router)
