@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 import platform
+from core.version import *
 
 from database.connection import SessionLocal
 from models.guard import Guard
@@ -24,9 +25,13 @@ def about(request: Request):
             "about/index.html",
             {
                 "request": request,
-                "title": "About GuardTour",
+                "title": f"About {PRODUCT_NAME}",
 
-                "version": "4.0.0",
+                "product_name": PRODUCT_NAME,
+                "version": VERSION,
+                "author": AUTHOR,
+                "company": COMPANY,
+                "copyright": COPYRIGHT,
 
                 "python_version": platform.python_version(),
 

@@ -1,5 +1,6 @@
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
+from core.version import *
 
 router = APIRouter()
 
@@ -16,9 +17,9 @@ def settings(request: Request):
             "title": "TEST",
             "product_name": "TEST 123",
             # Product
-            "product_name": "GuardTour Enterprise",
-            "version": "1.0.0 RC1",
-            "build": "2026.07.001",
+            "product_name": PRODUCT_NAME,
+            "version": VERSION,
+            "build": BUILD,
 
             # License
             "license_status": "Active",
