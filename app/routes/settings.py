@@ -13,6 +13,16 @@ def settings(request: Request):
         "settings/index.html",
         {
             "request": request,
-            "title": "Settings"
-        }
+            "title": "TEST",
+            "product_name": "TEST 123",
+            # Product
+            "product_name": "GuardTour Enterprise",
+            "version": "1.0.0 RC1",
+            "build": "2026.07.001",
+
+            # License
+            "license_status": "Active",
+            "customer_name": "K.S.A ELTHOLATHIA",
+            "license_key": "XXXX-XXXX-XXXX-XXXX",
+        },
     )
