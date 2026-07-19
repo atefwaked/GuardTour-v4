@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Request
 from fastapi.templating import Jinja2Templates
 import platform
+
 from core.version import *
 
 from database.connection import SessionLocal
@@ -20,6 +21,7 @@ def about(request: Request):
     db = SessionLocal()
 
     try:
+       
 
         return templates.TemplateResponse(
             "about/index.html",
@@ -29,6 +31,7 @@ def about(request: Request):
 
                 "product_name": PRODUCT_NAME,
                 "version": VERSION,
+                "build": BUILD,
                 "author": AUTHOR,
                 "company": COMPANY,
                 "copyright": COPYRIGHT,
