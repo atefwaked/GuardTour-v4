@@ -29,32 +29,19 @@
 
                 <div class="col-md-3">
 
-                    <input
-                        class="form-control"
-                        name="patrol_code"
-                        placeholder="Patrol Code"
-                        required>
+                    <input class="form-control" name="patrol_code" placeholder="Patrol Code" required>
 
                 </div>
 
                 <div class="col-md-4">
 
-                    <input
-                        class="form-control"
-                        name="patrol_name"
-                        placeholder="Patrol Name"
-                        required>
+                    <input class="form-control" name="patrol_name" placeholder="Patrol Name" required>
 
                 </div>
 
                 <div class="col-md-3">
 
-                    <input
-                        type="number"
-                        class="form-control"
-                        name="expected_minutes"
-                        value="60"
-                        placeholder="Duration">
+                    <input type="number" class="form-control" name="expected_minutes" value="60" placeholder="Duration">
 
                 </div>
 
@@ -93,8 +80,7 @@
                     <th>Name</th>
                     <th>Duration</th>
                     <th>Status</th>
-                    <th width="100">Actions</th>
-
+                    <th width="180">Actions</th>
                 </tr>
 
             </thead>
@@ -116,25 +102,41 @@
                     <td>
 
                         {% if patrol.is_active %}
-                            <span class="badge bg-success">Active</span>
+                        <span class="badge bg-success">Active</span>
                         {% else %}
-                            <span class="badge bg-danger">Inactive</span>
+                        <span class="badge bg-danger">Inactive</span>
                         {% endif %}
 
                     </td>
+                    <td class="text-nowrap">
 
-                    <td>
-
-                        <a
-                            href="/patrol-templates/{{ patrol.id }}"
-                            class="btn btn-sm btn-dark">
+                        <!-- Details -->
+                        <a href="/patrol-templates/{{ patrol.id }}" class="btn btn-dark btn-sm" title="Details">
 
                             <i class="fa-solid fa-eye"></i>
 
                         </a>
 
-                    </td>
+                        <!-- Edit -->
+                        <a href="/patrol-templates/{{ patrol.id }}/edit" class="btn btn-warning btn-sm" title="Edit">
 
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+
+                        <!-- Delete -->
+                        <form method="post" action="/patrol-templates/{{ patrol.id }}/delete" style="display:inline;">
+
+                            <button type="submit" class="btn btn-danger btn-sm" title="Delete"
+                                onclick="return confirm('Delete this patrol template?');">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </form>
+
+                    </td>
                 </tr>
 
                 {% endfor %}

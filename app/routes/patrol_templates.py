@@ -118,6 +118,74 @@ def patrol_details(
         db.close()
 
 
+@router.get("/{patrol_id}/edit")
+def edit_patrol(
+    patrol_id: int,
+    request: Request,
+):
+
+    auth = login_required(request)
+    if auth:
+        return auth
+
+    db = SessionLocal()
+
+    try:
+
+        patrol = PatrolTemplateService.get(db, patrol_id)
+
+        if not patrol:
+            raise HTTPException(status_code=404)
+
+        return templates.TemplateResponse(
+            "patrol_templates/edit.html",
+            {
+                "request": request,
+                "patrol": patrol,
+                "username": request.session["username"],
+                "APP_NAME": "GuardTour Enterprise",
+            },
+        )
+
+    finally:
+        db.close()
+
+
+@router.post("/{patrol_id}/edit")
+def save_patrol(
+    patrol_id: int,
+    patrol_code: str = Form(...),
+    patrol_name: str = Form(...),
+    expected_minutes: int = Form(...),
+    description: str = Form(""),
+    is_active: bool = Form(False),
+):
+
+    db = SessionLocal()
+
+    try:
+
+        PatrolTemplateService.update(
+            db,
+            patrol_id,
+            {
+                "patrol_code": patrol_code,
+                "patrol_name": patrol_name,
+                "description": description,
+                "expected_minutes": expected_minutes,
+                "is_active": is_active,
+            },
+        )
+
+    finally:
+        db.close()
+
+    return RedirectResponse(
+        url="/patrol-templates",
+        status_code=303,
+    )
+
+
 @router.post("/{patrol_id}/add-checkpoint")
 def add_checkpoint(
     patrol_id: int,
@@ -231,5 +299,25 @@ def delete_checkpoint(
 
     return RedirectResponse(
         url=f"/patrol-templates/{patrol_id}",
+        status_code=303,
+    )
+@router.post("/{patrol_id}/delete")
+def delete_patrol(
+    patrol_id: int,
+):
+
+    db = SessionLocal()
+
+    try:
+        PatrolTemplateService.delete(
+            db,
+            patrol_id,
+        )
+
+    finally:
+        db.close()
+
+    return RedirectResponse(
+        url="/patrol-templates",
         status_code=303,
     )

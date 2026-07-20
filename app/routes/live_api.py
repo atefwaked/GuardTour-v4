@@ -1,10 +1,12 @@
 from fastapi import APIRouter
+
 from database.connection import SessionLocal
 
 from models.device import Device
 from models.checkpoint import Checkpoint
-from models.patrol_run import PatrolRun
-from models.patrol_log import PatrolLog
+
+from services.patrol_run_service import PatrolRunService
+from services.patrol_log_service import PatrolLogService
 
 router = APIRouter(
     prefix="/api/live",
@@ -20,23 +22,17 @@ def dashboard_live():
     try:
 
         devices = db.query(Device).all()
-
         checkpoints = db.query(Checkpoint).all()
-
-        runs = (
-            db.query(PatrolRun)
-            .filter(PatrolRun.status == "Running")
-            .all()
-        )
+        runs = PatrolRunService.get_running(db)
 
         return {
 
             "devices": [
 
                 {
-
                     "device_code": d.device_code,
                     "guard": d.guard.full_name if d.guard else None,
+                    "guard_id": d.guard_id,
                     "battery": d.battery,
                     "latitude": d.latitude,
                     "longitude": d.longitude,
@@ -46,7 +42,6 @@ def dashboard_live():
                         if d.last_seen
                         else None
                     ),
-                     "guard_id": d.guard_id,
                 }
 
                 for d in devices
@@ -56,13 +51,11 @@ def dashboard_live():
             "checkpoints": [
 
                 {
-
                     "id": cp.id,
                     "name": cp.checkpoint_name,
                     "latitude": cp.latitude,
                     "longitude": cp.longitude,
                     "location": cp.location,
-
                 }
 
                 for cp in checkpoints
@@ -72,7 +65,6 @@ def dashboard_live():
             "patrols": [
 
                 {
-
                     "id": run.id,
                     "guard_id": run.guard_id,
                     "guard": run.guard.full_name,
@@ -81,26 +73,18 @@ def dashboard_live():
                     "logs": [
 
                         {
-
                             "checkpoint_id": log.checkpoint_id,
                             "checkpoint": log.checkpoint.checkpoint_name,
                             "latitude": log.checkpoint.latitude,
                             "longitude": log.checkpoint.longitude,
                             "completed": log.scan_time is not None,
                             "sequence": log.sequence_no,
-
                         }
 
-                        for log in
-
-                        db.query(PatrolLog)
-                        .filter(
-                            PatrolLog.patrol_run_id == run.id
+                        for log in PatrolLogService.get_by_run_ordered(
+                            db,
+                            run.id,
                         )
-                        .order_by(
-                            PatrolLog.sequence_no.asc()
-                        )
-                        .all()
 
                     ]
 
@@ -113,7 +97,6 @@ def dashboard_live():
         }
 
     finally:
-
         db.close()
 
 
@@ -129,7 +112,6 @@ def live_devices():
         return [
 
             {
-
                 "device_code": d.device_code,
                 "guard": d.guard.full_name if d.guard else None,
                 "battery": d.battery,
@@ -141,7 +123,6 @@ def live_devices():
                     if d.last_seen
                     else None
                 ),
-
             }
 
             for d in devices
@@ -149,5 +130,4 @@ def live_devices():
         ]
 
     finally:
-
         db.close()

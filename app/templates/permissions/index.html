@@ -1,0 +1,73 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2>
+        <i class="fa-solid fa-key me-2"></i>
+        Permissions
+    </h2>
+
+    <button class="btn btn-primary">
+        <i class="fa-solid fa-plus"></i>
+        Add Permission
+    </button>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <table class="table table-hover">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Permission</th>
+                    <th>Description</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for permission in permissions %}
+
+                <tr>
+
+                    <td>{{ permission.id }}</td>
+
+                    <td>
+
+                        <strong>
+
+                            {{ permission.permission_name }}
+
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {{ permission.description or "-" }}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

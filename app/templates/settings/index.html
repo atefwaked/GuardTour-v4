@@ -3,92 +3,270 @@
 {% block content %}
 
 <div class="container-fluid">
-    <h2>System Settings</h2>
-    <p class="text-muted">
-        Manage your GuardTour Enterprise configuration.
-    </p>
 
-    <div class="row mt-4">
-
-        <!-- General --><a href="/settings/general" class="text-decoration-none text-dark">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>General</h5>
-                    <p>Company information and language.</p>
-                </div>
-            </div>
-        </a>
-        <!-- Product -->
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-body">
-
-                    <h5>Product</h5>
-
-                    <hr>
-
-                    <p><strong>Name:</strong> {{ product_name }}</p>
-
-                    <p><strong>Version:</strong> {{ version }}</p>
-
-                    <p><strong>Build:</strong> {{ build }}</p>
-
-                </div>
-            </div>
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">System Settings</h2>
+            <p class="text-muted mb-0">
+                Configure your GuardTour Enterprise system.
+            </p>
         </div>
 
-        <!-- License -->
-        <!-- License -->
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
+        <button id="saveSettings" class="btn btn-primary">
+            <i class="bi bi-floppy"></i>
+            Save Settings
+        </button>
+    </div>
+
+    <div class="row">
+
+        <!-- ================= Left ================= -->
+
+        <div class="col-lg-8">
+
+            <!-- Company -->
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Company Information</h5>
+                </div>
+
                 <div class="card-body">
 
-                    <h5>License</h5>
+                    <div class="row">
 
-                    <hr>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Company Name</label>
+                            <input id="company_name" class="form-control" value="{{ company_name }}">
+                        </div>
 
-                    <p><strong>Status:</strong> {{ license_status }}</p>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone</label>
+                            <input id="company_phone" class="form-control" value="{{ company_phone }}">
+                        </div>
 
-                    <p><strong>Customer:</strong> {{ customer_name }}</p>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input id="company_email" class="form-control" value="{{ company_email }}">
+                        </div>
 
-                    <p><strong>Key:</strong> {{ license_key }}</p>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Website</label>
+                            <input id="company_website" class="form-control" value="{{ company_website }}">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea id="company_address" class="form-control"
+                                rows="3">{{ company_address }}</textarea>
+                        </div>
+
+                    </div>
 
                 </div>
+
             </div>
+
+            <!-- Localization -->
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Localization</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Language</label>
+                            <input id="language" class="form-control" value="{{ language }}">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Time Zone</label>
+                            <input id="timezone" class="form-control" value="{{ timezone }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Date Format</label>
+                            <input id="date_format" class="form-control" value="{{ date_format }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Time Format</label>
+                            <input id="time_format" class="form-control" value="{{ time_format }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Map -->
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Map Settings</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+                            <label class="form-label">Provider</label>
+                            <input id="map_provider" class="form-control" value="{{ map_provider }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Latitude</label>
+                            <input id="default_latitude" class="form-control" value="{{ default_latitude }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Longitude</label>
+                            <input id="default_longitude" class="form-control" value="{{ default_longitude }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Zoom</label>
+                            <input id="default_zoom" class="form-control" value="{{ default_zoom }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <!-- Backup -->
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>Backup</h5>
-                    <p>Backup and restore database.</p>
-                </div>
-            </div>
-        </div>
+        <!-- ================= Right ================= -->
 
-        <!-- System -->
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>System</h5>
-                    <p>Database and server information.</p>
-                </div>
-            </div>
-        </div>
+        <div class="col-lg-4">
 
-        <!-- About -->
-        <div class="col-md-4 mb-3">
-            <div class="card h-100">
-                <div class="card-body">
-                    <h5>About</h5>
-                    <p>Product and developer information.</p>
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    Product Information
                 </div>
+
+                <div class="card-body">
+
+                    <p><strong>Name</strong><br>{{ product_name }}</p>
+                    <p><strong>Version</strong><br>{{ version }}</p>
+                    <p><strong>Build</strong><br>{{ build }}</p>
+
+                </div>
+
             </div>
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    License
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Status</strong><br>{{ license_status }}</p>
+                    <p><strong>Customer</strong><br>{{ customer_name }}</p>
+                    <p><strong>Key</strong><br>{{ license_key }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Security
+                </div>
+
+                <div class="card-body">
+
+                    <div class="form-check form-switch">
+
+                        <input id="maintenance_mode" class="form-check-input" type="checkbox" {% if
+                            maintenance_mode=="true" %}checked{% endif %}>
+
+                        <label class="form-check-label">
+                            Maintenance Mode
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
 
 </div>
+<script>
+    document.getElementById("saveSettings").addEventListener("click", async () => {
+
+        const payload = {
+            company_name: document.getElementById("company_name").value,
+            company_address: document.getElementById("company_address").value,
+            company_phone: document.getElementById("company_phone").value,
+            company_email: document.getElementById("company_email").value,
+            company_website: document.getElementById("company_website").value,
+
+            language: document.getElementById("language").value,
+            timezone: document.getElementById("timezone").value,
+            date_format: document.getElementById("date_format").value,
+            time_format: document.getElementById("time_format").value,
+
+            map_provider: document.getElementById("map_provider").value,
+            default_latitude: document.getElementById("default_latitude").value,
+            default_longitude: document.getElementById("default_longitude").value,
+            default_zoom: document.getElementById("default_zoom").value,
+
+            maintenance_mode: document.getElementById("maintenance_mode").checked
+        };
+
+        try {
+
+            const response = await fetch("/settings/save", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            console.log("Status:", response.status);
+
+            const text = await response.text();
+            console.log("Response:", text);
+
+            if (!response.ok) {
+                alert("HTTP Error: " + response.status);
+                return;
+            }
+
+            const result = JSON.parse(text);
+
+            if (result.success) {
+                alert(result.message);
+            } else {
+                alert("Save failed.");
+            }
+
+        } catch (err) {
+            console.error(err);
+            alert("JavaScript Error");
+        }
+
+    });
+</script>
 
 {% endblock %}

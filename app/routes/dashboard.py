@@ -9,10 +9,10 @@ from database.connection import SessionLocal
 from models.guard import Guard
 from models.company import Company
 from models.checkpoint import Checkpoint
-from models.patrol_run import PatrolRun
-from models.patrol_log import PatrolLog
 from models.device import Device
+from models.patrol_log import PatrolLog
 
+from services.patrol_run_service import PatrolRunService
 
 router = APIRouter(tags=["Dashboard"])
 
@@ -49,20 +49,11 @@ def dashboard(request: Request):
 
         total_checkpoints = db.query(Checkpoint).count()
 
-        running_patrols = (
-            db.query(PatrolRun)
-            .filter(PatrolRun.status == "Running")
-            .count()
-        )
+        running_patrols = PatrolRunService.count_running(db)
 
-        completed_today = (
-            db.query(PatrolRun)
-            .filter(
-                PatrolRun.status == "Completed",
-                PatrolRun.completed_at.is_not(None),
-                PatrolRun.completed_at >= today_start,
-            )
-            .count()
+        completed_today = PatrolRunService.count_completed_today(
+            db,
+            today_start,
         )
 
         online_devices = (
@@ -77,12 +68,7 @@ def dashboard(request: Request):
             .count()
         )
 
-        active_runs = (
-            db.query(PatrolRun)
-            .filter(PatrolRun.status == "Running")
-            .order_by(PatrolRun.id.desc())
-            .all()
-        )
+        active_runs = PatrolRunService.get_running(db)
 
         dashboard_runs = []
 
@@ -130,19 +116,14 @@ def dashboard(request: Request):
                 "request": request,
                 "APP_NAME": "GuardTour Enterprise",
                 "username": request.session["username"],
-
                 "total_guards": total_guards,
                 "active_guards": active_guards,
-
                 "total_companies": total_companies,
                 "total_checkpoints": total_checkpoints,
-
                 "running_patrols": running_patrols,
                 "completed_today": completed_today,
-
                 "online_devices": online_devices,
                 "low_battery": low_battery,
-
                 "dashboard_runs": dashboard_runs,
             },
         )

@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from sqlalchemy.orm import Session
 
 from models.patrol_log import PatrolLog
@@ -17,7 +19,30 @@ class PatrolLogService:
         return item
 
     @staticmethod
-    def get_by_run(db: Session, run_id: int):
+    def get(db: Session, log_id: int):
+
+        return (
+            db.query(PatrolLog)
+            .filter(PatrolLog.id == log_id)
+            .first()
+        )
+
+    @staticmethod
+    def get_all(db: Session):
+
+        return (
+            db.query(PatrolLog)
+            .order_by(
+                PatrolLog.sequence_no.asc()
+            )
+            .all()
+        )
+
+    @staticmethod
+    def get_by_run(
+        db: Session,
+        run_id: int,
+    ):
 
         return (
             db.query(PatrolLog)
@@ -31,32 +56,32 @@ class PatrolLogService:
         )
 
     @staticmethod
-    def get_pending(
+    def get_by_run_ordered(
         db: Session,
-        patrol_run_id: int,
-        checkpoint_id: int,
+        run_id: int,
     ):
 
         return (
             db.query(PatrolLog)
             .filter(
-                PatrolLog.patrol_run_id == patrol_run_id,
-                PatrolLog.checkpoint_id == checkpoint_id,
-                PatrolLog.scan_time.is_(None),
+                PatrolLog.patrol_run_id == run_id
             )
-            .first()
+            .order_by(
+                PatrolLog.sequence_no.asc()
+            )
+            .all()
         )
 
     @staticmethod
     def get_next_pending(
         db: Session,
-        patrol_run_id: int,
+        run_id: int,
     ):
 
         return (
             db.query(PatrolLog)
             .filter(
-                PatrolLog.patrol_run_id == patrol_run_id,
+                PatrolLog.patrol_run_id == run_id,
                 PatrolLog.scan_time.is_(None),
             )
             .order_by(
@@ -64,33 +89,32 @@ class PatrolLogService:
             )
             .first()
         )
-    
+
     @staticmethod
     def all_completed(
         db: Session,
-        patrol_run_id: int,
+        run_id: int,
     ):
 
-        remaining = (
+        return (
             db.query(PatrolLog)
             .filter(
-                PatrolLog.patrol_run_id == patrol_run_id,
+                PatrolLog.patrol_run_id == run_id,
                 PatrolLog.scan_time.is_(None),
             )
             .count()
+            == 0
         )
 
-        print(f">>> Remaining checkpoints: {remaining}")
+    @staticmethod
+    def scan(
+        db: Session,
+        log: PatrolLog,
+    ):
 
-        return remaining == 0
+        log.scan_time = datetime.utcnow()
 
-        remaining = (
-            db.query(PatrolLog)
-            .filter(
-                PatrolLog.patrol_run_id == patrol_run_id,
-                PatrolLog.scan_time.is_(None),
-            )
-            .count()
-        )
+        db.commit()
+        db.refresh(log)
 
-        return remaining == 0
+        return log
