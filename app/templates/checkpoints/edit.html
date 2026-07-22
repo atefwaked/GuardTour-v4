@@ -12,11 +12,8 @@
         </h2>
 
         <a href="/checkpoints" class="btn btn-secondary">
-
             <i class="fa-solid fa-arrow-left"></i>
-
             Back
-
         </a>
 
     </div>
@@ -30,43 +27,56 @@
                 <div class="row g-3">
 
                     <div class="col-md-4">
-
                         <label class="form-label">
                             Checkpoint Code
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="checkpoint_code"
-                            value="{{ checkpoint.checkpoint_code }}"
+                        <input class="form-control" name="checkpoint_code" value="{{ checkpoint.checkpoint_code }}"
                             required>
-
                     </div>
 
                     <div class="col-md-5">
-
                         <label class="form-label">
                             Checkpoint Name
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="checkpoint_name"
-                            value="{{ checkpoint.checkpoint_name }}"
+                        <input class="form-control" name="checkpoint_name" value="{{ checkpoint.checkpoint_name }}"
                             required>
-
                     </div>
 
                     <div class="col-md-3">
-
                         <label class="form-label">
                             Location
                         </label>
 
-                        <input
-                            class="form-control"
-                            name="location"
-                            value="{{ checkpoint.location or '' }}">
+                        <input class="form-control" name="location" value="{{ checkpoint.location or '' }}">
+                    </div>
+
+                </div>
+
+                <div class="row g-3 mt-2">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Latitude
+                        </label>
+
+                        <input type="number" step="any" class="form-control" name="latitude"
+                            value="{{ checkpoint.latitude if checkpoint.latitude is not none else '' }}"
+                            placeholder="30.123456">
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Longitude
+                        </label>
+
+                        <input type="number" step="any" class="form-control" name="longitude"
+                            value="{{ checkpoint.longitude if checkpoint.longitude is not none else '' }}"
+                            placeholder="31.234567">
 
                     </div>
 
@@ -74,9 +84,7 @@
 
                 <hr>
 
-                <button
-                    type="submit"
-                    class="btn btn-success">
+                <button type="submit" class="btn btn-success">
 
                     <i class="fa-solid fa-floppy-disk"></i>
 
@@ -84,9 +92,7 @@
 
                 </button>
 
-                <a
-                    href="/checkpoints"
-                    class="btn btn-secondary">
+                <a href="/checkpoints" class="btn btn-secondary">
 
                     Cancel
 

@@ -680,7 +680,46 @@
 
     loadDashboard();
 
-    setInterval(loadDashboard, 5000);
+    // أول تحميل
+    loadDashboard();
+
+    // WebSocket
+    const protocol = window.location.protocol === "https:" ? "wss" : "ws";
+
+    const socket = new WebSocket(
+        `${protocol}://${window.location.host}/ws/live`
+    );
+    socket.onmessage = async (event) => {
+
+        console.log("📩 Raw WS:", event.data);
+
+        try {
+
+            const message = JSON.parse(event.data);
+
+            console.log("📨 Parsed WS:", message);
+
+            console.log("🔄 Calling loadDashboard()");
+
+            await loadDashboard();
+
+            console.log("✅ Dashboard Reloaded");
+
+        } catch (err) {
+
+            console.error("❌ loadDashboard failed:", err);
+
+        }
+
+    };
+    socket.onclose = () => {
+
+        console.log("❌ Live Dashboard Disconnected");
+
+        // احتياطياً إذا انقطع الـ WebSocket
+        setInterval(loadDashboard, 5000);
+
+    };
 </script>
 
 

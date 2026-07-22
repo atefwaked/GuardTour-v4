@@ -1,5 +1,8 @@
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+import asyncio
+
 from websocket.manager import manager
+
 router = APIRouter()
 
 
@@ -10,7 +13,17 @@ async def websocket_endpoint(websocket: WebSocket):
 
     try:
         while True:
-            await websocket.receive_text()
+            try:
+                await asyncio.wait_for(
+                    websocket.receive_text(),
+                    timeout=30
+                )
+            except asyncio.TimeoutError:
+                # إبقاء الاتصال حيًا
+                continue
 
     except WebSocketDisconnect:
+        print(">>> WebSocket disconnected")
+
+    finally:
         manager.disconnect(websocket)

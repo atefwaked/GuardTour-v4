@@ -5,6 +5,7 @@ from fastapi import APIRouter, Form, HTTPException
 from database.connection import SessionLocal
 from services.alert_service import AlertService
 from services.gps_service import GPSService
+from services.live_event_service import LiveEventService
 from services.patrol_log_service import PatrolLogService
 from services.patrol_run_service import PatrolRunService
 
@@ -39,20 +40,33 @@ def scan_qr(
             patrol_run_id,
         )
 
+        print("========== SCAN REQUEST ==========")
+        print(f"Run ID: {patrol_run_id}")
+        print(f"Checkpoint Received: {checkpoint_id}")
+
+        if next_log:
+            print(f"Expected Checkpoint: {next_log.checkpoint_id}")
+            print(f"Scan Time: {next_log.scan_time}")
+
         if not next_log:
+            print(">>> ERROR: Patrol already completed")
             raise HTTPException(
                 status_code=400,
                 detail="Patrol already completed",
             )
 
         if next_log.checkpoint_id != checkpoint_id:
+            print(
+                f">>> ERROR: Wrong checkpoint order "
+                f"(expected={next_log.checkpoint_id}, received={checkpoint_id})"
+            )
             raise HTTPException(
                 status_code=400,
                 detail="Wrong checkpoint order",
             )
 
-        # منع إعادة مسح نفس النقطة
         if next_log.scan_time is not None:
+            print(">>> ERROR: Checkpoint already scanned")
             raise HTTPException(
                 status_code=400,
                 detail="Checkpoint already scanned",
@@ -67,6 +81,7 @@ def scan_qr(
         )
 
         if not inside:
+            print(f">>> ERROR: Too far ({distance:.2f}m)")
             return {
                 "success": False,
                 "message": "Too far from checkpoint",
@@ -75,7 +90,6 @@ def scan_qr(
 
         next_log.scan_time = datetime.utcnow()
 
-        # إذا كانت هذه الأعمدة موجودة في الموديل
         if hasattr(next_log, "scan_latitude"):
             next_log.scan_latitude = latitude
 
@@ -86,6 +100,12 @@ def scan_qr(
             next_log.scan_distance = distance
 
         db.commit()
+        db.refresh(next_log)
+
+        print(">>> CHECKPOINT SAVED")
+
+        # إرسال الحدث لجميع شاشات الـ Dashboard
+        LiveEventService.checkpoint_scanned(next_log)
 
         if PatrolLogService.all_completed(db, patrol_run_id):
 
@@ -93,6 +113,7 @@ def scan_qr(
             run.completed_at = datetime.utcnow()
 
             db.commit()
+            db.refresh(run)
 
             AlertService.create(
                 db,
@@ -101,6 +122,9 @@ def scan_qr(
                 f"{run.patrol.patrol_name} completed successfully by {run.guard.full_name}",
                 "Info",
             )
+
+            if hasattr(LiveEventService, "patrol_completed"):
+                LiveEventService.patrol_completed(run)
 
         return {
             "success": True,

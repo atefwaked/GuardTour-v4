@@ -55,6 +55,8 @@ def create_checkpoint(
     checkpoint_code: str = Form(...),
     checkpoint_name: str = Form(...),
     location: str = Form(""),
+    latitude: float | None = Form(None),
+    longitude: float | None = Form(None),
 ):
 
     db = SessionLocal()
@@ -68,6 +70,8 @@ def create_checkpoint(
                 "checkpoint_name": checkpoint_name,
                 "company_id": None,
                 "location": location,
+                "latitude": latitude,
+                "longitude": longitude,
                 "qr_code": "",
                 "nfc_uid": "",
                 "rfid_uid": "",
@@ -177,6 +181,8 @@ def edit_checkpoint(
     checkpoint_code: str = Form(...),
     checkpoint_name: str = Form(...),
     location: str = Form(""),
+    latitude: float | None = Form(None),
+    longitude: float | None = Form(None),
 ):
 
     db = SessionLocal()
@@ -195,6 +201,8 @@ def edit_checkpoint(
                 "checkpoint_code": checkpoint_code,
                 "checkpoint_name": checkpoint_name,
                 "location": location,
+                "latitude": latitude,
+                "longitude": longitude,
             },
         )
 

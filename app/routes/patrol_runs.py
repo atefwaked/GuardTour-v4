@@ -8,6 +8,7 @@ from core.auth import login_required
 from database.connection import SessionLocal
 
 from services.alert_service import AlertService
+from services.live_event_service import LiveEventService
 from services.patrol_log_service import PatrolLogService
 from services.patrol_run_service import PatrolRunService
 from services.guard_service import GuardService
@@ -204,13 +205,17 @@ def scan_checkpoint(
         next_log.scan_time = datetime.utcnow()
         db.commit()
 
+        db.refresh(next_log)
+        LiveEventService.checkpoint_scanned(next_log)
+
         if PatrolLogService.all_completed(db, run_id):
 
             PatrolRunService.complete(
                 db,
                 run,
             )
-
+            db.refresh(run)
+            LiveEventService.patrol_completed(run)
             AlertService.create(
                 db,
                 "Patrol",

@@ -22,39 +22,43 @@
 <div class="card shadow-sm">
 
     <div class="card-body">
-
         <form method="post" action="/checkpoints/create">
 
             <div class="row g-3">
 
                 <div class="col-md-3">
 
-                    <input
-                        class="form-control"
-                        name="checkpoint_code"
-                        placeholder="Checkpoint Code"
-                        required>
-
-                </div>
-
-                <div class="col-md-4">
-
-                    <input
-                        class="form-control"
-                        name="checkpoint_name"
-                        placeholder="Checkpoint Name"
-                        required>
+                    <input class="form-control" name="checkpoint_code" placeholder="Checkpoint Code" required>
 
                 </div>
 
                 <div class="col-md-3">
 
-                    <input
-                        class="form-control"
-                        name="location"
-                        placeholder="Location">
+                    <input class="form-control" name="checkpoint_name" placeholder="Checkpoint Name" required>
 
                 </div>
+
+                <div class="col-md-2">
+
+                    <input class="form-control" name="location" placeholder="Location">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <input type="number" step="any" class="form-control" name="latitude" placeholder="Latitude">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <input type="number" step="any" class="form-control" name="longitude" placeholder="Longitude">
+
+                </div>
+
+            </div>
+
+            <div class="row mt-3">
 
                 <div class="col-md-2 d-grid">
 
@@ -90,6 +94,8 @@
                     <th>Code</th>
                     <th>Name</th>
                     <th>Location</th>
+                    <th>Latitude</th>
+                    <th>Longitude</th>
                     <th>Status</th>
                     <th width="90">Actions</th>
 
@@ -111,6 +117,10 @@
 
                     <td>{{ cp.location }}</td>
 
+                    <td>{{ cp.latitude or '-' }}</td>
+
+                    <td>{{ cp.longitude or '-' }}</td>
+
                     <td>
 
                         {% if cp.is_active %}
@@ -131,41 +141,30 @@
 
                     <td class="text-nowrap">
 
-    <a
-        href="/checkpoints/{{ cp.id }}"
-        class="btn btn-sm btn-dark"
-        title="View">
+                        <a href="/checkpoints/{{ cp.id }}" class="btn btn-sm btn-dark" title="View">
 
-        <i class="fa-solid fa-eye"></i>
+                            <i class="fa-solid fa-eye"></i>
 
-    </a>
+                        </a>
 
-    <a
-        href="/checkpoints/{{ cp.id }}/edit"
-        class="btn btn-sm btn-primary"
-        title="Edit">
+                        <a href="/checkpoints/{{ cp.id }}/edit" class="btn btn-sm btn-primary" title="Edit">
 
-        <i class="fa-solid fa-pen"></i>
+                            <i class="fa-solid fa-pen"></i>
 
-    </a>
+                        </a>
 
-    <form
-        method="post"
-        action="/checkpoints/{{ cp.id }}/delete"
-        style="display:inline;">
+                        <form method="post" action="/checkpoints/{{ cp.id }}/delete" style="display:inline;">
 
-        <button
-            type="submit"
-            class="btn btn-sm btn-danger"
-            onclick="return confirm('Delete this checkpoint?');">
+                            <button type="submit" class="btn btn-sm btn-danger"
+                                onclick="return confirm('Delete this checkpoint?');">
 
-            <i class="fa-solid fa-trash"></i>
+                                <i class="fa-solid fa-trash"></i>
 
-        </button>
+                            </button>
 
-    </form>
+                        </form>
 
-</td>
+                    </td>
 
                 </tr>
 

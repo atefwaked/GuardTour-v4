@@ -3,6 +3,7 @@ from datetime import datetime
 from sqlalchemy.orm import Session
 
 from models.patrol_log import PatrolLog
+from services.live_event_service import LiveEventService
 
 
 class PatrolLogService:
@@ -116,5 +117,8 @@ class PatrolLogService:
 
         db.commit()
         db.refresh(log)
+
+        # إرسال حدث لحظي إلى الـ Dashboard
+        LiveEventService.checkpoint_scanned(log)
 
         return log
