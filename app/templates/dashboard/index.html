@@ -1,0 +1,893 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="row mb-4">
+
+        <div class="col">
+
+            <h2>
+
+                <i class="fa-solid fa-gauge-high text-primary"></i>
+
+                Dashboard
+
+            </h2>
+
+            <p class="text-muted">
+
+                GuardTour Enterprise Live Operations
+
+            </p>
+            <div class="row mb-4">
+
+                <div class="col">
+
+                    <div class="card shadow-sm border-0">
+
+                        <div class="card-body d-flex flex-wrap gap-2">
+
+                            <a href="/patrol-runs" class="btn btn-primary">
+                                <i class="fa-solid fa-play me-2"></i>
+                                New Patrol
+                            </a>
+
+                            <a href="/guards" class="btn btn-outline-primary">
+                                <i class="fa-solid fa-user-plus me-2"></i>
+                                Add Guard
+                            </a>
+
+                            <a href="/checkpoints" class="btn btn-outline-success">
+                                <i class="fa-solid fa-location-dot me-2"></i>
+                                Checkpoints
+                            </a>
+
+                            <a href="/live-tracking" class="btn btn-outline-warning">
+                                <i class="fa-solid fa-satellite me-2"></i>
+                                Live Tracking
+                            </a>
+
+                            <a href="/reports" class="btn btn-outline-dark">
+                                <i class="fa-solid fa-chart-column me-2"></i>
+                                Reports
+                            </a>
+
+                            <button onclick="loadDashboard()" class="btn btn-outline-secondary ms-auto">
+                                <i class="fa-solid fa-rotate"></i>
+                                Refresh
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="row g-3 mb-4">
+
+        <div class="col-lg-2 col-md-4">
+            <div class="card kpi-card border-0">
+
+                <div class="card-body">
+
+                    <div class="d-flex justify-content-between align-items-start">
+
+                        <div>
+
+                            <div class="kpi-title">
+                                Active Guards
+                            </div>
+
+                            <h2 class="kpi-value">
+                                {{ active_guards }}
+                            </h2>
+
+                            <div class="kpi-change text-success">
+                                <i class="fa-solid fa-arrow-trend-up"></i>
+                                System Ready
+                            </div>
+
+                        </div>
+
+                        <div class="kpi-icon bg-primary">
+
+                            <i class="fa-solid fa-user-shield"></i>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-person-running fa-2x text-success mb-2"></i>
+
+                    <h3>{{ running_patrols }}</h3>
+
+                    <small class="text-muted">
+
+                        Running Patrols
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-circle-check fa-2x text-info mb-2"></i>
+
+                    <h3>{{ completed_today }}</h3>
+
+                    <small class="text-muted">
+
+                        Completed Today
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-mobile-screen-button fa-2x text-warning mb-2"></i>
+
+                    <h3>{{ online_devices }}</h3>
+
+                    <small class="text-muted">
+
+                        Online Devices
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-battery-quarter fa-2x text-danger mb-2"></i>
+
+                    <h3>{{ low_battery }}</h3>
+
+                    <small class="text-muted">
+
+                        Low Battery
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-2 col-md-4">
+
+            <div class="card shadow-sm border-0">
+
+                <div class="card-body text-center">
+
+                    <i class="fa-solid fa-location-dot fa-2x text-secondary mb-2"></i>
+
+                    <h3>{{ total_checkpoints }}</h3>
+
+                    <small class="text-muted">
+
+                        Checkpoints
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="card shadow-sm">
+
+        <div class="card-header">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            Live Patrols
+
+        </div>
+
+        <div class="card-body p-0">
+
+            <table class="table table-hover align-middle mb-0">
+
+                <thead class="table-light">
+
+                    <tr>
+                        <th>ID</th>
+                        <th>Guard</th>
+                        <th>Patrol</th>
+                        <th width="260">Progress</th>
+                        <th>Next Checkpoint</th>
+                        <th>Status</th>
+                        <th class="text-center">Actions</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in dashboard_runs %}
+
+                    <tr>
+
+                        <td>{{ item.run.id }}</td>
+
+                        <td>{{ item.run.guard.full_name }}</td>
+
+                        <td>{{ item.run.patrol.patrol_name }}</td>
+
+                        <td>
+                            {% set percent = (item.completed*100/item.total) if item.total else 0 %}
+
+                            <div class="progress shadow-sm" style="height:22px;border-radius:20px;">
+
+                                <div class="progress-bar progress-bar-striped progress-bar-animated bg-success"
+                                    role="progressbar" style="width: {{ percent }}%">
+
+                                    {{ percent|round|int }}%
+
+                                </div>
+
+                            </div>
+
+                            <div class="small text-muted mt-1">
+
+                                {{ item.completed }} / {{ item.total }} Checkpoints
+
+                            </div>
+                        </td>
+                        <td>
+
+                            {% if item.next %}
+
+                            {{ item.next.checkpoint.checkpoint_name }}
+
+                            {% else %}
+
+                            <span class="text-success fw-bold">
+
+                                Completed
+
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            <span class="badge bg-success">
+
+                                {{ item.run.status }}
+
+                            </span>
+
+                        </td>
+                        <td class="text-center">
+
+                            <a href="/patrol-runs/{{ item.run.id }}" class="btn btn-sm btn-outline-primary me-1"
+                                title="View">
+
+                                <i class="fa-solid fa-eye"></i>
+
+                            </a>
+
+                            <button class="btn btn-sm btn-outline-success" onclick="focusRun({{ item.run.id }})"
+                                title="Track">
+
+                                <i class="fa-solid fa-location-crosshairs"></i>
+
+                            </button>
+
+                        </td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="7" class="text-center text-muted py-5">
+
+                            No Running Patrols
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="row mt-4">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <i class="fa-solid fa-map-location-dot"></i>
+
+                    Live Map
+
+                </div>
+
+                <div class="card-body">
+
+                    <div id="map" style="height:550px;"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    <i class="fa-solid fa-server"></i>
+
+                    System Status
+
+                </div>
+
+                <div class="card-body">
+
+                    <h6 class="fw-bold mb-3">
+                        <i class="fa-solid fa-bolt text-warning me-2"></i>
+                        Live Events
+                    </h6>
+
+                    <div class="timeline">
+
+                        <div class="timeline-item">
+                            <span class="dot bg-success"></span>
+                            <div>
+                                <strong>Guard Online</strong><br>
+                                <small class="text-muted">System Connected</small>
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="dot bg-primary"></span>
+                            <div>
+                                <strong>{{ running_patrols }}</strong> Running Patrols
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="dot bg-warning"></span>
+                            <div>
+                                <strong>{{ online_devices }}</strong> Devices Online
+                            </div>
+                        </div>
+
+                        <div class="timeline-item">
+                            <span class="dot bg-danger"></span>
+                            <div>
+                                Battery Alerts:
+                                <strong>{{ low_battery }}</strong>
+                            </div>
+                        </div>
+
+                        <hr>
+                        <table class="table table-sm mb-0">
+
+                            <tr>
+                                <td>API</td>
+                                <td><span class="badge bg-success">Online</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>Database</td>
+                                <td><span class="badge bg-success">Connected</span></td>
+                            </tr>
+
+                            <tr>
+                                <td>WebSocket</td>
+                                <td><span class="badge bg-success">Running</span></td>
+                            </tr>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% endblock %}
+{% block scripts %}
+
+<script>
+
+    let dashboardData = null;
+    let map = null;
+    let socket = null;
+
+    const deviceMarkers = {};
+    const checkpointMarkers = {};
+
+    let patrolLines = [];
+    let currentPositionMarker = null;
+
+    let followGuard = false;
+    let followedGuardId = null;
+    function initMap() {
+
+        map = L.map("map").setView([30.1245, 31.2355], 15);
+
+        setTimeout(() => {
+            map.invalidateSize();
+        }, 100);
+
+        L.tileLayer(
+            "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            {
+                attribution: "© OpenStreetMap",
+                maxZoom: 19
+            }
+        ).addTo(map);
+
+    }
+
+
+    function clearPatrolLines() {
+
+        patrolLines.forEach(line => {
+
+            map.removeLayer(line);
+
+        });
+
+        patrolLines = [];
+
+    }
+
+
+    async function loadDashboard() {
+
+        const response = await fetch("/api/live/dashboard");
+
+        dashboardData = await response.json();
+
+        clearPatrolLines();
+
+        drawDevices();
+
+        drawCheckpoints();
+
+        drawPatrolProgress();
+
+        drawPatrolRoutes();
+
+    }
+
+
+
+    function drawDevices() {
+
+        dashboardData.devices.forEach(device => {
+
+            if (
+                device.latitude == null ||
+                device.longitude == null
+            ) {
+                return;
+            }
+
+            const latlng = [
+                device.latitude,
+                device.longitude
+            ];
+
+            const popup = `
+<b>${device.guard}</b><br>
+Device: ${device.device_code}<br>
+Battery: ${device.battery}%<br>
+Status: ${device.online ? "🟢 Online" : "⚪ Offline"}
+`;
+
+            if (deviceMarkers[device.device_code]) {
+
+                deviceMarkers[device.device_code]
+                    .setLatLng(latlng)
+                    .setPopupContent(popup);
+
+            } else {
+
+                deviceMarkers[device.device_code] = L.marker(
+                    latlng,
+                    {
+                        icon: guardIcon
+                    }
+                )
+                    .addTo(map)
+                    .bindPopup(popup);
+
+            }
+
+            if (
+                followGuard &&
+                device.guard_id === followedGuardId
+            ) {
+
+                map.panTo(latlng, {
+                    animate: true
+                });
+
+            }
+
+        });
+
+    }
+    const guardIcon = L.icon({
+        iconUrl: "/static/images/guard-marker.png",
+        iconSize: [40, 40],
+        iconAnchor: [20, 40],
+        popupAnchor: [0, -35]
+    });
+    function drawCheckpoints() {
+
+        dashboardData.checkpoints.forEach(cp => {
+
+            if (
+                cp.latitude == null ||
+                cp.longitude == null
+            ) {
+                return;
+            }
+
+            const latlng = [
+                cp.latitude,
+                cp.longitude
+            ];
+
+            if (checkpointMarkers[cp.id]) {
+
+                checkpointMarkers[cp.id].setLatLng(latlng);
+
+            } else {
+
+                checkpointMarkers[cp.id] = L.circleMarker(
+                    latlng,
+                    {
+                        radius: 8,
+                        color: "#0d6efd",
+                        fillColor: "#0d6efd",
+                        fillOpacity: 1,
+                        weight: 2
+                    }
+                )
+                    .addTo(map)
+                    .bindPopup(
+                        `<b>${cp.name}</b><br>${cp.location}`
+                    );
+
+            }
+
+        });
+
+    }
+    function drawPatrolProgress() {
+
+        dashboardData.patrols.forEach(run => {
+
+            let nextFound = false;
+
+            run.logs.forEach(log => {
+
+                const marker = checkpointMarkers[log.checkpoint_id];
+
+                if (!marker) return;
+
+                if (log.completed) {
+
+                    marker.setStyle({
+                        color: "#28a745",
+                        fillColor: "#28a745"
+                    });
+
+                } else if (!nextFound) {
+
+                    marker.setStyle({
+                        color: "#ff9800",
+                        fillColor: "#ff9800"
+                    });
+
+                    nextFound = true;
+
+                } else {
+
+                    marker.setStyle({
+                        color: "#0d6efd",
+                        fillColor: "#0d6efd"
+                    });
+
+                }
+
+            });
+
+        });
+
+    }
+    function drawPatrolRoutes() {
+
+        dashboardData.patrols.forEach(run => {
+
+            const completedPts = [];
+            const remainingPts = [];
+            let currentPoint = null;
+
+            run.logs.forEach(log => {
+
+                if (
+                    log.latitude == null ||
+                    log.longitude == null
+                ) {
+                    return;
+                }
+
+                const point = [
+                    log.latitude,
+                    log.longitude
+                ];
+
+                if (log.completed) {
+
+                    completedPts.push(point);
+
+                } else {
+
+                    if (!currentPoint) {
+                        currentPoint = point;
+                    }
+
+                    remainingPts.push(point);
+
+                }
+
+            });
+
+            if (completedPts.length > 1) {
+
+                const green = L.polyline(
+                    completedPts,
+                    {
+                        color: "#28a745",
+                        weight: 6
+                    }
+                ).addTo(map);
+
+                patrolLines.push(green);
+
+            }
+
+            if (remainingPts.length > 1) {
+
+                const orange = L.polyline(
+                    remainingPts,
+                    {
+                        color: "#ff9800",
+                        weight: 6,
+                        dashArray: "8,8"
+                    }
+                ).addTo(map);
+
+                patrolLines.push(orange);
+
+            }
+
+            if (currentPoint) {
+
+                if (currentPositionMarker) {
+
+                    currentPositionMarker.setLatLng(currentPoint);
+
+                } else {
+
+                    currentPositionMarker = L.circleMarker(
+                        currentPoint,
+                        {
+                            radius: 12,
+                            color: "#ff0000",
+                            fillColor: "#ff0000",
+                            fillOpacity: 1,
+                            weight: 3
+                        }
+                    )
+                        .addTo(map)
+                        .bindPopup("<b>Current Position</b>");
+
+                }
+
+            }
+
+        });
+
+    }
+    function initWebSocket() {
+
+        const protocol =
+            window.location.protocol === "https:"
+                ? "wss"
+                : "ws";
+
+        socket = new WebSocket(
+            `${protocol}://${window.location.host}/ws/live`
+        );
+
+        socket.onmessage = async (event) => {
+
+            try {
+
+                const message = JSON.parse(event.data);
+
+                switch (message.event) {
+
+                    case "checkpoint_scanned":
+
+                        addNotification(
+                            "📍 Checkpoint Scanned",
+                            `Patrol #${message.data.patrol_run_id}`,
+                            "success"
+                        );
+
+                        break;
+
+                    case "patrol_completed":
+
+                        addNotification(
+                            "✅ Patrol Completed",
+                            `Patrol #${message.data.patrol_run_id}`,
+                            "success"
+                        );
+
+                        break;
+
+                    case "guard_online":
+
+                        addNotification(
+                            "🟢 Guard Online",
+                            "Device Connected",
+                            "info"
+                        );
+
+                        break;
+
+                }
+
+                await loadDashboard();
+
+            } catch (e) {
+
+                console.error(e);
+
+            }
+
+        };
+
+        socket.onclose = () => {
+
+            console.log("WebSocket Closed");
+
+            setTimeout(initWebSocket, 5000);
+
+        };
+
+    }
+    function focusRun(id) {
+
+        if (!dashboardData)
+            return;
+
+        const patrol =
+            dashboardData.patrols.find(
+                p => p.id === id
+            );
+
+        if (!patrol)
+            return;
+
+        const device =
+            dashboardData.devices.find(
+                d => d.guard_id === patrol.guard_id
+            );
+
+        if (!device)
+            return;
+
+        const marker =
+            deviceMarkers[device.device_code];
+
+        if (!marker)
+            return;
+
+        followGuard = true;
+        followedGuardId = patrol.guard_id;
+
+        map.flyTo(
+            [
+                device.latitude,
+                device.longitude
+            ],
+            18,
+            {
+                duration: 1.2
+            }
+        );
+
+        marker.openPopup();
+
+    }
+    initMap();
+    loadDashboard();
+    initWebSocket();
+</script>
+
+{% endblock %}

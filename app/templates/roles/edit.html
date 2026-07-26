@@ -1,0 +1,68 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-header d-flex justify-content-between align-items-center">
+
+            <h4 class="mb-0">
+                <i class="fa-solid fa-pen-to-square me-2"></i>
+                Edit Role
+            </h4>
+
+            <a href="/roles/" class="btn btn-secondary btn-sm">
+                <i class="fa-solid fa-arrow-left"></i>
+                Back
+            </a>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="post" action="/roles/{{ role.id }}/edit">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Role Name
+                    </label>
+
+                    <input type="text" name="role_name" class="form-control" value="{{ role.role_name }}" required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Description
+                    </label>
+
+                    <textarea name="description" class="form-control" rows="4">{{ role.description or "" }}</textarea>
+
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+
+                    <i class="fa-solid fa-floppy-disk"></i>
+                    Save Changes
+
+                </button>
+
+                <a href="/roles/" class="btn btn-outline-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

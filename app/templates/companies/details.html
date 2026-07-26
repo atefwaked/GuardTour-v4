@@ -1,0 +1,79 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="page-card">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2>
+
+            <i class="fa-solid fa-building text-primary"></i>
+
+            Company Details
+
+        </h2>
+
+        <a href="/companies" class="btn btn-secondary">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back
+
+        </a>
+
+    </div>
+
+    <table class="table table-bordered">
+
+        <tr>
+            <th width="250">ID</th>
+            <td>{{ company.id }}</td>
+        </tr>
+
+        <tr>
+            <th>Company Code</th>
+            <td>{{ company.company_code }}</td>
+        </tr>
+
+        <tr>
+            <th>Company Name</th>
+            <td>{{ company.company_name }}</td>
+        </tr>
+
+        <tr>
+            <th>Address</th>
+            <td>{{ company.address }}</td>
+        </tr>
+
+        <tr>
+            <th>Contact Person</th>
+            <td>{{ company.contact_person }}</td>
+        </tr>
+
+        <tr>
+            <th>Mobile</th>
+            <td>{{ company.mobile }}</td>
+        </tr>
+
+        <tr>
+            <th>Email</th>
+            <td>{{ company.email }}</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>
+                {% if company.is_active %}
+                <span class="badge bg-success">Active</span>
+                {% else %}
+                <span class="badge bg-danger">Inactive</span>
+                {% endif %}
+            </td>
+        </tr>
+
+    </table>
+
+</div>
+
+{% endblock %}

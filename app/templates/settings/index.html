@@ -1,0 +1,432 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="mb-1">System Settings</h2>
+            <p class="text-muted mb-0">
+                Configure your GuardTour Enterprise system.
+            </p>
+        </div>
+
+        <button id="saveSettings" class="btn btn-primary">
+            <i class="bi bi-floppy"></i>
+            Save Settings
+        </button>
+    </div>
+
+    <div class="row">
+
+        <!-- ================= Left ================= -->
+
+        <div class="col-lg-8">
+
+            <!-- Company -->
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Company Information</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Company Name</label>
+                            <input id="company_name" class="form-control" value="{{ company_name }}">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone</label>
+                            <input id="company_phone" class="form-control" value="{{ company_phone }}">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input id="company_email" class="form-control" value="{{ company_email }}">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Website</label>
+                            <input id="company_website" class="form-control" value="{{ company_website }}">
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Address</label>
+                            <textarea id="company_address" class="form-control"
+                                rows="3">{{ company_address }}</textarea>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Localization -->
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Localization</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Language</label>
+                            <input id="language" class="form-control" value="{{ language }}">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Time Zone</label>
+                            <input id="timezone" class="form-control" value="{{ timezone }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Date Format</label>
+                            <input id="date_format" class="form-control" value="{{ date_format }}">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label">Time Format</label>
+                            <input id="time_format" class="form-control" value="{{ time_format }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Map -->
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Map Settings</h5>
+                </div>
+
+                <div class="card-body">
+
+                    <div class="row">
+
+                        <div class="col-md-3">
+                            <label class="form-label">Provider</label>
+                            <input id="map_provider" class="form-control" value="{{ map_provider }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Latitude</label>
+                            <input id="default_latitude" class="form-control" value="{{ default_latitude }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Longitude</label>
+                            <input id="default_longitude" class="form-control" value="{{ default_longitude }}">
+                        </div>
+
+                        <div class="col-md-3">
+                            <label class="form-label">Zoom</label>
+                            <input id="default_zoom" class="form-control" value="{{ default_zoom }}">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= Right ================= -->
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    Product Information
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Name</strong><br>{{ product_name }}</p>
+                    <p><strong>Version</strong><br>{{ version }}</p>
+                    <p><strong>Build</strong><br>{{ build }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm mb-4">
+
+                <div class="card-header">
+                    License
+                </div>
+
+                <div class="card-body">
+
+                    <p><strong>Status</strong><br>{{ license_status }}</p>
+                    <p><strong>Customer</strong><br>{{ customer_name }}</p>
+                    <p><strong>Key</strong><br>{{ license_key }}</p>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+                    Security
+                </div>
+
+                <div class="card-body">
+
+                    <div class="form-check form-switch">
+
+                        <input id="maintenance_mode" class="form-check-input" type="checkbox" {% if
+                            maintenance_mode=="true" %}checked{% endif %}>
+
+                        <label class="form-check-label">
+                            Maintenance Mode
+                        </label>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="card shadow-sm mt-4">
+
+                <div class="card-header">
+                    <h5 class="mb-0">Backup & Restore</h5>
+                </div>
+
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+
+                        <button id="createDatabaseBackup" class="btn btn-outline-primary">
+                            <i class="bi bi-database"></i>
+                            Database Backup
+                        </button>
+
+                        <button id="createFullBackup" class="btn btn-success">
+                            <i class="bi bi-hdd-stack"></i>
+                            Full System Backup
+                        </button>
+
+                        <button id="restoreBackup" class="btn btn-warning">
+                            <i class="bi bi-upload"></i>
+                            Restore Backup
+                        </button>
+
+                        <button id="backupHistory" class="btn btn-outline-secondary">
+                            <i class="bi bi-clock-history"></i>
+                            Backup History
+                        </button>
+
+                    </div>
+                    <div class="table-responsive mt-3">
+
+                        <table class="table table-sm table-hover" id="backupTable">
+
+                            <thead>
+                                <tr>
+                                    <th>File Name</th>
+                                    <th>Type</th>
+                                    <th>Size</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+<script>
+    document.getElementById("saveSettings").addEventListener("click", async () => {
+
+        const payload = {
+            company_name: document.getElementById("company_name").value,
+            company_address: document.getElementById("company_address").value,
+            company_phone: document.getElementById("company_phone").value,
+            company_email: document.getElementById("company_email").value,
+            company_website: document.getElementById("company_website").value,
+
+            language: document.getElementById("language").value,
+            timezone: document.getElementById("timezone").value,
+            date_format: document.getElementById("date_format").value,
+            time_format: document.getElementById("time_format").value,
+
+            map_provider: document.getElementById("map_provider").value,
+            default_latitude: document.getElementById("default_latitude").value,
+            default_longitude: document.getElementById("default_longitude").value,
+            default_zoom: document.getElementById("default_zoom").value,
+
+            maintenance_mode: document.getElementById("maintenance_mode").checked
+        };
+
+        try {
+
+            const response = await fetch("/settings/save", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            });
+
+            console.log("Status:", response.status);
+
+            const text = await response.text();
+            console.log("Response:", text);
+
+            if (!response.ok) {
+                alert("HTTP Error: " + response.status);
+                return;
+            }
+
+            const result = JSON.parse(text);
+
+            if (result.success) {
+                alert(result.message);
+            } else {
+                alert("Save failed.");
+            }
+
+        } catch (err) {
+            console.error(err);
+            alert("JavaScript Error");
+        }
+
+    });
+    document.getElementById("createDatabaseBackup").addEventListener("click", async () => {
+
+        const response = await fetch("/settings/backup/create", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+    });
+
+
+    document.getElementById("createFullBackup").addEventListener("click", async () => {
+
+        const response = await fetch("/settings/backup/full", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        alert(result.message);
+
+    });
+    document.getElementById("backupHistory").addEventListener("click", async () => {
+
+        const response = await fetch("/settings/backup/history");
+
+        const backups = await response.json();
+
+        const tbody = document.querySelector("#backupTable tbody");
+
+        tbody.innerHTML = "";
+
+        backups.forEach(item => {
+            tbody.innerHTML += `
+    <tr>
+        <td>${item.file_name}</td>
+        <td>${item.backup_type}</td>
+        <td>${(item.file_size / 1024).toFixed(1)} KB</td>
+        <td>${item.created_at}</td>
+        <td>${item.status}</td>
+        <td>
+
+    <a href="/settings/backup/download/${item.id}"
+       class="btn btn-sm btn-success">
+        Download
+    </a>
+ <button
+        class="btn btn-sm btn-warning ms-1"
+        onclick="restoreBackup(${item.id})">
+        Restore
+    </button>
+
+    <button
+        class="btn btn-sm btn-danger ms-1"
+        onclick="deleteBackup(${item.id})">
+
+        Delete
+
+    </button>
+
+</td>
+    </tr>
+`;
+        });
+
+    });
+
+
+    async function deleteBackup(id) {
+
+        if (!confirm("Delete this backup?"))
+            return;
+
+        const response = await fetch(
+            `/settings/backup/delete/${id}`,
+            {
+                method: "DELETE"
+            }
+        );
+
+        const result = await response.json();
+
+        alert(result.message);
+
+        document.getElementById("backupHistory").click();
+
+    }
+    async function restoreBackup(id) {
+
+        if (!confirm("Restore this backup?\n\nCurrent database will be overwritten."))
+            return;
+
+        const response = await fetch(
+            `/settings/backup/restore/${id}`,
+            {
+                method: "POST"
+            }
+        );
+
+        const result = await response.json();
+
+        alert(result.message);
+
+    }
+</script>
+
+{% endblock %}

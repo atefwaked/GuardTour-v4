@@ -1,0 +1,182 @@
+.
+├── alembic.ini
+├── app
+│   ├── alembic
+│   │   ├── env.py
+│   │   ├── README
+│   │   ├── script.py.mako
+│   │   └── versions
+│   │       ├── 21080ff4ec37_add_checkpoint_gps.py
+│   │       └── 759bb553491d_initial_schema.py
+│   ├── alembic.ini
+│   ├── config
+│   │   ├── settings.py
+│   │   └── version.py
+│   ├── core
+│   │   ├── auth.py
+│   │   └── security.py
+│   ├── database
+│   │   ├── base.py
+│   │   ├── connection.py
+│   │   ├── init_db.py
+│   │   ├── __init__.py
+│   │   └── migrations
+│   │       ├── 011_create_alerts.sql
+│   │       └── 012_create_auth_tables.sql
+│   ├── __init__.py
+│   ├── main.py
+│   ├── migrations
+│   ├── models
+│   │   ├── alert.py
+│   │   ├── checkpoint.py
+│   │   ├── company.py
+│   │   ├── device.py
+│   │   ├── guard.py
+│   │   ├── __init__.py
+│   │   ├── patrol_log.py
+│   │   ├── patrol_run.py
+│   │   ├── patrol_template_detail.py
+│   │   ├── patrol_template.py
+│   │   └── user.py
+│   ├── routes
+│   │   ├── about.py
+│   │   ├── alerts.py
+│   │   ├── auth.py
+│   │   ├── checkpoints.py
+│   │   ├── companies.py
+│   │   ├── dashboard.py
+│   │   ├── device_api.py
+│   │   ├── devices.py
+│   │   ├── guards.py
+│   │   ├── __init__.py
+│   │   ├── live_api.py
+│   │   ├── live_tracking.py
+│   │   ├── mobile.py
+│   │   ├── patrol_live_api.py
+│   │   ├── patrol_runs.py
+│   │   ├── patrol_templates.py
+│   │   ├── reports.py
+│   │   ├── settings.py
+│   │   └── users.py
+│   ├── schemas
+│   │   ├── __init__.py
+│   │   └── user.py
+│   ├── scripts
+│   │   └── create_admin.py
+│   ├── services
+│   │   ├── alert_service.py
+│   │   ├── auth_service.py
+│   │   ├── checkpoint_service.py
+│   │   ├── company_service.py
+│   │   ├── device_service.py
+│   │   ├── gps_service.py
+│   │   ├── guard_service.py
+│   │   ├── patrol_log_service.py
+│   │   ├── patrol_run_service.py
+│   │   ├── patrol_template_detail_service.py
+│   │   ├── patrol_template_service.py
+│   │   ├── qr_service.py
+│   │   └── user_service.py
+│   ├── static
+│   │   ├── css
+│   │   │   ├── style.css
+│   │   │   └── theme.css
+│   │   ├── fonts
+│   │   ├── icons
+│   │   ├── images
+│   │   │   └── guard-marker.png
+│   │   ├── js
+│   │   │   ├── dashboard.js
+│   │   │   ├── guards.js
+│   │   │   └── theme.js
+│   │   └── vendor
+│   │       └── app
+│   │           └── templates
+│   │               └── guards
+│   │                   └── details.html
+│   └── templates
+│       ├── about
+│       │   └── index.html
+│       ├── alerts
+│       │   └── index.html
+│       ├── auth
+│       │   └── login.html
+│       ├── checkpoints
+│       │   ├── details.html
+│       │   ├── edit.html
+│       │   └── index.html
+│       ├── companies
+│       │   ├── details.html
+│       │   ├── edit.html
+│       │   └── index.html
+│       ├── components
+│       │   ├── dashboard_header.html
+│       │   ├── dashboard_stats.html
+│       │   ├── dashboard_toolbar.html
+│       │   ├── footer.html
+│       │   ├── guard_modal.html
+│       │   ├── navbar.html
+│       │   ├── page_header.html
+│       │   ├── recent_events.html
+│       │   ├── sidebar.html
+│       │   ├── stat_cards.html
+│       │   └── system_health.html
+│       ├── dashboard
+│       │   └── index.html
+│       ├── devices
+│       │   └── index.html
+│       ├── errors
+│       ├── guards
+│       │   ├── details.html
+│       │   ├── edit.html
+│       │   └── index.html
+│       ├── layout
+│       │   └── base.html
+│       ├── live_tracking
+│       │   └── index.html
+│       ├── patrol_runs
+│       │   ├── details.html
+│       │   └── index.html
+│       ├── patrol_templates
+│       │   ├── details.html
+│       │   └── index.html
+│       ├── reports
+│       │   └── index.html
+│       ├── settings
+│       │   └── index.html
+│       └── users
+│           ├── edit.html
+│           └── index.html
+├── backups
+│   └── guardtour_v4_before_migration_reset.sql
+├── branding
+│   ├── aw-logo.png
+│   ├── favicon.ico
+│   ├── login-background.jpg
+│   ├── logo-dark.png
+│   ├── logo-light.png
+│   └── README.md
+├── devices_route.txt
+├── docker-compose.yml
+├── Dockerfile
+├── docs
+│   ├── Admin Manual.md
+│   ├── API.md
+│   ├── Architecture.md
+│   ├── Installation.md
+│   ├── License.md
+│   ├── Release Notes.md
+│   └── User Manual.md
+├── .env
+├── .gitignore
+├── GuardTour-Mobile
+├── migrations
+├── postgres  [error opening dir]
+├── project-tree.txt
+├── requirements.txt
+├── services_review.txt
+└── static
+    └── images
+        └── guard-marker.png
+
+50 directories, 130 files

@@ -1,0 +1,705 @@
+/* ==========================================================
+   GuardTour Enterprise v5 Theme
+   ========================================================== */
+
+:root {
+
+    /* Brand */
+    --primary: #1E3A8A;
+    --primary-light: #3B82F6;
+
+    --success: #10B981;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+
+    /* Sidebar */
+    --sidebar: #111827;
+    --sidebar-hover: #1F2937;
+
+    /* Background */
+    --bg: #F4F7FB;
+    --surface: #FFFFFF;
+
+    /* Text */
+    --text: #1F2937;
+    --muted: #6B7280;
+
+    /* Border */
+    --border: #E5E7EB;
+
+    /* Radius */
+    --radius: 18px;
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, .05);
+    --shadow-md: 0 8px 20px rgba(0, 0, 0, .08);
+    --shadow-lg: 0 18px 40px rgba(0, 0, 0, .12);
+
+    /* Animation */
+    --transition: .25s ease;
+}
+
+/* ==========================================================
+   Global
+   ========================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--text);
+
+    font-family:
+        "Inter",
+        "Segoe UI",
+        sans-serif;
+
+    font-size: 15px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==========================================================
+   Sidebar
+   ========================================================== */
+
+.sidebar {
+
+    position: fixed;
+
+    left: 0;
+
+    top: 0;
+
+    width: 260px;
+
+    height: 100vh;
+
+    overflow-y: auto;
+
+    background: var(--sidebar);
+
+    box-shadow: 6px 0 25px rgba(0, 0, 0, .15);
+
+    z-index: 1000;
+}
+
+.logo {
+
+    height: 76px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #fff;
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.logo i {
+
+    color: #60A5FA;
+
+    font-size: 28px;
+}
+
+.sidebar hr {
+
+    border-color: rgba(255, 255, 255, .08);
+
+    margin: 18px 15px;
+}
+
+.sidebar a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 13px 18px;
+
+    margin: 6px 12px;
+
+    color: #D1D5DB;
+
+    border-radius: 14px;
+
+    transition: var(--transition);
+}
+
+.sidebar a i {
+
+    width: 24px;
+
+    text-align: center;
+
+    font-size: 17px;
+}
+
+.sidebar a:hover {
+
+    background: var(--sidebar-hover);
+
+    color: #fff;
+
+    transform: translateX(4px);
+}
+
+.sidebar a.active {
+
+    background: linear-gradient(90deg,
+            var(--primary),
+            var(--primary-light));
+
+    color: #fff;
+
+    font-weight: 600;
+
+    box-shadow: 0 10px 24px rgba(30, 58, 138, .35);
+}
+
+/* ==========================================================
+   Layout
+   ========================================================== */
+
+.main-wrapper {
+
+    margin-left: 260px;
+
+    min-height: 100vh;
+}
+
+.topbar {
+
+    height: 72px;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    border-bottom: 1px solid var(--border);
+
+    box-shadow: var(--shadow-sm);
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+/* ==========================================================
+   Cards
+   ========================================================== */
+
+.card,
+.page-card,
+.stat-card {
+
+    background: var(--surface);
+
+    border: none;
+
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow-sm);
+
+    transition: var(--transition);
+}
+
+.card:hover,
+.page-card:hover,
+.stat-card:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+
+    background: #fff;
+
+    border-bottom: 1px solid var(--border);
+
+    font-weight: 600;
+}
+
+/* ==========================================================
+   KPI Cards
+   ========================================================== */
+
+.kpi-card {
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.kpi-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background: linear-gradient(90deg,
+            var(--primary),
+            var(--primary-light));
+}
+
+.kpi-icon {
+
+    width: 64px;
+
+    height: 64px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    margin: 0 auto 16px;
+
+    background: #EEF4FF;
+
+    color: var(--primary);
+
+    font-size: 26px;
+}
+
+.kpi-number {
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    margin-bottom: 6px;
+}
+
+.kpi-title {
+
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+/* ==========================================================
+   Tables
+   ========================================================== */
+
+.table {
+
+    margin-bottom: 0;
+}
+
+.table thead {
+
+    background: var(--sidebar);
+
+    color: #fff;
+}
+
+.table thead th {
+
+    border: none;
+}
+
+.table tbody td {
+
+    vertical-align: middle;
+}
+
+.table tbody tr {
+
+    transition: .2s;
+}
+
+.table tbody tr:hover {
+
+    background: #F8FAFC;
+}
+
+/* ==========================================================
+   Progress
+   ========================================================== */
+
+.progress {
+
+    height: 10px;
+
+    border-radius: 20px;
+
+    background: #E5E7EB;
+}
+
+.progress-bar {
+
+    border-radius: 20px;
+}
+
+/* ==========================================================
+   Badges
+   ========================================================== */
+
+.badge {
+
+    padding: .6rem .85rem;
+
+    border-radius: 50px;
+
+    font-size: .75rem;
+}
+
+/* ==========================================================
+   Buttons
+   ========================================================== */
+
+.btn {
+
+    border-radius: 12px;
+
+    transition: var(--transition);
+}
+
+.btn:hover {
+
+    transform: translateY(-2px);
+}
+
+/* ==========================================================
+   Scrollbar
+   ========================================================== */
+
+::-webkit-scrollbar {
+
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+
+    background: #ECECEC;
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #B7BCC6;
+
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #8F98A8;
+}
+
+/* ==========================================================
+   Responsive
+   ========================================================== */
+
+@media(max-width:992px) {
+
+    .sidebar {
+
+        width: 80px;
+    }
+
+    .sidebar span {
+
+        display: none;
+    }
+
+    .logo span {
+
+        display: none;
+    }
+
+    .main-wrapper {
+
+        margin-left: 80px;
+    }
+}
+
+/* ================================
+   Enterprise Layout
+================================ */
+
+body {
+    background: #f4f7fb;
+}
+
+.main-wrapper {
+    margin-left: 260px;
+    min-height: 100vh;
+    transition: .3s;
+}
+
+.content-wrapper {
+    padding: 25px;
+}
+
+.page-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.page-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.card {
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+    transition: .25s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 35px rgba(0, 0, 0, .10);
+}
+
+.card-header {
+    background: white;
+    border-bottom: 1px solid #edf2f7;
+    font-weight: 600;
+}
+
+.table thead {
+    background: #f8fafc;
+}
+
+.table th {
+    border: none;
+}
+
+.table td {
+    vertical-align: middle;
+}
+
+.btn {
+    border-radius: 12px;
+}
+
+.badge {
+    border-radius: 20px;
+    padding: .55rem .8rem;
+}
+
+.topbar {
+
+    height: 72px;
+
+    background: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    padding: 0 28px;
+
+    border-bottom: 1px solid #e5e7eb;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 999;
+
+}
+
+.topbar .dropdown-toggle {
+
+    color: #1f2937;
+
+}
+
+.topbar img {
+
+    border: 2px solid #2563eb;
+
+}
+
+.topbar .badge {
+
+    font-size: .75rem;
+
+}
+
+/* KPI Cards */
+
+.kpi-card {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.kpi-card .card-body {
+    padding: 22px;
+}
+
+.kpi-title {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.kpi-value {
+    font-size: 34px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.kpi-change {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.kpi-icon {
+    width: 62px;
+    height: 62px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 26px;
+}
+
+.quick-actions .btn {
+    border-radius: 12px;
+    min-width: 150px;
+}
+
+.timeline-item {
+
+    display: flex;
+
+    gap: 12px;
+
+    margin-bottom: 18px;
+
+    align-items: flex-start;
+
+}
+
+.dot {
+
+    width: 12px;
+
+    height: 12px;
+
+    border-radius: 50%;
+
+    margin-top: 6px;
+
+    flex-shrink: 0;
+
+}
+
+/* ===============================
+   Notification Panel
+================================= */
+
+.notification-panel {
+
+    position: fixed;
+
+    top: 72px;
+
+    right: -420px;
+
+    width: 380px;
+
+    height: calc(100vh - 72px);
+
+    background: #fff;
+
+    border-left: 1px solid #e5e7eb;
+
+    box-shadow: -10px 0 30px rgba(0, 0, 0, .15);
+
+    transition: right .25s ease;
+
+    z-index: 99999;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+.notification-panel.show {
+
+    right: 0;
+
+}
+
+.notification-list {
+
+    flex: 1;
+
+    overflow-y: auto;
+
+}
+
+.notification-item {
+    padding: 14px 16px;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-item:hover {
+    background: #f8fafc;
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

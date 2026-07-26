@@ -1,0 +1,215 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2>
+            <i class="fa-solid fa-route text-primary"></i>
+            {{ patrol.patrol_name }}
+        </h2>
+
+    </div>
+
+    <a href="/patrol-templates" class="btn btn-secondary">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back
+    </a>
+
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-4">
+                <strong>Code</strong><br>
+                {{ patrol.patrol_code }}
+            </div>
+
+            <div class="col-md-4">
+                <strong>Duration</strong><br>
+                {{ patrol.expected_minutes }} Minutes
+            </div>
+
+            <div class="col-md-4">
+                <strong>Status</strong><br>
+
+                {% if patrol.is_active %}
+                <span class="badge bg-success">Active</span>
+                {% else %}
+                <span class="badge bg-danger">Inactive</span>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header">
+        Add Checkpoint
+    </div>
+
+    <div class="card-body">
+
+        <form method="post" action="/patrol-templates/{{ patrol.id }}/add-checkpoint">
+
+            <div class="row g-3">
+
+                <div class="col-md-10">
+
+                    <select class="form-select" name="checkpoint_id" required>
+
+                        {% for cp in checkpoints %}
+
+                        <option value="{{ cp.id }}">
+                            {{ cp.checkpoint_name }}
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2 d-grid">
+
+                    <button class="btn btn-success">
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Add
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-header">
+
+        Patrol Checkpoints
+
+    </div>
+
+    <div class="card-body p-0">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+
+                <tr>
+
+                    <th width="80">Seq</th>
+                    <th>Checkpoint</th>
+                    <th>Location</th>
+                    <th width="180">Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for item in details %}
+
+                <tr>
+
+                    <td class="fw-bold">
+                        {{ item.sequence_no }}
+                    </td>
+
+                    <td>
+                        {{ item.checkpoint.checkpoint_name }}
+                    </td>
+
+                    <td>
+                        {{ item.checkpoint.location }}
+                    </td>
+
+                    <td class="text-nowrap">
+
+                        <form method="post"
+                              action="/patrol-templates/details/{{ item.id }}/move-up"
+                              style="display:inline;">
+
+                            <button class="btn btn-sm btn-outline-secondary"
+                                    title="Move Up">
+
+                                <i class="fa-solid fa-arrow-up"></i>
+
+                            </button>
+
+                        </form>
+
+                        <form method="post"
+                              action="/patrol-templates/details/{{ item.id }}/move-down"
+                              style="display:inline;">
+
+                            <button class="btn btn-sm btn-outline-secondary"
+                                    title="Move Down">
+
+                                <i class="fa-solid fa-arrow-down"></i>
+
+                            </button>
+
+                        </form>
+
+                        <form method="post"
+                              action="/patrol-templates/details/{{ item.id }}/delete"
+                              style="display:inline;"
+                              onsubmit="return confirm('Delete this checkpoint?');">
+
+                            <button class="btn btn-sm btn-danger"
+                                    title="Delete">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="4" class="text-center py-4 text-muted">
+
+                        No checkpoints found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

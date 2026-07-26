@@ -1,0 +1,39 @@
+services:
+
+  api:
+    build: .
+    container_name: guardtour-v4-api
+
+    env_file:
+      - .env
+
+    ports:
+      - "8006:8000"
+
+    volumes:
+      - ./app:/app
+      - ./alembic.ini:/app/alembic.ini
+      - ./migrations:/app/migrations
+
+    depends_on:
+      - postgres
+
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+
+    container_name: guardtour-v4-postgres
+
+    environment:
+      POSTGRES_DB: guardtour_v4
+      POSTGRES_USER: guardadmin
+      POSTGRES_PASSWORD: Guard@123
+
+    ports:
+      - "5439:5432"
+
+    volumes:
+      - ./postgres:/var/lib/postgresql/data
+
+    restart: unless-stopped

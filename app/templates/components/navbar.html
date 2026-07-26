@@ -1,0 +1,108 @@
+<nav class="topbar">
+
+    <div class="d-flex align-items-center">
+
+        <button class="btn btn-light me-3" id="menuToggle">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div>
+            <h4 class="mb-0 fw-bold">
+                GuardTour Enterprise
+            </h4>
+
+            <small class="text-muted">
+                Security Operations Center
+            </small>
+        </div>
+
+    </div>
+
+    <div class="ms-auto d-flex align-items-center gap-3">
+
+        <!-- Notification Center -->
+        <!-- Notification Center -->
+        <div class="position-relative">
+
+            <a id="notificationBell" href="javascript:void(0);"
+                class="position-relative text-dark text-decoration-none">
+
+                <i class="fa-solid fa-bell fs-5"></i>
+
+                <span id="notification-count"
+                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    0
+                </span>
+
+            </a>
+
+        </div>
+        <!-- System Status -->
+        <span class="badge bg-success">
+
+            <i class="fa-solid fa-circle me-1"></i>
+
+            System Online
+
+        </span>
+
+        <!-- User Menu -->
+        <div class="dropdown">
+
+            <a class="d-flex align-items-center text-decoration-none dropdown-toggle" href="#"
+                data-bs-toggle="dropdown">
+
+                <img src="https://ui-avatars.com/api/?name=Administrator&background=2563eb&color=fff" width="38"
+                    height="38" class="rounded-circle me-2">
+
+                <div>
+
+                    <strong>{{ username }}</strong>
+
+                    <br>
+
+                    <small class="text-muted">
+                        Administrator
+                    </small>
+
+                </div>
+
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-end">
+
+                <li>
+
+                    <a class="dropdown-item" href="/settings">
+
+                        <i class="fa-solid fa-gear me-2"></i>
+
+                        Settings
+
+                    </a>
+
+                </li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+
+                    <a class="dropdown-item text-danger" href="/logout">
+
+                        <i class="fa-solid fa-right-from-bracket me-2"></i>
+
+                        Logout
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
