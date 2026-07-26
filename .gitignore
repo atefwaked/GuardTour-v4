@@ -25,3 +25,16 @@ postgres/
 # Build
 dist/
 build/
+
+# Database dumps
+*.dump
+*.sql
+
+# Backup archives
+*.tar
+*.tar.gz
+*.zip
+
+# Backup folders
+Backup/
+backups/
