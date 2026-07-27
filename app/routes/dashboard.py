@@ -26,7 +26,7 @@ def dashboard(request: Request):
     if auth:
         return auth
 
-    require_role(request, ["admin", "manager"])
+    require_role(request, ["super_admin","admin", "manager"])
 
     db = SessionLocal()
 

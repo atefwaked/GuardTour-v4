@@ -1,7 +1,8 @@
 from fastapi import Request, HTTPException
-from models.user import User
-from database.connection import SessionLocal
 from fastapi.responses import RedirectResponse
+
+from database.connection import SessionLocal
+from models.user import User
 
 
 def get_current_user(request: Request) -> User:
@@ -14,7 +15,6 @@ def get_current_user(request: Request) -> User:
     db = SessionLocal()
 
     try:
-
         user = (
             db.query(User)
             .filter(User.id == user_id)
@@ -33,14 +33,12 @@ def get_current_user(request: Request) -> User:
 def login_required(request: Request):
 
     if "user_id" not in request.session:
-
         return RedirectResponse(
             "/login",
             status_code=302,
         )
 
     return None
-from fastapi import HTTPException
 
 
 def require_role(request: Request, roles: list[str]):
@@ -52,6 +50,10 @@ def require_role(request: Request, roles: list[str]):
             status_code=401,
             detail="Login required",
         )
+
+    # Super Admin has full access
+    if role.lower() == "super_admin":
+        return
 
     if role.lower() not in [r.lower() for r in roles]:
         raise HTTPException(

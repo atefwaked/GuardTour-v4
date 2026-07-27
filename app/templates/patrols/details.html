@@ -1,0 +1,85 @@
+{% extends "layout/base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <h2 class="mb-4">
+
+        <i class="fa-solid fa-route text-primary"></i>
+
+        Patrol Details
+
+    </h2>
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    Live Map
+
+                </div>
+
+                <div class="card-body p-0">
+
+                    <div id="map"
+                         style="height:650px">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-4">
+
+            <div class="card shadow-sm">
+
+                <div class="card-header">
+
+                    Patrol Summary
+
+                </div>
+
+                <div class="card-body">
+
+                    <div id="summary">
+
+                        Loading...
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card shadow-sm mt-3">
+
+                <div class="card-header">
+
+                    Timeline
+
+                </div>
+
+                <div class="card-body">
+
+                    <div id="timeline">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
