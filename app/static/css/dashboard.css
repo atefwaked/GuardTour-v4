@@ -1,0 +1,13 @@
+/* ==========================
+   Dashboard
+========================== */
+
+#map {
+    width: 100%;
+    height: 500px;
+    min-height: 500px;
+}
+
+.card {
+    border-radius: 12px;
+}

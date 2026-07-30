@@ -1,7 +1,7 @@
 {% extends "layout/base.html" %}
 
 {% block styles %}
-<link rel="stylesheet" href="/static/css/pages/dashboard.css">
+<link rel="stylesheet" href="/static/css/dashboard.css">
 {% endblock %}
 
 {% block content %}
@@ -24,83 +24,7 @@
             </button>
         </div>
     </div>
-
-    <!-- KPI -->
-   <div class="row g-3 mb-4">
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Total Guards</small>
-                <h2>{{ total_guards }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Active Guards</small>
-                <h2>{{ active_guards }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Running Patrols</small>
-                <h2>{{ running_patrols }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Completed Today</small>
-                <h2>{{ completed_today }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Checkpoints</small>
-                <h2>{{ total_checkpoints }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Companies</small>
-                <h2>{{ total_companies }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Online Devices</small>
-                <h2>{{ online_devices }}</h2>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Low Battery</small>
-                <h2>{{ low_battery }}</h2>
-            </div>
-        </div>
-    </div>
-
-</div>
+{% include "components/stat_cards.html" %}
 <div class="col-xl-8">
     {% include "components/live_map.html" %}
 </div>
