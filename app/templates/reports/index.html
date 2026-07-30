@@ -21,26 +21,21 @@
 
         <div>
 
-            <a href="/reports/export/excel" class="btn btn-success me-2">
-
+            <a href="/reports/export/excel?search={{ search }}&status={{ status }}&date_from={{ date_from }}&date_to={{ date_to }}"
+               class="btn btn-success me-2">
                 <i class="fa-solid fa-file-excel"></i>
 
                 Export Excel
 
             </a>
-            <i class="fa-solid fa-file-excel"></i>
-            Export Excel
-            </button>
-            <a href="/reports/export/pdf" class="btn btn-danger">
-
+          <a href="/reports/export/pdf?search={{ search }}&status={{ status }}&date_from={{ date_from }}&date_to={{ date_to }}"
+   class="btn btn-danger">
                 <i class="fa-solid fa-file-pdf"></i>
 
                 Export PDF
 
             </a>
-            <i class="fa-solid fa-file-pdf"></i>
-            Export PDF
-            </button>
+           
 
         </div>
 
@@ -114,52 +109,104 @@
     <div class="card shadow-sm mb-4">
 
         <div class="card-body">
+<form method="get">
 
-            <form method="get">
+    <div class="row g-3">
 
-                <div class="row g-3">
+        <div class="col-lg-3">
 
-                    <div class="col-md-4">
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search Patrol / Guard"
+                value="{{ search }}"
+            >
 
-                        <input type="text" name="search" value="{{ search }}" class="form-control"
-                            placeholder="Search Patrol / Guard">
+        </div>
 
-                    </div>
+        <div class="col-lg-2">
 
-                    <div class="col-md-3">
+            <input
+                type="date"
+                name="date_from"
+                class="form-control"
+                value="{{ date_from }}"
+            >
 
-                        <input type="date" class="form-control">
+        </div>
 
-                    </div>
+        <div class="col-lg-2">
 
-                    <div class="col-md-3">
+            <input
+                type="date"
+                name="date_to"
+                class="form-control"
+                value="{{ date_to }}"
+            >
 
-                        <select class="form-select">
+        </div>
 
-                            <option>All Status</option>
-                            <option>Running</option>
-                            <option>Completed</option>
+        <div class="col-lg-3">
 
-                        </select>
+            <select
+                name="status"
+                class="form-select"
+            >
 
-                    </div>
+                <option value="" {% if not status %}selected{% endif %}>
+                    All Status
+                </option>
 
-                    <div class="col-md-2 d-grid">
+                <option value="Running"
+                    {% if status=="Running" %}selected{% endif %}>
+                    Running
+                </option>
 
-                        <button class="btn btn-primary">
+                <option value="Completed"
+                    {% if status=="Completed" %}selected{% endif %}>
+                    Completed
+                </option>
 
-                            <i class="fa-solid fa-magnifying-glass"></i>
+                <option value="Cancelled"
+                    {% if status=="Cancelled" %}selected{% endif %}>
+                    Cancelled
+                </option>
 
-                            Search
+            </select>
 
-                        </button>
+        </div>
 
-                    </div>
+        <div class="col-lg-2 d-grid">
+        <div class="col-lg-2 d-grid">
 
-                </div>
+    <button type="submit" class="btn btn-primary">
 
-            </form>
+        <i class="fa-solid fa-magnifying-glass"></i>
 
+        Search
+
+    </button>
+
+</div>
+
+<div class="col-lg-1 d-grid">
+
+    <a href="/reports" class="btn btn-outline-secondary">
+
+        <i class="fa-solid fa-rotate-left"></i>
+
+        Reset
+
+    </a>
+
+</div>
+
+        </div>
+
+    </div>
+
+</form>
         </div>
 
     </div>
@@ -275,23 +322,12 @@
                             {% endif %}
 
                         </td>
-
                         <td>
-
-                            {% if run.started_at and run.completed_at %}
-
-                            {{ run.completed_at - run.started_at }}
-
-                            {% else %}
-
-                            -
-
-                            {% endif %}
-
+                             {{ run.duration_text }}
                         </td>
-
                         <td>
 
+                        
                             <a href="/patrol-runs/{{ run.id }}" class="btn btn-sm btn-dark" title="View Report">
 
                                 <i class="fa-solid fa-eye"></i>
@@ -307,7 +343,7 @@
                 </tbody>
 
             </table>
-
+  {% include "components/pagination.html" %}
         </div>
 
     </div>

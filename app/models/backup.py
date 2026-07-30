@@ -23,7 +23,4 @@ class Backup(Base):
 
     created_by = Column(Integer)
 
-    created_at = Column(
-        DateTime(timezone=True),
-        server_default=func.now()
-    )
+    created_at = Column(DateTime(timezone=True), server_default=func.now())

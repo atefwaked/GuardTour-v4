@@ -24,11 +24,7 @@ def role_permissions_page(
     if not role:
         return HTMLResponse("Role not found", status_code=404)
 
-    permissions = (
-        db.query(Permission)
-        .order_by(Permission.permission_name)
-        .all()
-    )
+    permissions = db.query(Permission).order_by(Permission.permission_name).all()
 
     assigned = {
         rp.permission_id
@@ -46,6 +42,8 @@ def role_permissions_page(
             "assigned": assigned,
         },
     )
+
+
 @router.post("/roles/{role_id}/permissions")
 def save_role_permissions(
     role_id: int,
@@ -58,9 +56,7 @@ def save_role_permissions(
         return HTMLResponse("Role not found", status_code=404)
 
     # حذف الصلاحيات القديمة
-    db.query(RolePermission).filter(
-        RolePermission.role_id == role_id
-    ).delete()
+    db.query(RolePermission).filter(RolePermission.role_id == role_id).delete()
 
     # إضافة الصلاحيات الجديدة
     for permission_id in permission_ids:

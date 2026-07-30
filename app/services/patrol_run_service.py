@@ -11,19 +11,11 @@ class PatrolRunService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(PatrolRun)
-            .order_by(PatrolRun.id.desc())
-            .all()
-        )
+        return db.query(PatrolRun).order_by(PatrolRun.id.desc()).all()
 
     @staticmethod
     def get(db: Session, run_id: int):
-        return (
-            db.query(PatrolRun)
-            .filter(PatrolRun.id == run_id)
-            .first()
-        )
+        return db.query(PatrolRun).filter(PatrolRun.id == run_id).first()
 
     @staticmethod
     def get_running(db: Session):
@@ -58,9 +50,7 @@ class PatrolRunService:
         )
 
         if running:
-            raise ValueError(
-                f"Guard #{data['guard_id']} already has a running patrol."
-            )
+            raise ValueError(f"Guard #{data['guard_id']} already has a running patrol.")
 
         details = PatrolTemplateDetailService.get_by_patrol(
             db,
@@ -68,9 +58,7 @@ class PatrolRunService:
         )
 
         if not details:
-            raise ValueError(
-                "Patrol template has no checkpoints."
-            )
+            raise ValueError("Patrol template has no checkpoints.")
 
         run = PatrolRun(**data)
 
@@ -83,7 +71,6 @@ class PatrolRunService:
                     patrol_run_id=run.id,
                     checkpoint_id=detail.checkpoint_id,
                     sequence_no=detail.sequence_no,
-                    
                 )
             )
 
@@ -108,11 +95,7 @@ class PatrolRunService:
 
     @staticmethod
     def count_running(db: Session):
-        return (
-            db.query(PatrolRun)
-            .filter(PatrolRun.status == "Running")
-            .count()
-        )
+        return db.query(PatrolRun).filter(PatrolRun.status == "Running").count()
 
     @staticmethod
     def count_completed_today(

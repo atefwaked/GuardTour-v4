@@ -8,19 +8,11 @@ class PatrolTemplateService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(PatrolTemplate)
-            .order_by(PatrolTemplate.id.desc())
-            .all()
-        )
+        return db.query(PatrolTemplate).order_by(PatrolTemplate.id.desc()).all()
 
     @staticmethod
     def get(db: Session, patrol_id: int):
-        return (
-            db.query(PatrolTemplate)
-            .filter(PatrolTemplate.id == patrol_id)
-            .first()
-        )
+        return db.query(PatrolTemplate).filter(PatrolTemplate.id == patrol_id).first()
 
     @staticmethod
     def create(db: Session, data: dict):

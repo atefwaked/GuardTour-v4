@@ -21,33 +21,24 @@ def about(request: Request):
     db = SessionLocal()
 
     try:
-       
 
         return templates.TemplateResponse(
             "about/index.html",
             {
                 "request": request,
                 "title": f"About {PRODUCT_NAME}",
-
                 "product_name": PRODUCT_NAME,
                 "version": VERSION,
                 "build": BUILD,
                 "author": AUTHOR,
                 "company": COMPANY,
                 "copyright": COPYRIGHT,
-
                 "python_version": platform.python_version(),
-
                 "guard_count": db.query(Guard).count(),
-
                 "device_count": db.query(Device).count(),
-
                 "checkpoint_count": db.query(Checkpoint).count(),
-
                 "running_patrols": (
-                    db.query(PatrolRun)
-                    .filter(PatrolRun.status == "Running")
-                    .count()
+                    db.query(PatrolRun).filter(PatrolRun.status == "Running").count()
                 ),
             },
         )

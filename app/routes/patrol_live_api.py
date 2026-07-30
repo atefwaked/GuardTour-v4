@@ -26,10 +26,7 @@ def patrol_live(run_id: int):
 
         logs = PatrolLogService.get_by_run(db, run_id)
 
-        completed = sum(
-            1 for log in logs
-            if log.scan_time is not None
-        )
+        completed = sum(1 for log in logs if log.scan_time is not None)
 
         total = len(logs)
 

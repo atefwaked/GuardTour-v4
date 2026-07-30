@@ -9,11 +9,7 @@ class GuardService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(Guard)
-            .order_by(Guard.id.desc())
-            .all()
-        )
+        return db.query(Guard).order_by(Guard.id.desc()).all()
 
     @staticmethod
     def search(db: Session, keyword: str):
@@ -32,11 +28,7 @@ class GuardService:
 
     @staticmethod
     def get(db: Session, guard_id: int):
-        return (
-            db.query(Guard)
-            .filter(Guard.id == guard_id)
-            .first()
-        )
+        return db.query(Guard).filter(Guard.id == guard_id).first()
 
     @staticmethod
     def create(db: Session, data: dict):

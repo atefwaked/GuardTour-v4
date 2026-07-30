@@ -22,28 +22,23 @@ def upgrade() -> None:
 
     op.create_table(
         "system_settings",
-
         sa.Column("id", sa.Integer(), primary_key=True),
-
         sa.Column(
             "setting_key",
             sa.String(100),
             nullable=False,
             unique=True,
         ),
-
         sa.Column(
             "setting_value",
             sa.String(500),
             nullable=True,
         ),
-
         sa.Column(
             "created_at",
             sa.DateTime(timezone=True),
             server_default=sa.text("now()"),
         ),
-
         sa.Column(
             "updated_at",
             sa.DateTime(timezone=True),

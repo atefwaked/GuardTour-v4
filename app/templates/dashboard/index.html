@@ -70,191 +70,230 @@
 
     </div>
 
+<div class="row row-cols-2 row-cols-md-4 row-cols-xl-4 g-4 mb-4">
 
-    <div class="row g-3 mb-4">
-
-        <div class="col-lg-2 col-md-4">
-            <div class="card kpi-card border-0">
-
-                <div class="card-body">
-
-                    <div class="d-flex justify-content-between align-items-start">
-
-                        <div>
-
-                            <div class="kpi-title">
-                                Active Guards
-                            </div>
-
-                            <h2 class="kpi-value">
-                                {{ active_guards }}
-                            </h2>
-
-                            <div class="kpi-change text-success">
-                                <i class="fa-solid fa-arrow-trend-up"></i>
-                                System Ready
-                            </div>
-
-                        </div>
-
-                        <div class="kpi-icon bg-primary">
-
-                            <i class="fa-solid fa-user-shield"></i>
-
-                        </div>
-
+    <!-- Active Guards -->
+    <div class="col">
+        <div class="card kpi-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <div class="text-muted small">Active Guards</div>
+                        <h2 class="fw-bold mb-1">{{ active_guards }}</h2>
+                        <small class="text-success">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            System Ready
+                        </small>
                     </div>
 
+                    <div class="kpi-icon bg-primary">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
                 </div>
-
             </div>
+        </div>
+    </div>
 
+    <!-- Running Patrols -->
+    <div class="col">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-person-running fa-2x text-success mb-3"></i>
+                <h2>{{ running_patrols }}</h2>
+                <small class="text-muted">Running Patrols</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Completed Today -->
+    <div class="col">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-circle-check fa-2x text-info mb-3"></i>
+                <h2>{{ completed_today }}</h2>
+                <small class="text-muted">Completed Today</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Online Devices -->
+    <div class="col">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-mobile-screen-button fa-2x text-warning mb-3"></i>
+                <h2>{{ online_devices }}</h2>
+                <small class="text-muted">Online Devices</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Low Battery -->
+    <div class="col">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-battery-quarter fa-2x text-danger mb-3"></i>
+                <h2>{{ low_battery }}</h2>
+                <small class="text-muted">Low Battery</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkpoints -->
+    <div class="col">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-location-dot fa-2x text-secondary mb-3"></i>
+                <h2>{{ total_checkpoints }}</h2>
+                <small class="text-muted">Checkpoints</small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Average Patrol Time -->
+    <div class="col">
+        <div class="card shadow-sm border-0 h-100">
+            <div class="card-body text-center">
+                <i class="fa-solid fa-clock fa-2x text-primary mb-3"></i>
+                <h2>{{ avg_duration }}</h2>
+                <small class="text-muted">Avg Patrol Time</small>
+            </div>
+        </div>
+    </div>
+<!-- Completion Rate -->
+<div class="col">
+    <div class="card shadow-sm border-0 h-100">
+        <div class="card-body text-center">
+            <i class="fa-solid fa-chart-pie fa-2x text-success mb-3"></i>
+            <h2>{{ completion_rate }}%</h2>
+            <small class="text-muted">Completion Rate</small>
+        </div>
+    </div>
+</div>
+
+</div> <!-- End KPI Row -->
+
+<!-- Patrol Trend -->
+<div class="card shadow-sm mb-4">
+    <div class="card-header">
+        <i class="fa-solid fa-chart-line me-2"></i>
+        Patrol Trend (Last 30 Days)
+    </div>
+
+    <div class="card-body" style="height:170px;">
+        <canvas id="patrolChart"></canvas>
+    </div>
+</div>
+<!-- Alerts -->
+
+<div class="card shadow-sm mb-4">
+
+    <div class="card-header d-flex justify-content-between align-items-center">
+
+        <div>
+            <i class="fa-solid fa-bell text-danger me-2"></i>
+            Recent Alerts
         </div>
 
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body text-center">
-
-                    <i class="fa-solid fa-person-running fa-2x text-success mb-2"></i>
-
-                    <h3>{{ running_patrols }}</h3>
-
-                    <small class="text-muted">
-
-                        Running Patrols
-
-                    </small>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body text-center">
-
-                    <i class="fa-solid fa-circle-check fa-2x text-info mb-2"></i>
-
-                    <h3>{{ completed_today }}</h3>
-
-                    <small class="text-muted">
-
-                        Completed Today
-
-                    </small>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body text-center">
-
-                    <i class="fa-solid fa-mobile-screen-button fa-2x text-warning mb-2"></i>
-
-                    <h3>{{ online_devices }}</h3>
-
-                    <small class="text-muted">
-
-                        Online Devices
-
-                    </small>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body text-center">
-
-                    <i class="fa-solid fa-battery-quarter fa-2x text-danger mb-2"></i>
-
-                    <h3>{{ low_battery }}</h3>
-
-                    <small class="text-muted">
-
-                        Low Battery
-
-                    </small>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm border-0">
-
-                <div class="card-body text-center">
-
-                    <i class="fa-solid fa-location-dot fa-2x text-secondary mb-2"></i>
-
-                    <h3>{{ total_checkpoints }}</h3>
-
-                    <small class="text-muted">
-
-                        Checkpoints
-
-                    </small>
-
-                </div>
-
-            </div>
-
-        </div>
+        <span class="badge bg-danger">
+            {{ unread_alerts }} Unread
+        </span>
 
     </div>
 
+    <div class="card-body p-0">
 
-    <div class="card shadow-sm">
+        {% if latest_alerts %}
 
-        <div class="card-header">
+        <table class="table table-hover align-middle mb-0">
 
-            <i class="fa-solid fa-list-check"></i>
+            <thead class="table-light">
+                <tr>
+                    <th width="170">Time</th>
+                    <th>Alert</th>
+                    <th>Message</th>
+                    <th width="120">Severity</th>
+                </tr>
+            </thead>
 
-            Live Patrols
+            <tbody>
+
+                {% for alert in latest_alerts %}
+
+                <tr>
+
+                    <td class="small">
+                        {{ alert.created_at.strftime("%Y-%m-%d %H:%M") }}
+                    </td>
+
+                    <td>{{ alert.title }}</td>
+
+                    <td>{{ alert.message }}</td>
+
+                    <td>
+
+                        {% if alert.severity == "Critical" %}
+                        <span class="badge bg-danger">Critical</span>
+
+                        {% elif alert.severity == "Warning" %}
+                        <span class="badge bg-warning text-dark">Warning</span>
+
+                        {% else %}
+                        <span class="badge bg-info">Info</span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+        {% else %}
+
+        <div class="p-4 text-center text-muted">
+
+            <i class="fa-solid fa-circle-check fa-2x mb-3"></i>
+
+            <div>No alerts.</div>
 
         </div>
 
-        <div class="card-body p-0">
+        {% endif %}
 
-            <table class="table table-hover align-middle mb-0">
+    </div>
 
-                <thead class="table-light">
+</div>
 
-                    <tr>
-                        <th>ID</th>
-                        <th>Guard</th>
-                        <th>Patrol</th>
-                        <th width="260">Progress</th>
-                        <th>Next Checkpoint</th>
-                        <th>Status</th>
-                        <th class="text-center">Actions</th>
+<!-- Live Patrols -->
+<div class="card shadow-sm mb-4">
 
-                    </tr>
 
-                </thead>
+    <div class="card-header">
+        <i class="fa-solid fa-list-check me-2"></i>
+        Live Patrols
+    </div>
 
-                <tbody>
+    <div class="card-body p-0">
 
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Guard</th>
+                    <th>Patrol</th>
+                    <th width="260">Progress</th>
+                    <th>Next Checkpoint</th>
+                    <th>Status</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
                     {% for item in dashboard_runs %}
 
                     <tr>
@@ -370,7 +409,7 @@
 
                 <div class="card-body">
 
-                    <div id="map" style="height:550px;"></div>
+                    <div id="map" style="height:420px;"></div>
 
                 </div>
 
@@ -888,6 +927,38 @@ Status: ${device.online ? "🟢 Online" : "⚪ Offline"}
     initMap();
     loadDashboard();
     initWebSocket();
+   window.addEventListener("load", () => {
+
+    const ctx = document.getElementById("patrolChart");
+
+    if (!ctx) return;
+
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: {{ chart_labels | tojson }},
+            datasets: [{
+                label: "Patrols",
+                data: {{ chart_values | tojson }},
+                borderWidth: 3,
+                tension: 0.35,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            aspectRatio: 3.5,
+            plugins: {
+                legend: {
+                display: false
+        }
+    }
+}
+    });
+
+}); 
+
 </script>
 
 {% endblock %}

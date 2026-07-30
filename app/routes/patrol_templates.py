@@ -301,6 +301,8 @@ def delete_checkpoint(
         url=f"/patrol-templates/{patrol_id}",
         status_code=303,
     )
+
+
 @router.post("/{patrol_id}/delete")
 def delete_patrol(
     patrol_id: int,

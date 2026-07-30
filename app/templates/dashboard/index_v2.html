@@ -1,0 +1,253 @@
+{% extends "layout/base.html" %}
+
+{% block styles %}
+<link rel="stylesheet" href="/static/css/pages/dashboard.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-v2">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold mb-1">Dashboard</h2>
+            <small class="text-muted">
+                Welcome {{ username }}
+            </small>
+        </div>
+
+        <div>
+            <button class="btn btn-primary">
+                <i class="fa-solid fa-rotate"></i>
+                Refresh
+            </button>
+        </div>
+    </div>
+
+    <!-- KPI -->
+   <div class="row g-3 mb-4">
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Total Guards</small>
+                <h2>{{ total_guards }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Active Guards</small>
+                <h2>{{ active_guards }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Running Patrols</small>
+                <h2>{{ running_patrols }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Completed Today</small>
+                <h2>{{ completed_today }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Checkpoints</small>
+                <h2>{{ total_checkpoints }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Companies</small>
+                <h2>{{ total_companies }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Online Devices</small>
+                <h2>{{ online_devices }}</h2>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-3 col-lg-4 col-md-6">
+        <div class="card kpi-card">
+            <div class="card-body">
+                <small>Low Battery</small>
+                <h2>{{ low_battery }}</h2>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="col-xl-8">
+    {% include "components/live_map.html" %}
+</div>
+
+<div class="col-xl-4">
+    {% include "components/active_patrols.html" %}
+</div>
+
+{% if dashboard_runs %}
+
+    {% for item in dashboard_runs %}
+
+    <div class="border-bottom py-3">
+
+        <strong>
+            {{ item.run.guard.full_name if item.run.guard else "Unknown Guard" }}
+        </strong>
+
+        <div class="small text-muted mt-1">
+
+            {{ item.completed }} / {{ item.total }}
+
+            Checkpoints
+
+        </div>
+
+        <div class="progress mt-2" style="height:8px;">
+
+            <div class="progress-bar"
+
+                 style="width: {{ (item.completed*100/item.total)|round if item.total else 0 }}%">
+
+            </div>
+
+        </div>
+
+        {% if item.next %}
+
+        <small class="text-muted">
+
+            Next :
+            {{ item.next.checkpoint.checkpoint_name }}
+
+        </small>
+
+        {% endif %}
+
+    </div>
+
+    {% endfor %}
+
+                    {% else %}
+
+                        <p class="text-muted">
+
+                            No active patrols
+
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<div class="row g-4 mt-2">
+
+    <div class="col-lg-6">
+
+        <div class="card">
+
+            <div class="card-header">
+                Patrol Statistics
+            </div>
+
+            <div class="card-body">
+
+                <div class="row">
+
+                    <div class="col-6">
+
+                        <h3>{{ avg_duration }}</h3>
+
+                        <small>Average Patrol Time</small>
+
+                    </div>
+
+                    <div class="col-6">
+
+                        <h3>{{ completion_rate }}%</h3>
+
+                        <small>Completion Rate</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-6">
+
+        <div class="card">
+
+            <div class="card-header">
+                Recent Alerts
+            </div>
+
+            <div class="card-body">
+
+                {% for alert in latest_alerts[:5] %}
+
+                    <div class="border-bottom py-2">
+
+                        <strong>{{ alert.title }}</strong><br>
+
+                        <small class="text-muted">
+                            {{ alert.created_at }}
+                        </small>
+
+                    </div>
+
+                {% else %}
+
+                    <p class="text-muted">No alerts</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="/static/js/dashboard.js"></script>
+
+{% endblock %}

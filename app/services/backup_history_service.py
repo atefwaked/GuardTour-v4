@@ -8,8 +8,4 @@ class BackupHistoryService:
     @staticmethod
     def get_backups(db: Session):
 
-        return (
-            db.query(Backup)
-            .order_by(Backup.created_at.desc())
-            .all()
-        )
+        return db.query(Backup).order_by(Backup.created_at.desc()).all()

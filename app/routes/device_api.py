@@ -9,6 +9,7 @@ router = APIRouter(
     tags=["Device API"],
 )
 
+
 @router.post("/heartbeat")
 def heartbeat(
     device_code: str,
@@ -21,11 +22,7 @@ def heartbeat(
 
     try:
 
-        device = (
-            db.query(Device)
-            .filter(Device.device_code == device_code)
-            .first()
-        )
+        device = db.query(Device).filter(Device.device_code == device_code).first()
 
         if not device:
             return {"success": False}

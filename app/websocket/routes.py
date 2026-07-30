@@ -14,10 +14,7 @@ async def websocket_endpoint(websocket: WebSocket):
     try:
         while True:
             try:
-                await asyncio.wait_for(
-                    websocket.receive_text(),
-                    timeout=30
-                )
+                await asyncio.wait_for(websocket.receive_text(), timeout=30)
             except asyncio.TimeoutError:
                 # إبقاء الاتصال حيًا
                 continue

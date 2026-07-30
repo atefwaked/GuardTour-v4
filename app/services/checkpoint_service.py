@@ -10,11 +10,7 @@ class CheckpointService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(Checkpoint)
-            .order_by(Checkpoint.id.desc())
-            .all()
-        )
+        return db.query(Checkpoint).order_by(Checkpoint.id.desc()).all()
 
     @staticmethod
     def search(db: Session, keyword: str):
@@ -33,11 +29,7 @@ class CheckpointService:
 
     @staticmethod
     def get(db: Session, checkpoint_id: int):
-        return (
-            db.query(Checkpoint)
-            .filter(Checkpoint.id == checkpoint_id)
-            .first()
-        )
+        return db.query(Checkpoint).filter(Checkpoint.id == checkpoint_id).first()
 
     @staticmethod
     def create(db: Session, data: dict):
@@ -65,20 +57,14 @@ class CheckpointService:
 
         if (
             db.query(PatrolTemplateDetail)
-            .filter(
-                PatrolTemplateDetail.checkpoint_id == checkpoint_id
-            )
+            .filter(PatrolTemplateDetail.checkpoint_id == checkpoint_id)
             .count()
             > 0
         ):
             return True
 
         if (
-            db.query(PatrolLog)
-            .filter(
-                PatrolLog.checkpoint_id == checkpoint_id
-            )
-            .count()
+            db.query(PatrolLog).filter(PatrolLog.checkpoint_id == checkpoint_id).count()
             > 0
         ):
             return True
@@ -92,9 +78,7 @@ class CheckpointService:
             db,
             checkpoint.id,
         ):
-            raise ValueError(
-                "Checkpoint is used by Patrol Templates or Patrol Runs."
-            )
+            raise ValueError("Checkpoint is used by Patrol Templates or Patrol Runs.")
 
         db.delete(checkpoint)
         db.commit()

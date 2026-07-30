@@ -216,6 +216,7 @@ def edit_guard(
     finally:
         db.close()
 
+
 @router.post("/{guard_id}/delete")
 def delete_guard(
     request: Request,

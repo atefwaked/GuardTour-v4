@@ -8,11 +8,7 @@ class CompanyService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(Company)
-            .order_by(Company.id.desc())
-            .all()
-        )
+        return db.query(Company).order_by(Company.id.desc()).all()
 
     @staticmethod
     def search(db: Session, keyword: str):
@@ -31,11 +27,7 @@ class CompanyService:
 
     @staticmethod
     def get(db: Session, company_id: int):
-        return (
-            db.query(Company)
-            .filter(Company.id == company_id)
-            .first()
-        )
+        return db.query(Company).filter(Company.id == company_id).first()
 
     @staticmethod
     def create(db: Session, data: dict):

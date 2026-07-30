@@ -16,6 +16,8 @@ from routes.permissions import router as permissions_router
 from routes.role_permissions import router as role_permissions_router
 from websocket.routes import router as websocket_router
 from routes import patrol_details
+from routes.admin import router as admin_router
+
 # تسجيل جميع الـ Models
 import models
 
@@ -65,3 +67,4 @@ app.include_router(permissions_router)
 app.include_router(role_permissions_router)
 app.include_router(websocket_router)
 app.include_router(patrol_details.router)
+app.include_router(admin_router)

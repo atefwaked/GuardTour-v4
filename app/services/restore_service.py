@@ -13,25 +13,15 @@ class RestoreService:
     @staticmethod
     def restore(db: Session, backup_id: int):
 
-        backup = (
-            db.query(Backup)
-            .filter(Backup.id == backup_id)
-            .first()
-        )
+        backup = db.query(Backup).filter(Backup.id == backup_id).first()
 
         if not backup:
-            return {
-                "success": False,
-                "message": "Backup not found"
-            }
+            return {"success": False, "message": "Backup not found"}
 
         backup_path = Path(backup.backup_path)
 
         if not backup_path.exists():
-            return {
-                "success": False,
-                "message": "Backup file not found"
-            }
+            return {"success": False, "message": "Backup file not found"}
 
         # قراءة ملف النسخة الاحتياطية
         with open(backup_path, "r", encoding="utf-8") as f:
@@ -51,10 +41,7 @@ class RestoreService:
 
         # إنشاء ملف مؤقت
         with tempfile.NamedTemporaryFile(
-            mode="w",
-            suffix=".sql",
-            delete=False,
-            encoding="utf-8"
+            mode="w", suffix=".sql", delete=False, encoding="utf-8"
         ) as tmp:
 
             tmp.write(fixed_sql)
@@ -65,11 +52,16 @@ class RestoreService:
 
         command = [
             "psql",
-            "-h", os.getenv("DB_HOST"),
-            "-U", os.getenv("DB_USER"),
-            "-d", os.getenv("DB_NAME"),
-            "-v", "ON_ERROR_STOP=1",
-            "-f", temp_file,
+            "-h",
+            os.getenv("DB_HOST"),
+            "-U",
+            os.getenv("DB_USER"),
+            "-d",
+            os.getenv("DB_NAME"),
+            "-v",
+            "ON_ERROR_STOP=1",
+            "-f",
+            temp_file,
         ]
 
         try:
@@ -87,7 +79,7 @@ class RestoreService:
             return {
                 "success": True,
                 "message": "Database restored successfully.",
-                "output": result.stdout
+                "output": result.stdout,
             }
 
         except subprocess.CalledProcessError as ex:
@@ -95,7 +87,4 @@ class RestoreService:
             if os.path.exists(temp_file):
                 os.remove(temp_file)
 
-            return {
-                "success": False,
-                "message": ex.stderr if ex.stderr else str(ex)
-            }
+            return {"success": False, "message": ex.stderr if ex.stderr else str(ex)}

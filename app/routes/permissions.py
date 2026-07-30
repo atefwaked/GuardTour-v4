@@ -16,11 +16,7 @@ def permissions_page(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    permissions = (
-        db.query(Permission)
-        .order_by(Permission.permission_name)
-        .all()
-    )
+    permissions = db.query(Permission).order_by(Permission.permission_name).all()
 
     return templates.TemplateResponse(
         "permissions/index.html",

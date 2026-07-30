@@ -9,12 +9,8 @@ class PatrolTemplateDetailService:
     def get_by_patrol(db: Session, patrol_id: int):
         return (
             db.query(PatrolTemplateDetail)
-            .filter(
-                PatrolTemplateDetail.patrol_template_id == patrol_id
-            )
-            .order_by(
-                PatrolTemplateDetail.sequence_no.asc()
-            )
+            .filter(PatrolTemplateDetail.patrol_template_id == patrol_id)
+            .order_by(PatrolTemplateDetail.sequence_no.asc())
             .all()
         )
 
@@ -22,9 +18,7 @@ class PatrolTemplateDetailService:
     def get(db: Session, detail_id: int):
         return (
             db.query(PatrolTemplateDetail)
-            .filter(
-                PatrolTemplateDetail.id == detail_id
-            )
+            .filter(PatrolTemplateDetail.id == detail_id)
             .first()
         )
 
@@ -33,12 +27,8 @@ class PatrolTemplateDetailService:
 
         last = (
             db.query(PatrolTemplateDetail)
-            .filter(
-                PatrolTemplateDetail.patrol_template_id == patrol_id
-            )
-            .order_by(
-                PatrolTemplateDetail.sequence_no.desc()
-            )
+            .filter(PatrolTemplateDetail.patrol_template_id == patrol_id)
+            .order_by(PatrolTemplateDetail.sequence_no.desc())
             .first()
         )
 
@@ -80,12 +70,8 @@ class PatrolTemplateDetailService:
 
         items = (
             db.query(PatrolTemplateDetail)
-            .filter(
-                PatrolTemplateDetail.patrol_template_id == patrol_id
-            )
-            .order_by(
-                PatrolTemplateDetail.sequence_no.asc()
-            )
+            .filter(PatrolTemplateDetail.patrol_template_id == patrol_id)
+            .order_by(PatrolTemplateDetail.sequence_no.asc())
             .all()
         )
 

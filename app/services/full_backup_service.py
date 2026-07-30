@@ -28,7 +28,6 @@ class FullBackupService:
     @staticmethod
     def create_full_backup(db: Session):
 
-
         FullBackupService.BACKUP_DIR.mkdir(
             parents=True,
             exist_ok=True,
@@ -36,9 +35,7 @@ class FullBackupService:
 
         timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
-        work_dir = Path(
-            tempfile.mkdtemp(prefix="guardtour_backup_")
-        )
+        work_dir = Path(tempfile.mkdtemp(prefix="guardtour_backup_"))
 
         try:
 
@@ -54,18 +51,22 @@ class FullBackupService:
             subprocess.run(
                 [
                     "pg_dump",
-                    "-h", os.getenv("DB_HOST"),
-                    "-U", os.getenv("DB_USER"),
-                    "-d", os.getenv("DB_NAME"),
+                    "-h",
+                    os.getenv("DB_HOST"),
+                    "-U",
+                    os.getenv("DB_USER"),
+                    "-d",
+                    os.getenv("DB_NAME"),
                     "--clean",
                     "--if-exists",
-                    "-F", "p",
-                    "-f", str(sql_file),
+                    "-F",
+                    "p",
+                    "-f",
+                    str(sql_file),
                 ],
                 env=env,
                 check=True,
             )
-
 
             #
             # Copy Project
@@ -93,14 +94,9 @@ class FullBackupService:
             #
             # Compress
             #
-            archive_name = (
-                f"GuardTour-FullBackup-{timestamp}.tar.gz"
-            )
+            archive_name = f"GuardTour-FullBackup-{timestamp}.tar.gz"
 
-            archive_path = (
-                FullBackupService.BACKUP_DIR / archive_name
-            )
-
+            archive_path = FullBackupService.BACKUP_DIR / archive_name
 
             with tarfile.open(
                 archive_path,
@@ -124,7 +120,6 @@ class FullBackupService:
                 status="Completed",
             )
 
-
             try:
 
                 db.add(backup)
@@ -142,10 +137,8 @@ class FullBackupService:
 
         finally:
 
-
             if work_dir.exists():
                 shutil.rmtree(
                     work_dir,
                     ignore_errors=True,
                 )
-

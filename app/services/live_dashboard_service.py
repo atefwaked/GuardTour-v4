@@ -17,7 +17,6 @@ class LiveDashboardService:
         runs = PatrolRunService.get_running(db)
 
         return {
-
             "devices": [
                 {
                     "device_code": d.device_code,
@@ -27,14 +26,10 @@ class LiveDashboardService:
                     "latitude": d.latitude,
                     "longitude": d.longitude,
                     "online": d.is_online,
-                    "last_seen": (
-                        d.last_seen.isoformat()
-                        if d.last_seen else None
-                    ),
+                    "last_seen": (d.last_seen.isoformat() if d.last_seen else None),
                 }
                 for d in devices
             ],
-
             "checkpoints": [
                 {
                     "id": cp.id,
@@ -45,7 +40,6 @@ class LiveDashboardService:
                 }
                 for cp in checkpoints
             ],
-
             "patrols": [
                 {
                     "id": run.id,

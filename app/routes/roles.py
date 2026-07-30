@@ -16,11 +16,7 @@ def roles_page(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    roles = (
-        db.query(Role)
-        .order_by(Role.id)
-        .all()
-    )
+    roles = db.query(Role).order_by(Role.id).all()
 
     return templates.TemplateResponse(
         "roles/index.html",
@@ -37,11 +33,7 @@ def role_details(
     request: Request,
     db: Session = Depends(get_db),
 ):
-    role = (
-        db.query(Role)
-        .filter(Role.id == role_id)
-        .first()
-    )
+    role = db.query(Role).filter(Role.id == role_id).first()
 
     if not role:
         return HTMLResponse("Role not found", status_code=404)
@@ -61,11 +53,7 @@ def create_role(
     description: str = Form(""),
     db: Session = Depends(get_db),
 ):
-    exists = (
-        db.query(Role)
-        .filter(Role.role_name == role_name)
-        .first()
-    )
+    exists = db.query(Role).filter(Role.role_name == role_name).first()
 
     if exists:
         return RedirectResponse("/roles/", status_code=303)
@@ -80,17 +68,14 @@ def create_role(
 
     return RedirectResponse("/roles/", status_code=303)
 
+
 @router.get("/{role_id}/edit", response_class=HTMLResponse)
 def edit_role_page(
     role_id: int,
     request: Request,
     db: Session = Depends(get_db),
 ):
-    role = (
-        db.query(Role)
-        .filter(Role.id == role_id)
-        .first()
-    )
+    role = db.query(Role).filter(Role.id == role_id).first()
 
     if not role:
         return HTMLResponse("Role not found", status_code=404)
@@ -111,22 +96,13 @@ def edit_role(
     description: str = Form(""),
     db: Session = Depends(get_db),
 ):
-    role = (
-        db.query(Role)
-        .filter(Role.id == role_id)
-        .first()
-    )
+    role = db.query(Role).filter(Role.id == role_id).first()
 
     if not role:
         return HTMLResponse("Role not found", status_code=404)
 
     exists = (
-        db.query(Role)
-        .filter(
-            Role.role_name == role_name,
-            Role.id != role_id
-        )
-        .first()
+        db.query(Role).filter(Role.role_name == role_name, Role.id != role_id).first()
     )
 
     if exists:
@@ -145,16 +121,13 @@ def edit_role(
         status_code=303,
     )
 
+
 @router.post("/{role_id}/delete")
 def delete_role(
     role_id: int,
     db: Session = Depends(get_db),
 ):
-    role = (
-        db.query(Role)
-        .filter(Role.id == role_id)
-        .first()
-    )
+    role = db.query(Role).filter(Role.id == role_id).first()
 
     if role:
         db.delete(role)

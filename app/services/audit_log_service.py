@@ -7,11 +7,7 @@ class AuditLogService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(AuditLog)
-            .order_by(AuditLog.id.desc())
-            .all()
-        )
+        return db.query(AuditLog).order_by(AuditLog.id.desc()).all()
 
     @staticmethod
     def search(
@@ -32,7 +28,4 @@ class AuditLogService:
         if action:
             query = query.filter(AuditLog.action == action)
 
-        return (
-            query.order_by(AuditLog.id.desc())
-            .all()
-        )
+        return query.order_by(AuditLog.id.desc()).all()

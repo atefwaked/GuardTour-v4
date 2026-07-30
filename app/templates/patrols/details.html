@@ -1,426 +1,154 @@
 {% extends "layout/base.html" %}
 
+{% block title %}Patrol Details{% endblock %}
+
+{% block styles %}
+<style>
+#map{
+    width:100%;
+    height:600px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+.checkpoint-number{
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    background:#0d6efd;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    border:2px solid #fff;
+}
+</style>
+{% endblock %}
+
+{% block page_header %}
+<div class="d-flex justify-content-between align-items-center my-3">
+    <h3>Patrol Details</h3>
+
+    <a href="/patrols" class="btn btn-secondary">
+        <i class="fa fa-arrow-left"></i> Back
+    </a>
+</div>
+{% endblock %}
+
 {% block content %}
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<div class="row">
 
-<div class="container-fluid">
+    <div class="col-lg-8">
 
-    <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div id="map"></div>
 
-        <div class="d-flex align-items-center">
+        <div class="card mt-3">
 
-            <a href="/patrols" class="btn btn-outline-secondary me-3">
-                <i class="fa-solid fa-arrow-left"></i>
-                Back
-            </a>
-
-            <div>
-                <h2 class="mb-0">
-                    <i class="fa-solid fa-route text-primary"></i>
-                    Patrol Details
-                </h2>
-
-                <small class="text-muted">
-                    Patrol #{{ patrol.id if patrol else '' }}
-                </small>
+            <div class="card-header">
+                Patrol Timeline
             </div>
 
-        </div>
-
-        <div>
-            {% if patrol.status == "completed" %}
-            <span class="badge bg-success">Completed</span>
-
-            {% elif patrol.status == "running" %}
-            <span class="badge bg-warning">Running</span>
-
-            {% else %}
-            <span class="badge bg-secondary">{{ patrol.status }}</span>
-            {% endif %}
-
-            <button class="btn btn-outline-primary">
-                <i class="fa-solid fa-print"></i>
-                Print
-            </button>
-
-            <button class="btn btn-outline-danger" disabled>
-                <i class="fa-solid fa-file-pdf"></i>
-                PDF
-            </button>
-
-            <button class="btn btn-outline-success" disabled>
-                <i class="fa-solid fa-play"></i>
-                Replay
-            </button>
-
-        </div>
-
-    </div>
-
-    <!-- Summary Cards -->
-
-    <div class="row g-3 mb-4">
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm text-center">
-
-                <div class="card-body">
-
-                    <i class="fa-solid fa-user-shield fa-2x text-primary mb-2"></i>
-
-                    <div class="text-muted small">
-                        Guard
-                    </div>
-
-                    <strong>
-                        {{ guard.full_name if guard else "-" }}
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm text-center">
-
-                <div class="card-body">
-
-                    <i class="fa-solid fa-clock fa-2x text-warning mb-2"></i>
-
-                    <div class="text-muted small">
-                        Duration
-                    </div>
-
-                    <strong id="duration">
-                        --
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm text-center">
-
-                <div class="card-body">
-
-                    <i class="fa-solid fa-circle-check fa-2x text-success mb-2"></i>
-
-                    <div class="text-muted small">
-                        Status
-                    </div>
-
-                    <strong>
-                        {{ patrol.status }}
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm text-center">
-
-                <div class="card-body">
-
-                    <i class="fa-solid fa-list-check fa-2x text-info mb-2"></i>
-
-                    <div class="text-muted small">
-                        Completion
-                    </div>
-
-                    <strong id="completion">
-                        --
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm text-center">
-
-                <div class="card-body">
-
-                    <i class="fa-solid fa-location-dot fa-2x text-danger mb-2"></i>
-
-                    <div class="text-muted small">
-                        Distance
-                    </div>
-
-                    <strong id="distance">
-                        --
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-2 col-md-4">
-
-            <div class="card shadow-sm text-center">
-
-                <div class="card-body">
-
-                    <i class="fa-solid fa-calendar-day fa-2x text-secondary mb-2"></i>
-
-                    <div class="text-muted small">
-                        Started
-                    </div>
-
-                    <strong>
-                        {{ patrol.started_at.strftime("%d-%m-%Y %H:%M") if patrol.started_at else "-" }}
-                    </strong>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Map + Summary -->
-
-    <div class="row">
-
-        <div class="col-lg-8">
-
-            <div class="card shadow-sm mb-4">
-
-                <div class="card-header d-flex justify-content-between">
-
-                    <strong>
-
-                        <i class="fa-solid fa-map-location-dot"></i>
-
-                        Live Route Map
-
-                    </strong>
-
-                    <span class="badge bg-success">
-                        GPS Connected
-                    </span>
-
-                </div>
-
-                <div class="card-body p-0">
-
-                    <div id="map" style="height:650px;"></div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-lg-4">
-
-            <div class="card shadow-sm mb-4">
-
-                <div class="card-header">
-
-                    <strong>
-
-                        <i class="fa-solid fa-chart-column"></i>
-
-                        Patrol Summary
-
-                    </strong>
-
-                </div>
-
-                <div class="card-body">
-                    <div class="row g-2">
-
-                        <div class="col-6">
-                            <small class="text-muted">Guard</small><br>
-                            <strong>{{ guard.full_name if guard else "-" }}</strong>
-                        </div>
-
-                        <div class="col-6">
-                            <small class="text-muted">Status</small><br>
-                            <span class="badge bg-success">
-                                {{ patrol.status }}
-                            </span>
-                        </div>
-
-                        <div class="col-6 mt-3">
-                            <small class="text-muted">Started</small><br>
-                            {{ patrol.started_at.strftime("%d-%m-%Y %H:%M") if patrol.started_at else "-" }}
-                        </div>
-
-                        <div class="col-6 mt-3">
-                            <small class="text-muted">Finished</small><br>
-                            {{ patrol.completed_at.strftime("%d-%m-%Y %H:%M") if patrol.completed_at else "-" }}
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-            <div class="card shadow-sm">
-
-                <div class="card-header">
-
-                    <strong>
-
-                        <i class="fa-solid fa-timeline"></i>
-
-                        Timeline
-
-                    </strong>
-
-                </div>
-
-                <div class="card-body">
-
-                    <div id="timeline">
-
-                        {% if logs %}
-
-                        {% for log in logs %}
-
-                        <div class="border-start border-3 border-success ps-3 mb-3">
-
-                            <strong>
-
-                                {{ log.scan_time.strftime("%H:%M:%S") if log.scan_time else "-" }}
-
-                            </strong>
-
-                            <br>
-
-                            {{ log.checkpoint.checkpoint_name }}
-
-                        </div>
-
-                        {% endfor %}
-
-                        {% else %}
-
-                        <div class="text-muted">
-
-                            No Events
-
-                        </div>
-
-                        {% endif %}
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Checkpoints -->
-
-    <div class="card shadow-sm">
-
-        <div class="card-header d-flex justify-content-between">
-
-            <strong>
-
-                <i class="fa-solid fa-list-check"></i>
-
-                Checkpoints
-
-            </strong>
-
-            <button class="btn btn-sm btn-outline-success" disabled>
-
-                Export
-
-            </button>
-
-        </div>
-
-        <div class="table-responsive">
-
-            <table class="table table-hover align-middle mb-0">
-
-                <thead class="table-light">
-
-                    <tr>
-
-                        <th>#</th>
-                        <th>Checkpoint</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                        <th>GPS</th>
-                        <th>Notes</th>
-
-                    </tr>
-
-                </thead>
-                <tbody>
+            <div class="card-body p-0">
+
+                <table class="table table-hover mb-0">
+
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Checkpoint</th>
+                            <th>Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
 
                     {% for log in logs %}
 
-                    <tr>
-
-                        <td>{{ loop.index }}</td>
-
-                        <td>{{ log.checkpoint.checkpoint_name }}</td>
-
-                        <td>
-
-                            {{ log.scan_time.strftime("%H:%M:%S") if log.scan_time else "-" }}
-
-                        </td>
-
-                        <td>
-
-                            <span class="badge bg-success">
-
-                                Visited
-
-                            </span>
-
-                        </td>
-
-                        <td>
-
-                            {{ log.checkpoint.latitude }},
-                            {{ log.checkpoint.longitude }}
-
-                        </td>
-
-                        <td>
-
-                            {{ log.checkpoint.notes or "-" }}
-
-                        </td>
-
-                    </tr>
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ log.checkpoint.checkpoint_name }}</td>
+                            <td>{{ log.scan_time.strftime('%H:%M:%S') if log.scan_time else "-" }}</td>
+                        </tr>
 
                     {% endfor %}
 
-                </tbody>
-            </table>
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card mb-3">
+            <div class="card-body">
+
+                <h6>Guard</h6>
+                <strong>
+                    {{ patrol.guard.full_name if patrol.guard else "-" }}
+                </strong>
+
+                <hr>
+
+                <h6>Patrol</h6>
+                #{{ patrol.id }}
+
+                <hr>
+
+                <h6>Status</h6>
+                {{ patrol.status }}
+
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body text-center">
+                <h6>Completion</h6>
+                <h2>{{ completion }}%</h2>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body text-center">
+                <h6>Distance</h6>
+                <h2>{{ distance }} km</h2>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-body text-center">
+                <h6>Duration</h6>
+                <h2>{{ duration }}</h2>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <div class="card-header">
+                Replay
+            </div>
+
+            <div class="card-body">
+
+                <button id="btnReplay" class="btn btn-success w-100 mb-2">
+                    ▶ Play
+                </button>
+
+                <button id="btnPause" class="btn btn-warning w-100 mb-2">
+                    Pause
+                </button>
+
+                <button id="btnReset" class="btn btn-danger w-100">
+                    Reset
+                </button>
+
+            </div>
 
         </div>
 
@@ -428,58 +156,90 @@
 
 </div>
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+{% endblock %}
+
+{% block scripts %}
+
 <script>
 
-    const map = L.map('map');
+const replayPoints = [
 
-    L.tileLayer(
-        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
-        {
-            maxZoom: 19
-        }
-    ).addTo(map);
+{% for log in logs %}
+{% if log.checkpoint and log.checkpoint.latitude and log.checkpoint.longitude %}
+{
+    lat: {{ log.checkpoint.latitude }},
+    lng: {{ log.checkpoint.longitude }},
+    name: "{{ log.checkpoint.checkpoint_name }}",
+    time: "{{ log.scan_time.strftime('%H:%M:%S') if log.scan_time else '' }}"
+},
+{% endif %}
+{% endfor %}
 
-    const points = [];
+];
 
-    {% for log in logs %}
+const map = L.map("map");
 
-    {% if log.checkpoint.latitude and log.checkpoint.longitude %}
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom:19
+    }
+).addTo(map);
 
-    points.push([
-        {{ log.checkpoint.latitude }},
-        {{ log.checkpoint.longitude }},
-        "{{ log.checkpoint.checkpoint_name }}"
-    ]);
+const route=[];
 
-    {% endif %}
-    {% endfor %}
+replayPoints.forEach(p=>{
+    route.push(L.latLng(p.lat,p.lng));
+});
 
-    const route = [];
+if(route.length){
 
-    points.forEach(p => {
+    window.staticRoute=L.polyline(route,{
+        color:"#0d6efd",
+        weight:5
+    }).addTo(map);
 
-        L.marker([p[0], p[1]])
-            .addTo(map)
-            .bindPopup(p[2]);
+    L.circleMarker(route[0],{
+        radius:9,
+        color:"#198754",
+        fillColor:"#198754",
+        fillOpacity:1
+    }).addTo(map).bindTooltip("START");
 
-        route.push([p[0], p[1]]);
+    L.circleMarker(route[route.length-1],{
+        radius:9,
+        color:"#dc3545",
+        fillColor:"#dc3545",
+        fillOpacity:1
+    }).addTo(map).bindTooltip("END");
+
+    replayPoints.slice(1,-1).forEach((p,i)=>{
+
+        L.marker([p.lat,p.lng],{
+
+            icon:L.divIcon({
+                className:"",
+                html:`<div class="checkpoint-number">${i+1}</div>`,
+                iconSize:[28,28]
+
+            })
+
+        }).addTo(map);
 
     });
 
-    if (route.length) {
+    map.fitBounds(L.latLngBounds(route),{
+        padding:[30,30]
+    });
 
-        L.polyline(route, {
-            color: "#0d6efd",
-            weight: 5
-        }).addTo(map);
-        map.fitBounds(route);
+}else{
 
-    } else {
+    map.setView([30.0444,31.2357],13);
 
-        map.setView([30.12345, 31.23456], 15);
-
-    }
+}
 
 </script>
+
+<script src="/static/js/patrol-replay.js"></script>
+
 {% endblock %}

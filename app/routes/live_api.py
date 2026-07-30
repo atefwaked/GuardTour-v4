@@ -34,7 +34,6 @@ def live_devices():
         devices = db.query(Device).all()
 
         return [
-
             {
                 "device_code": d.device_code,
                 "guard": d.guard.full_name if d.guard else None,
@@ -42,15 +41,9 @@ def live_devices():
                 "latitude": d.latitude,
                 "longitude": d.longitude,
                 "online": d.is_online,
-                "last_seen": (
-                    d.last_seen.isoformat()
-                    if d.last_seen
-                    else None
-                ),
+                "last_seen": (d.last_seen.isoformat() if d.last_seen else None),
             }
-
             for d in devices
-
         ]
 
     finally:

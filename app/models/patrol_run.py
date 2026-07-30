@@ -55,4 +55,4 @@ class PatrolRun(Base):
         "Guard",
         foreign_keys=[guard_id],
         lazy="joined",
-   )
+    )

@@ -16,11 +16,7 @@ def alerts(request: Request):
 
     try:
 
-        alerts = (
-            db.query(Alert)
-            .order_by(Alert.created_at.desc())
-            .all()
-        )
+        alerts = db.query(Alert).order_by(Alert.created_at.desc()).all()
 
         return templates.TemplateResponse(
             "alerts/index.html",

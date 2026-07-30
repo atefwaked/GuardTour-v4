@@ -43,4 +43,4 @@ class PatrolLog(Base):
     patrol_run = relationship(
         "PatrolRun",
         lazy="joined",
-   )
+    )

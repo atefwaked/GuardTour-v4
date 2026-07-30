@@ -9,25 +9,14 @@ class Role(Base):
 
     id = Column(Integer, primary_key=True, index=True)
 
-    role_name = Column(
-        String(50),
-        unique=True,
-        nullable=False
-    )
+    role_name = Column(String(50), unique=True, nullable=False)
 
-    description = Column(
-        String(200),
-        nullable=True
-    )
+    description = Column(String(200), nullable=True)
 
     users = relationship(
-        "UserRole",
-        back_populates="role",
-        cascade="all, delete-orphan"
+        "UserRole", back_populates="role", cascade="all, delete-orphan"
     )
 
     permissions = relationship(
-        "RolePermission",
-        back_populates="role",
-        cascade="all, delete-orphan"
+        "RolePermission", back_populates="role", cascade="all, delete-orphan"
     )

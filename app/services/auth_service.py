@@ -14,11 +14,7 @@ class AuthService:
         password: str,
     ):
 
-        user = (
-            db.query(User)
-            .filter(User.username == username)
-            .first()
-        )
+        user = db.query(User).filter(User.username == username).first()
 
         if not user:
             return None

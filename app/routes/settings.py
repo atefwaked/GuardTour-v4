@@ -31,12 +31,10 @@ def settings(
         "settings/index.html",
         {
             "request": request,
-
             # Product
             "product_name": PRODUCT_NAME,
             "version": VERSION,
             "build": BUILD,
-
             # Company
             "company_name": settings.get("company_name", ""),
             "company_address": settings.get("company_address", ""),
@@ -44,22 +42,18 @@ def settings(
             "company_email": settings.get("company_email", ""),
             "company_website": settings.get("company_website", ""),
             "company_logo": settings.get("company_logo", ""),
-
             # Localization
             "timezone": settings.get("timezone", "Africa/Cairo"),
             "language": settings.get("language", "en"),
             "date_format": settings.get("date_format", "%Y-%m-%d"),
             "time_format": settings.get("time_format", "%H:%M"),
-
             # Maps
             "map_provider": settings.get("map_provider", "OpenStreetMap"),
             "default_latitude": settings.get("default_latitude", ""),
             "default_longitude": settings.get("default_longitude", ""),
             "default_zoom": settings.get("default_zoom", "15"),
-
             # Security
             "maintenance_mode": settings.get("maintenance_mode", "false"),
-
             # License
             "license_status": "Active",
             "customer_name": "K.S.A ELTHOLATHIA",
@@ -92,18 +86,11 @@ def save_settings(
 
     SystemSettingsService.update_many(db, values)
 
-    return JSONResponse(
-        {
-            "success": True,
-            "message": "Settings saved successfully."
-        }
-    )
+    return JSONResponse({"success": True, "message": "Settings saved successfully."})
 
 
 @router.post("/settings/backup/create")
-def create_backup(
-    db: Session = Depends(get_db)
-):
+def create_backup(db: Session = Depends(get_db)):
     backup = BackupService.create_database_backup(db)
 
     return {
@@ -114,9 +101,7 @@ def create_backup(
 
 
 @router.get("/settings/backup/history")
-def backup_history(
-    db: Session = Depends(get_db)
-):
+def backup_history(db: Session = Depends(get_db)):
     backups = BackupHistoryService.get_backups(db)
 
     return [
@@ -133,34 +118,19 @@ def backup_history(
 
 
 @router.get("/settings/backup/download/{backup_id}")
-def download_backup(
-    backup_id: int,
-    db: Session = Depends(get_db)
-):
-    backup = (
-        db.query(Backup)
-        .filter(Backup.id == backup_id)
-        .first()
-    )
+def download_backup(backup_id: int, db: Session = Depends(get_db)):
+    backup = db.query(Backup).filter(Backup.id == backup_id).first()
 
     if not backup:
         return JSONResponse(
-            status_code=404,
-            content={
-                "success": False,
-                "message": "Backup not found"
-            }
+            status_code=404, content={"success": False, "message": "Backup not found"}
         )
 
     path = Path(backup.backup_path)
 
     if not path.exists():
         return JSONResponse(
-            status_code=404,
-            content={
-                "success": False,
-                "message": "File not found"
-            }
+            status_code=404, content={"success": False, "message": "File not found"}
         )
 
     return FileResponse(
@@ -171,23 +141,12 @@ def download_backup(
 
 
 @router.delete("/settings/backup/delete/{backup_id}")
-def delete_backup(
-    backup_id: int,
-    db: Session = Depends(get_db)
-):
-    backup = (
-        db.query(Backup)
-        .filter(Backup.id == backup_id)
-        .first()
-    )
+def delete_backup(backup_id: int, db: Session = Depends(get_db)):
+    backup = db.query(Backup).filter(Backup.id == backup_id).first()
 
     if not backup:
         return JSONResponse(
-            status_code=404,
-            content={
-                "success": False,
-                "message": "Backup not found"
-            }
+            status_code=404, content={"success": False, "message": "Backup not found"}
         )
 
     try:
@@ -197,10 +156,7 @@ def delete_backup(
         db.delete(backup)
         db.commit()
 
-        return {
-            "success": True,
-            "message": "Backup deleted successfully"
-        }
+        return {"success": True, "message": "Backup deleted successfully"}
 
     except Exception:
         db.rollback()
@@ -208,17 +164,12 @@ def delete_backup(
 
 
 @router.post("/settings/backup/restore/{backup_id}")
-def restore_backup(
-    backup_id: int,
-    db: Session = Depends(get_db)
-):
-    return JSONResponse(
-        RestoreService.restore(db, backup_id)
-    )
+def restore_backup(backup_id: int, db: Session = Depends(get_db)):
+    return JSONResponse(RestoreService.restore(db, backup_id))
+
+
 @router.post("/settings/backup/full")
-def create_full_backup(
-    db: Session = Depends(get_db)
-):
+def create_full_backup(db: Session = Depends(get_db)):
 
     backup = FullBackupService.create_full_backup(db)
 

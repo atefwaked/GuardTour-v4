@@ -15,11 +15,7 @@ def get_current_user(request: Request) -> User:
     db = SessionLocal()
 
     try:
-        user = (
-            db.query(User)
-            .filter(User.id == user_id)
-            .first()
-        )
+        user = db.query(User).filter(User.id == user_id).first()
 
         if not user or not user.is_active:
             raise HTTPException(status_code=401, detail="Invalid session")

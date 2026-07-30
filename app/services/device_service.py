@@ -9,11 +9,7 @@ class DeviceService:
 
     @staticmethod
     def get_all(db: Session):
-        return (
-            db.query(Device)
-            .order_by(Device.id.desc())
-            .all()
-        )
+        return db.query(Device).order_by(Device.id.desc()).all()
 
     @staticmethod
     def search(db: Session, keyword: str):
@@ -33,11 +29,7 @@ class DeviceService:
 
     @staticmethod
     def get(db: Session, device_id: int):
-        return (
-            db.query(Device)
-            .filter(Device.id == device_id)
-            .first()
-        )
+        return db.query(Device).filter(Device.id == device_id).first()
 
     @staticmethod
     def create(db: Session, data: dict):

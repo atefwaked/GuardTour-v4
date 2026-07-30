@@ -7,25 +7,12 @@ from database.base import Base
 class Permission(Base):
     __tablename__ = "permissions"
 
-    id = Column(
-        Integer,
-        primary_key=True,
-        index=True
-    )
+    id = Column(Integer, primary_key=True, index=True)
 
-    permission_name = Column(
-        String(100),
-        unique=True,
-        nullable=False
-    )
+    permission_name = Column(String(100), unique=True, nullable=False)
 
-    description = Column(
-        String(200),
-        nullable=True
-    )
+    description = Column(String(200), nullable=True)
 
     roles = relationship(
-        "RolePermission",
-        back_populates="permission",
-        cascade="all, delete-orphan"
+        "RolePermission", back_populates="permission", cascade="all, delete-orphan"
     )

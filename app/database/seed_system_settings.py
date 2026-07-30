@@ -19,11 +19,12 @@ DEFAULT_SETTINGS = {
     "maintenance_mode": "false",
 }
 
+
 def seed_system_settings(db: Session):
     for key, value in DEFAULT_SETTINGS.items():
-        exists = db.query(SystemSetting).filter(
-            SystemSetting.setting_key == key
-        ).first()
+        exists = (
+            db.query(SystemSetting).filter(SystemSetting.setting_key == key).first()
+        )
 
         if not exists:
             db.add(

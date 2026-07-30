@@ -8,23 +8,13 @@ class RolePermission(Base):
     __tablename__ = "role_permissions"
 
     role_id = Column(
-        Integer,
-        ForeignKey("roles.id", ondelete="CASCADE"),
-        primary_key=True
+        Integer, ForeignKey("roles.id", ondelete="CASCADE"), primary_key=True
     )
 
     permission_id = Column(
-        Integer,
-        ForeignKey("permissions.id", ondelete="CASCADE"),
-        primary_key=True
+        Integer, ForeignKey("permissions.id", ondelete="CASCADE"), primary_key=True
     )
 
-    role = relationship(
-        "Role",
-        back_populates="permissions"
-    )
+    role = relationship("Role", back_populates="permissions")
 
-    permission = relationship(
-        "Permission",
-        back_populates="roles"
-    )
+    permission = relationship("Permission", back_populates="roles")

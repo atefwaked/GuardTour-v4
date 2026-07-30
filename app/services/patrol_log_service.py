@@ -22,22 +22,12 @@ class PatrolLogService:
     @staticmethod
     def get(db: Session, log_id: int):
 
-        return (
-            db.query(PatrolLog)
-            .filter(PatrolLog.id == log_id)
-            .first()
-        )
+        return db.query(PatrolLog).filter(PatrolLog.id == log_id).first()
 
     @staticmethod
     def get_all(db: Session):
 
-        return (
-            db.query(PatrolLog)
-            .order_by(
-                PatrolLog.sequence_no.asc()
-            )
-            .all()
-        )
+        return db.query(PatrolLog).order_by(PatrolLog.sequence_no.asc()).all()
 
     @staticmethod
     def get_by_run(
@@ -47,12 +37,8 @@ class PatrolLogService:
 
         return (
             db.query(PatrolLog)
-            .filter(
-                PatrolLog.patrol_run_id == run_id
-            )
-            .order_by(
-                PatrolLog.sequence_no.asc()
-            )
+            .filter(PatrolLog.patrol_run_id == run_id)
+            .order_by(PatrolLog.sequence_no.asc())
             .all()
         )
 
@@ -64,12 +50,8 @@ class PatrolLogService:
 
         return (
             db.query(PatrolLog)
-            .filter(
-                PatrolLog.patrol_run_id == run_id
-            )
-            .order_by(
-                PatrolLog.sequence_no.asc()
-            )
+            .filter(PatrolLog.patrol_run_id == run_id)
+            .order_by(PatrolLog.sequence_no.asc())
             .all()
         )
 
@@ -85,9 +67,7 @@ class PatrolLogService:
                 PatrolLog.patrol_run_id == run_id,
                 PatrolLog.scan_time.is_(None),
             )
-            .order_by(
-                PatrolLog.sequence_no.asc()
-            )
+            .order_by(PatrolLog.sequence_no.asc())
             .first()
         )
 

@@ -1,0 +1,290 @@
+]633;E;for f in app/templates/dashboard/index_v2.html app/templates/layout/base.html app/routes/dashboard.py app/static/js/dashboard.js app/static/css/style.css;c6c8e4cc-5080-4570-a615-f6a698fb53d4]633;C
+================================================================
+FILE: app/templates/dashboard/index_v2.html
+================================================================
+
+================================================================
+FILE: app/templates/layout/base.html
+================================================================
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>GuardTour Enterprise</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+
+    <link href="/static/css/theme.css" rel="stylesheet">
+    <link href="/static/css/notifications.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    {% block styles %}{% endblock %}
+
+</head>
+
+<body>
+
+    {% include "components/sidebar.html" %}
+
+    <div class="main-wrapper">
+
+        {% include "components/navbar.html" %}
+
+        <div class="content-wrapper">
+
+            <div class="container-fluid">
+
+                {% block page_header %}
+                {% endblock %}
+
+                {% block content %}
+                {% endblock %}
+
+            </div>
+
+        </div>
+        {% include "components/footer.html" %}
+    </div>
+    <!-- Notification Drawer -->
+
+    <div id="notificationDrawer" class="notification-drawer">
+        <div class="notification-drawer-header">
+
+            <div>
+
+                <h5 class="mb-1">
+                    <i class="fa-solid fa-bell me-2"></i>
+                    Notifications
+                </h5>
+
+                <small class="text-muted">
+                    <span id="notification-total">0</span> unread notifications
+                </small>
+
+            </div>
+
+            <button id="closeNotificationDrawer" class="btn btn-light rounded-circle">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <div class="px-3 py-2 border-bottom">
+
+            <button id="clearNotifications" class="btn btn-link btn-sm p-0 text-decoration-none">
+
+                Clear all
+
+            </button>
+
+        </div>
+
+        <div id="notification-list" class="notification-drawer-body">
+
+            <div class="text-center text-muted py-5">
+                No notifications
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="notificationOverlay" class="notification-overlay"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="/static/js/theme.js"></script>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Global Notifications -->
+    <script src="/static/js/notifications.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    {% block scripts %}
+    {% endblock %}
+</body>
+
+</html>
+================================================================
+FILE: app/routes/dashboard.py
+================================================================
+from datetime import datetime, time
+
+from fastapi import APIRouter, Request
+from fastapi.templating import Jinja2Templates
+
+from core.auth import login_required, require_role
+from database.connection import SessionLocal
+
+from models.guard import Guard
+from models.company import Company
+from models.checkpoint import Checkpoint
+from models.device import Device
+from models.patrol_log import PatrolLog
+from services.dashboard_service import DashboardService
+
+from services.patrol_run_service import PatrolRunService
+
+router = APIRouter(tags=["Dashboard"])
+
+templates = Jinja2Templates(directory="templates")
+
+
+@router.get("/")
+def dashboard(request: Request):
+
+    auth = login_required(request)
+    if auth:
+        return auth
+
+    require_role(request, ["super_admin", "admin", "manager"])
+
+    db = SessionLocal()
+
+    try:
+        data = DashboardService.get_dashboard_data(db)
+        return templates.TemplateResponse(
+            "dashboard/index.html",
+            {
+                "request": request,
+                "APP_NAME": "GuardTour Enterprise",
+                "username": request.session["username"],
+                **data,
+            },
+        )
+
+    finally:
+        db.close()
+
+================================================================
+FILE: app/static/js/dashboard.js
+================================================================
+document.addEventListener("DOMContentLoaded", () => {
+
+    const mapDiv = document.getElementById("map");
+
+    if(!mapDiv) return;
+
+    const map = L.map("map").setView([30.0444,31.2357],11);
+
+    L.tileLayer(
+        "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+        {
+            attribution:"© OpenStreetMap"
+        }
+    ).addTo(map);
+
+});
+
+================================================================
+FILE: app/static/css/style.css
+================================================================
+:root{
+
+    --bg:#f4f6f9;
+
+    --card:#ffffff;
+
+    --primary:#0d6efd;
+
+    --text:#1f2937;
+
+    --muted:#6b7280;
+
+}
+
+body{
+
+    margin:0;
+
+    background:var(--bg);
+
+    color:var(--text);
+
+    font-family:Segoe UI,Tahoma,sans-serif;
+
+}
+
+.navbar{
+
+    height:65px;
+
+}
+
+.navbar-brand{
+
+    font-size:22px;
+
+    font-weight:700;
+
+}
+
+.card{
+
+    border:none;
+
+    border-radius:14px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transition:.25s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+}
+
+.card-body h6{
+
+    color:var(--muted);
+
+    font-weight:600;
+
+    margin-bottom:12px;
+
+}
+
+.card-body h1{
+
+    font-size:42px;
+
+    font-weight:700;
+
+    margin:0;
+
+}
+
+#map{
+
+    width:100%;
+
+    height:500px;
+
+    border-radius:12px;
+
+}
+
+.btn-outline-light{
+
+    border-radius:8px;
+
+}
+
+.container-fluid{
+
+    padding:25px;
+
+}

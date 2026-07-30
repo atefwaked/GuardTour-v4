@@ -34,13 +34,18 @@ class BackupService:
 
         command = [
             "pg_dump",
-            "-h", os.getenv("DB_HOST"),
-            "-U", os.getenv("DB_USER"),
-            "-d", os.getenv("DB_NAME"),
+            "-h",
+            os.getenv("DB_HOST"),
+            "-U",
+            os.getenv("DB_USER"),
+            "-d",
+            os.getenv("DB_NAME"),
             "--clean",
             "--if-exists",
-            "-F", "p",
-            "-f", filepath,
+            "-F",
+            "p",
+            "-f",
+            filepath,
         ]
 
         subprocess.run(

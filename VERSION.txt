@@ -1,0 +1,21 @@
+GuardTour Enterprise
+Version : v4
+Release : 2026-07-29
+Status  : Stable
+
+Features:
+- Dashboard Redesign
+- KPI Cards
+- Live Patrols
+- Live Map
+- System Status
+- Patrol Trend Chart
+- Dashboard Analytics
+- WebSocket Live Updates
+
+Next Sprint:
+- Alert Center
+- Live GPS Tracking
+- Notifications
+- Patrol Status Chart
+- PDF Reports
