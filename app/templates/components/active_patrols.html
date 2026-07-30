@@ -1,10 +1,49 @@
+<div class="card">
 
-        <div class="col-xl-4">
+    <div class="card-header">
+        Active Patrols
+    </div>
 
-            <div class="card">
+    <div class="card-body">
 
-                <div class="card-header">
-                    Active Patrols
+        {% if dashboard_runs %}
+
+            {% for item in dashboard_runs %}
+
+                <div class="border-bottom py-3">
+
+                    <strong>
+                        {{ item.run.guard.full_name if item.run.guard else "Unknown Guard" }}
+                    </strong>
+
+                    <div class="small text-muted mt-1">
+                        {{ item.completed }} / {{ item.total }} Checkpoints
+                    </div>
+
+                    <div class="progress mt-2" style="height:8px;">
+                        <div class="progress-bar"
+                             style="width: {{ (item.completed * 100 / item.total)|round if item.total else 0 }}%">
+                        </div>
+                    </div>
+
+                    {% if item.next %}
+                        <small class="text-muted">
+                            Next: {{ item.next.checkpoint.checkpoint_name }}
+                        </small>
+                    {% endif %}
+
                 </div>
 
-                <div class="card-body">
+            {% endfor %}
+
+        {% else %}
+
+            <p class="text-muted mb-0">
+                No active patrols
+            </p>
+
+        {% endif %}
+
+    </div>
+
+</div>
