@@ -216,7 +216,6 @@ def edit_guard(
     finally:
         db.close()
 
-
 @router.post("/{guard_id}/delete")
 def delete_guard(
     request: Request,
@@ -237,17 +236,17 @@ def delete_guard(
         if not guard:
             raise HTTPException(status_code=404)
 
-        deleted = GuardService.delete(db, guard)
+        success, message = GuardService.delete(db, guard)
 
-        if not deleted:
+        if not success:
 
             return RedirectResponse(
-                "/guards?error=assigned",
+                f"/guards?error={message}",
                 status_code=303,
             )
 
         return RedirectResponse(
-            "/guards",
+            f"/guards?success={message}",
             status_code=303,
         )
 

@@ -1,17 +1,15 @@
 {% extends "layout/base.html" %}
 
 {% block content %}
+{% if request.query_params.get("error") %}
 
-{% if request.query_params.get("error") == "assigned" %}
+<div class="alert alert-danger alert-dismissible fade show">
 
-<div class="alert alert-warning alert-dismissible fade show">
+    <i class="fa-solid fa-circle-xmark"></i>
 
-    <i class="fa-solid fa-triangle-exclamation"></i>
+    <strong>Error!</strong>
 
-    <strong>Warning!</strong>
-
-    This guard cannot be deleted because it has patrol history.
-    Please disable the guard instead.
+    {{ request.query_params.get("error") }}
 
     <button class="btn-close" data-bs-dismiss="alert"></button>
 
@@ -19,6 +17,21 @@
 
 {% endif %}
 
+{% if request.query_params.get("success") %}
+
+<div class="alert alert-success alert-dismissible fade show">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    <strong>Success!</strong>
+
+    {{ request.query_params.get("success") }}
+
+    <button class="btn-close" data-bs-dismiss="alert"></button>
+
+</div>
+
+{% endif %}
 <div class="d-flex justify-content-between align-items-center mb-4">
 
     <div>

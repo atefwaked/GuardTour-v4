@@ -3,6 +3,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from models.guard import Guard
+from models.patrol_run import PatrolRun
 
 
 class GuardService:
@@ -33,36 +34,40 @@ class GuardService:
     @staticmethod
     def create(db: Session, data: dict):
         guard = Guard(**data)
-
         db.add(guard)
         db.commit()
         db.refresh(guard)
-
         return guard
 
     @staticmethod
     def update(db: Session, guard: Guard, data: dict):
-
         for key, value in data.items():
             setattr(guard, key, value)
 
         db.commit()
         db.refresh(guard)
-
         return guard
 
     @staticmethod
     def delete(db: Session, guard: Guard):
 
-        try:
+        running_patrol = (
+            db.query(PatrolRun)
+            .filter(
+                PatrolRun.guard_id == guard.id,
+                PatrolRun.status == "Running",
+            )
+            .first()
+        )
 
+        if running_patrol:
+            return False, "This guard has an active patrol."
+
+        try:
             db.delete(guard)
             db.commit()
-
-            return True
+            return True, "Guard deleted successfully."
 
         except IntegrityError:
-
             db.rollback()
-
-            return False
+            return False, "This guard is linked to other records."

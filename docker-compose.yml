@@ -37,6 +37,6 @@ services:
       - "5439:5432"
 
     volumes:
-      - ./postgres:/var/lib/postgresql/data
+      - /home/ksa-it/GuardTour_Data/postgres:/var/lib/postgresql/data
 
     restart: unless-stopped
