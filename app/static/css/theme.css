@@ -28,7 +28,7 @@
     --border: #E5E7EB;
 
     /* Radius */
-    --radius: 18px;
+    --radius: 10px;
 
     /* Shadows */
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, .05);
@@ -79,7 +79,7 @@ a {
 
     top: 0;
 
-    width: 260px;
+    width: 220px;
 
     height: 100vh;
 
@@ -94,7 +94,7 @@ a {
 
 .logo {
 
-    height: 76px;
+    height: 60px;
 
     display: flex;
 
@@ -106,7 +106,7 @@ a {
 
     color: #fff;
 
-    font-size: 24px;
+    font-size: 20px;
 
     font-weight: 700;
 
@@ -117,7 +117,7 @@ a {
 
     color: #60A5FA;
 
-    font-size: 28px;
+    font-size: 22px;
 }
 
 .sidebar hr {
@@ -133,26 +133,26 @@ a {
 
     align-items: center;
 
-    gap: 14px;
+    gap: 10px;
 
-    padding: 13px 18px;
+    padding: 10px 14px;
 
-    margin: 6px 12px;
+    margin: 4px 10px;
 
     color: #D1D5DB;
 
-    border-radius: 14px;
+    border-radius: 10px;
 
     transition: var(--transition);
 }
 
 .sidebar a i {
 
-    width: 24px;
+    width: 20px;
 
     text-align: center;
 
-    font-size: 17px;
+    font-size: 15px;
 }
 
 .sidebar a:hover {
@@ -183,14 +183,14 @@ a {
 
 .main-wrapper {
 
-    margin-left: 260px;
+    margin-left: 220px;
 
     min-height: 100vh;
 }
 
 .topbar {
 
-    height: 72px;
+    height: 60px;
 
     background: #fff;
 
@@ -200,7 +200,7 @@ a {
 
     justify-content: space-between;
 
-    padding: 0 30px;
+    padding: 0 18px;
 
     border-bottom: 1px solid var(--border);
 
@@ -392,7 +392,7 @@ a {
 
 .btn {
 
-    border-radius: 12px;
+    border-radius: 10px;
 
     transition: var(--transition);
 }
@@ -454,252 +454,18 @@ a {
         margin-left: 80px;
     }
 }
+#menuToggle{
 
-/* ================================
-   Enterprise Layout
-================================ */
+    width:40px;
 
-body {
-    background: #f4f7fb;
-}
+    height:40px;
 
-.main-wrapper {
-    margin-left: 260px;
-    min-height: 100vh;
-    transition: .3s;
-}
+    border-radius:10px;
 
-.content-wrapper {
-    padding: 25px;
-}
+    display:flex;
 
-.page-title {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1e293b;
-}
+    align-items:center;
 
-.page-subtitle {
-    color: #64748b;
-    margin-bottom: 25px;
-}
+    justify-content:center;
 
-.card {
-    border: none;
-    border-radius: 18px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
-    transition: .25s;
-}
-
-.card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 20px 35px rgba(0, 0, 0, .10);
-}
-
-.card-header {
-    background: white;
-    border-bottom: 1px solid #edf2f7;
-    font-weight: 600;
-}
-
-.table thead {
-    background: #f8fafc;
-}
-
-.table th {
-    border: none;
-}
-
-.table td {
-    vertical-align: middle;
-}
-
-.btn {
-    border-radius: 12px;
-}
-
-.badge {
-    border-radius: 20px;
-    padding: .55rem .8rem;
-}
-
-.topbar {
-
-    height: 72px;
-
-    background: #fff;
-
-    display: flex;
-
-    align-items: center;
-
-    padding: 0 28px;
-
-    border-bottom: 1px solid #e5e7eb;
-
-    position: sticky;
-
-    top: 0;
-
-    z-index: 999;
-
-}
-
-.topbar .dropdown-toggle {
-
-    color: #1f2937;
-
-}
-
-.topbar img {
-
-    border: 2px solid #2563eb;
-
-}
-
-.topbar .badge {
-
-    font-size: .75rem;
-
-}
-
-/* KPI Cards */
-
-.kpi-card {
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.kpi-card .card-body {
-    padding: 22px;
-}
-
-.kpi-title {
-    color: #64748b;
-    font-size: 14px;
-    margin-bottom: 8px;
-}
-
-.kpi-value {
-    font-size: 34px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.kpi-change {
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.kpi-icon {
-    width: 62px;
-    height: 62px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 26px;
-}
-
-.quick-actions .btn {
-    border-radius: 12px;
-    min-width: 150px;
-}
-
-.timeline-item {
-
-    display: flex;
-
-    gap: 12px;
-
-    margin-bottom: 18px;
-
-    align-items: flex-start;
-
-}
-
-.dot {
-
-    width: 12px;
-
-    height: 12px;
-
-    border-radius: 50%;
-
-    margin-top: 6px;
-
-    flex-shrink: 0;
-
-}
-
-/* ===============================
-   Notification Panel
-================================= */
-
-.notification-panel {
-
-    position: fixed;
-
-    top: 72px;
-
-    right: -420px;
-
-    width: 380px;
-
-    height: calc(100vh - 72px);
-
-    background: #fff;
-
-    border-left: 1px solid #e5e7eb;
-
-    box-shadow: -10px 0 30px rgba(0, 0, 0, .15);
-
-    transition: right .25s ease;
-
-    z-index: 99999;
-
-    display: flex;
-
-    flex-direction: column;
-
-}
-
-.notification-panel.show {
-
-    right: 0;
-
-}
-
-.notification-list {
-
-    flex: 1;
-
-    overflow-y: auto;
-
-}
-
-.notification-item {
-    padding: 14px 16px;
-    border-bottom: 1px solid #f2f2f2;
-}
-
-.notification-item:last-child {
-    border-bottom: none;
-}
-
-.notification-item:hover {
-    background: #f8fafc;
-}
-
-@keyframes fadeDown {
-    from {
-        opacity: 0;
-        transform: translateY(-8px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
 }

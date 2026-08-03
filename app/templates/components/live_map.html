@@ -1,12 +1,46 @@
 <div class="card">
 
-    <div class="card-header">
-        <i class="fa-solid fa-map-location-dot me-2"></i>
-        Live Map
+    <div class="card-header d-flex justify-content-between align-items-center">
+
+        <div>
+            <i class="fa-solid fa-satellite text-primary me-2"></i>
+            <strong>Live Guard Tracking</strong>
+        </div>
+
+        <div class="d-flex gap-2">
+
+            <span class="badge bg-success">
+                {{ online_guards }} Online
+            </span>
+
+            <span class="badge bg-primary">
+                {{ dashboard_runs|length }} Patrol
+            </span>
+
+            <button
+                class="btn btn-sm btn-outline-secondary"
+                onclick="toggleMapFullscreen()">
+
+                <i class="fa-solid fa-expand"></i>
+
+            </button>
+
+            <button
+                class="btn btn-sm btn-outline-primary"
+                onclick="loadDashboard()">
+
+                <i class="fa-solid fa-rotate"></i>
+
+            </button>
+
+        </div>
+
     </div>
 
     <div class="card-body p-0">
+
         <div id="map"></div>
+
     </div>
 
 </div>

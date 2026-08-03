@@ -1,75 +1,148 @@
+<div class="kpi-grid">
 
-    <!-- KPI -->
-   <div class="row g-3 mb-4">
+    <!-- Total Guards -->
+    <div class="card kpi-card kpi-primary">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">TOTAL GUARDS</span>
+                <div class="kpi-icon bg-primary">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+            </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Total Guards</small>
-                <h2>{{ total_guards }}</h2>
+            <div class="kpi-value">{{ total_guards }}</div>
+
+            <div class="kpi-status text-success">
+                <i class="fa-solid fa-circle"></i>
+                Registered
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Active Guards</small>
-                <h2>{{ active_guards }}</h2>
+    <!-- Active Guards -->
+    <div class="card kpi-card kpi-success">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">ACTIVE GUARDS</span>
+                <div class="kpi-icon bg-success">
+                    <i class="fa-solid fa-user-check"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ active_guards }}</div>
+
+            <div class="kpi-status text-success">
+                <i class="fa-solid fa-arrow-trend-up"></i>
+                Online
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Running Patrols</small>
-                <h2>{{ running_patrols }}</h2>
+    <!-- Running Patrols -->
+    <div class="card kpi-card kpi-info">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">RUNNING</span>
+                <div class="kpi-icon bg-info">
+                    <i class="fa-solid fa-person-running"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ running_patrols }}</div>
+
+            <div class="kpi-status text-info">
+                <i class="fa-solid fa-person-running"></i>
+                Live
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Completed Today</small>
-                <h2>{{ completed_today }}</h2>
+    <!-- Completed -->
+    <div class="card kpi-card kpi-success">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">COMPLETED</span>
+                <div class="kpi-icon bg-success">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ completed_today }}</div>
+
+            <div class="kpi-status text-success">
+                Finished
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Checkpoints</small>
-                <h2>{{ total_checkpoints }}</h2>
+    <!-- Checkpoints -->
+    <div class="card kpi-card kpi-secondary">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">CHECKPOINTS</span>
+                <div class="kpi-icon bg-secondary">
+                    <i class="fa-solid fa-location-dot"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ total_checkpoints }}</div>
+
+            <div class="kpi-status">
+                Patrol Points
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Companies</small>
-                <h2>{{ total_companies }}</h2>
+    <!-- Companies -->
+    <div class="card kpi-card kpi-dark">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">COMPANIES</span>
+                <div class="kpi-icon bg-dark">
+                    <i class="fa-solid fa-building"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ total_companies }}</div>
+
+            <div class="kpi-status text-primary">
+                Customers
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Online Devices</small>
-                <h2>{{ online_devices }}</h2>
+    <!-- Devices -->
+    <div class="card kpi-card kpi-warning">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">DEVICES</span>
+                <div class="kpi-icon bg-warning">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ online_devices }}</div>
+
+            <div class="kpi-status text-success">
+                Connected
             </div>
         </div>
     </div>
 
-    <div class="col-xl-3 col-lg-4 col-md-6">
-        <div class="card kpi-card">
-            <div class="card-body">
-                <small>Low Battery</small>
-                <h2>{{ low_battery }}</h2>
+    <!-- Battery -->
+    <div class="card kpi-card kpi-danger">
+        <div class="card-body">
+            <div class="kpi-top">
+                <span class="kpi-title">LOW BATTERY</span>
+                <div class="kpi-icon bg-danger">
+                    <i class="fa-solid fa-battery-quarter"></i>
+                </div>
+            </div>
+
+            <div class="kpi-value">{{ low_battery }}</div>
+
+            <div class="kpi-status text-danger">
+                Low Battery
             </div>
         </div>
     </div>

@@ -191,7 +191,7 @@ function renderGuardDetails(device) {
             document.getElementById("totalGuards").textContent = total;
 
             document.getElementById("onlineGuards").textContent = online;
-
+document.getElementById("onlineCountBadge").textContent = online;
             document.getElementById("offlineGuards").textContent = offline;
 
             document.getElementById("lowBattery").textContent = lowBattery;
@@ -293,22 +293,31 @@ if (old !== hash) {
                 </div>
             `;
 }
-                row.onclick = () => {
-                    renderGuardDetails(device);
-                    if (device.latitude == null || device.longitude == null)
-                        return;
-                    map.setView(
-    [device.latitude, device.longitude],
-    map.getZoom(),
-    { animate: false }
-);
+               row.onclick = () => {
 
-                    if (markers[device.device_code]) {
-                        markers[device.device_code].openPopup();
-                    }
-               
-                };
+    document
+        .querySelectorAll(".list-group-item")
+        .forEach(i => i.classList.remove("active"));
 
+    row.classList.add("active");
+
+    renderGuardDetails(device);
+
+    if (device.latitude != null && device.longitude != null) {
+
+        map.flyTo(
+            [device.latitude, device.longitude],
+            18,
+            {
+                duration: 0.8
+            }
+        );
+
+    }
+
+    markers[device.device_code]?.openPopup();
+
+};
 
                 if (device.latitude == null || device.longitude == null)
                     return;
@@ -435,7 +444,9 @@ animations[device.device_code] =
 marker.off("click");
 
 marker.on("click", () => {
-    renderGuardDetails(device);
+
+    guardCards[device.device_code]?.click();
+
 });
 } else {
 
@@ -499,6 +510,15 @@ if (trails[code]) {
 }
 
     }
+
+}
+       if (
+    firstLoad &&
+    data.devices.length > 0 &&
+    !selectedGuard
+) {
+
+    guardCards[data.devices[0].device_code]?.click();
 
 }
             if (firstLoad) {

@@ -7,20 +7,99 @@
     <div class="row mb-4">
 
         <div class="col">
+<div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
 
-            <h2>
+    <div>
 
-                <i class="fa-solid fa-gauge-high text-primary"></i>
+        <h2 class="fw-bold mb-1">
+            <i class="fa-solid fa-shield-halved text-primary me-2"></i>
+            Security Operations Center
+        </h2>
 
-                Dashboard
+        <div class="text-muted">
+            Enterprise Guard Monitoring Dashboard
+        </div>
 
-            </h2>
+    </div>
 
-            <p class="text-muted">
+    <div class="text-end">
 
-                GuardTour Enterprise Live Operations
+        <div class="mb-2">
 
-            </p>
+            <span class="badge bg-success me-2">
+                <i class="fa-solid fa-circle"></i>
+                System Online
+            </span>
+
+            <span class="badge bg-primary">
+                Version 4.0
+            </span>
+
+        </div>
+
+        <small class="text-muted">
+
+            Last Update :
+            <span id="lastUpdate">--:--</span>
+
+        </small>
+
+    </div>
+
+</div>
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <div class="row g-3">
+
+            <div class="col-lg-2 col-md-4">
+                <a href="/patrol-runs" class="btn btn-primary w-100 py-3">
+                    <i class="fa-solid fa-play fa-lg mb-2 d-block"></i>
+                    New Patrol
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <a href="/guards" class="btn btn-outline-primary w-100 py-3">
+                    <i class="fa-solid fa-user-plus fa-lg mb-2 d-block"></i>
+                    Add Guard
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <a href="/devices" class="btn btn-outline-success w-100 py-3">
+                    <i class="fa-solid fa-mobile-screen-button fa-lg mb-2 d-block"></i>
+                    Devices
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <a href="/checkpoints" class="btn btn-outline-warning w-100 py-3">
+                    <i class="fa-solid fa-location-dot fa-lg mb-2 d-block"></i>
+                    Checkpoints
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <a href="/live-tracking" class="btn btn-outline-info w-100 py-3">
+                    <i class="fa-solid fa-satellite fa-lg mb-2 d-block"></i>
+                    Live Tracking
+                </a>
+            </div>
+
+            <div class="col-lg-2 col-md-4">
+                <button onclick="loadDashboard()" class="btn btn-outline-dark w-100 py-3">
+                    <i class="fa-solid fa-rotate fa-lg mb-2 d-block"></i>
+                    Refresh
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
             <div class="row mb-4">
 
                 <div class="col">

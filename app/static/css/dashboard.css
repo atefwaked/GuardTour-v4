@@ -1,13 +1,968 @@
-/* ==========================
-   Dashboard
-========================== */
+/* ==========================================================
+   GuardTour Enterprise Dashboard v6
+   Enterprise Edition
+========================================================== */
 
-#map {
-    width: 100%;
-    height: 500px;
-    min-height: 500px;
+/* ==========================================================
+   RESET
+========================================================== */
+
+*,
+*::before,
+*::after{
+    box-sizing:border-box;
 }
 
-.card {
-    border-radius: 12px;
+body{
+
+    margin:0;
+
+    background:#f4f7fb;
+
+    color:#1f2937;
+
+    font-family:Inter,"Noto Sans",sans-serif;
+
+    -webkit-font-smoothing:antialiased;
+
+    text-rendering:optimizeLegibility;
+
 }
+
+img,
+svg{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+/* ==========================================================
+   DASHBOARD LAYOUT
+========================================================== */
+
+.dashboard-v2{
+
+    padding:12px;
+
+}
+
+.dashboard-v2>.card:first-child{
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+}
+
+.dashboard-v2>.card:first-child .card-body{
+
+    padding:10px 16px;
+
+}
+
+/* ==========================================================
+   CARDS
+========================================================== */
+
+.card{
+
+    background:#fff;
+
+    overflow:hidden;
+
+    border:1px solid #edf1f7;
+
+    border-radius:12px;
+
+    box-shadow:0 2px 8px rgba(16,24,40,.05);
+
+    transition:
+
+        transform .22s ease,
+
+        box-shadow .22s ease,
+
+        border-color .22s ease;
+
+}
+
+.card:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#dbe4f0;
+
+    box-shadow:0 8px 20px rgba(16,24,40,.08);
+
+}
+
+.card-header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    min-height:52px;
+
+    padding:10px 16px;
+
+    background:#fff;
+
+    border-bottom:1px solid #edf1f5;
+
+    font-size:14px;
+
+    font-weight:600;
+
+}
+
+.card-header strong{
+
+    font-size:14px;
+
+}
+
+.card-header i{
+
+    font-size:15px;
+
+}
+
+/* ==========================================================
+   QUICK ACTION BUTTONS
+========================================================== */
+
+.quick-btn{
+
+    height:40px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:4px;
+
+    padding:4px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:12px;
+
+    font-weight:600;
+
+    line-height:1.1;
+
+    transition:all .25s ease;
+
+}
+
+.quick-btn:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#0d6efd;
+
+    box-shadow:0 8px 18px rgba(13,110,253,.18);
+
+}
+
+.quick-btn i{
+
+    font-size:14px;
+
+    transition:.25s;
+
+}
+
+.quick-btn:hover i{
+
+    transform:scale(1.15);
+
+}
+
+.quick-btn span{
+
+    line-height:1.1;
+
+}
+
+/* ==========================================================
+   BUTTONS
+========================================================== */
+
+.btn{
+
+    border-radius:8px;
+
+    transition:all .18s ease;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-1px);
+
+    box-shadow:0 3px 8px rgba(0,0,0,.08);
+
+}
+
+.dashboard-v2 .btn{
+
+    min-height:54px;
+
+    padding:6px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:4px;
+
+    font-size:.9rem;
+
+    font-weight:600;
+
+}
+
+.dashboard-v2 .btn i{
+
+    margin:0;
+
+    font-size:18px;
+
+}
+
+/* ==========================================================
+   GRID HELPERS
+========================================================== */
+
+.row.g-4{
+
+    --bs-gutter-x:1rem;
+
+    --bs-gutter-y:1rem;
+
+}
+
+.row.g-3{
+
+    --bs-gutter-x:.75rem;
+
+    --bs-gutter-y:.75rem;
+
+}
+
+.mb-4{
+
+    margin-bottom:1rem!important;
+
+}
+
+.mt-4{
+
+    margin-top:1rem!important;
+
+}
+/* ==========================================================
+   KPI CARDS
+========================================================== */
+
+.kpi-card{
+
+    overflow:hidden;
+
+    border-radius:12px;
+
+}
+
+.kpi-card::before{
+
+    content:"";
+
+    display:block;
+
+    height:4px;
+
+}
+
+.kpi-primary::before{background:#0d6efd;}
+.kpi-success::before{background:#198754;}
+.kpi-info::before{background:#0dcaf0;}
+.kpi-warning::before{background:#ffc107;}
+.kpi-danger::before{background:#dc3545;}
+.kpi-dark::before{background:#212529;}
+.kpi-secondary::before{background:#6c757d;}
+
+.kpi-card .card-body{
+
+    padding:8px 10px;
+
+    min-height:68px;
+
+}
+
+.kpi-top{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    margin-bottom:6px;
+
+}
+
+.kpi-title{
+
+    font-size:10px;
+
+    font-weight:600;
+
+    color:#6b7280;
+
+    letter-spacing:.4px;
+
+    text-transform:uppercase;
+
+}
+
+.kpi-value{
+
+    margin:0;
+
+    font-size:24px;
+
+    font-weight:700;
+
+    line-height:1.1;
+
+    color:#111827;
+
+}
+
+.kpi-status{
+
+    font-size:11px;
+
+    color:#6b7280;
+
+}
+
+.kpi-status i{
+
+    margin-right:4px;
+
+}
+
+.kpi-icon{
+
+    width:34px;
+
+    height:34px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    color:#fff;
+
+    font-size:14px;
+
+    transition:transform .22s ease;
+
+}
+
+.kpi-card:hover .kpi-icon{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================================
+   KPI GRID
+========================================================== */
+
+.kpi-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(8,minmax(0,1fr));
+
+    gap:12px;
+
+    margin-bottom:18px;
+
+}
+
+.kpi-grid .card{
+
+    margin:0;
+
+}
+
+.kpi-grid .card-body{
+
+    padding:8px;
+
+}
+
+/* ==========================================================
+   LIVE MAP
+========================================================== */
+
+#map{
+
+    width:100%;
+
+    height:560px;
+
+    min-height:560px;
+
+    background:#eef3f8;
+
+    border-radius:0 0 12px 12px;
+
+    touch-action:pan-x pan-y;
+
+    cursor:grab;
+
+}
+
+#map:active{
+
+    cursor:grabbing;
+
+}
+
+/* ==========================================================
+   MAP TOOLBAR
+========================================================== */
+
+.map-tools{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+}
+
+.map-tools .btn{
+
+    width:38px;
+
+    height:38px;
+
+    min-height:38px;
+
+    padding:0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+.map-tools .btn i{
+
+    font-size:15px;
+
+}
+
+/* ==========================================================
+   LIVE CLOCK
+========================================================== */
+
+#liveClock{
+
+    min-width:180px;
+
+    text-align:right;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    color:#6b7280;
+
+}
+
+/* ==========================================================
+   LEAFLET
+========================================================== */
+
+.leaflet-control-attribution{
+
+    font-size:10px;
+
+    opacity:.7;
+
+}
+
+.leaflet-control-attribution a{
+
+    text-decoration:none;
+
+}
+/* ==========================================================
+   ACTIVE PATROLS
+========================================================== */
+
+#guardsList,
+#guardDetails{
+
+    height:420px;
+
+    overflow-y:auto;
+
+}
+
+/* ==========================================================
+   PATROL CARD
+========================================================== */
+
+.patrol-card{
+
+    background:#fff;
+
+    border:1px solid #e5e7eb;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    margin-bottom:12px;
+
+    cursor:pointer;
+
+    transition:all .22s ease;
+
+}
+
+.patrol-card:last-child{
+
+    margin-bottom:0;
+
+}
+
+.patrol-card:hover{
+
+    transform:translateY(-2px);
+
+    border-color:#d6e4ff;
+
+    box-shadow:0 10px 22px rgba(0,0,0,.08);
+
+}
+
+.guard-avatar{
+
+    width:42px;
+
+    height:42px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    flex-shrink:0;
+
+    color:#fff;
+
+    background:#0d6efd;
+
+    font-size:18px;
+
+    transition:.25s;
+
+}
+
+.patrol-card:hover .guard-avatar{
+
+    transform:scale(1.08);
+
+}
+
+/* ==========================================================
+   ACTIVE STATUS
+========================================================== */
+
+.active-status{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:6px;
+
+    color:#16a34a;
+
+    font-weight:600;
+
+    font-size:13px;
+
+}
+
+.active-status::before{
+
+    content:"";
+
+    width:8px;
+
+    height:8px;
+
+    border-radius:50%;
+
+    background:#22c55e;
+
+}
+
+/* ==========================================================
+   PROGRESS
+========================================================== */
+
+.progress{
+
+    height:8px;
+
+    overflow:hidden;
+
+    border-radius:20px;
+
+    background:#edf2f7;
+
+}
+
+.progress-bar{
+
+    border-radius:20px;
+
+    transition:width .4s ease;
+
+}
+
+/* ==========================================================
+   ALERT CENTER
+========================================================== */
+
+.alert-item{
+
+    padding:12px;
+
+    border-bottom:1px solid #edf2f7;
+
+    cursor:pointer;
+
+    transition:all .2s ease;
+
+}
+
+.alert-item:last-child{
+
+    border-bottom:none;
+
+}
+
+.alert-item:hover{
+
+    background:#f8fbff;
+
+    border-left:4px solid #dc3545;
+
+    padding-left:16px;
+
+}
+
+.alert-item .fw-semibold{
+
+    font-size:14px;
+
+}
+
+.alert-item small{
+
+    display:block;
+
+    margin-top:4px;
+
+    color:#6b7280;
+
+}
+
+/* ==========================================================
+   LIST ITEMS
+========================================================== */
+
+.list-group-item{
+
+    border:0;
+
+    border-bottom:1px solid #edf2f7;
+
+    padding:12px 14px;
+
+    transition:.2s;
+
+}
+
+.list-group-item:hover{
+
+    background:#f8fbff;
+
+}
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width:1700px){
+
+    .kpi-grid{
+
+        grid-template-columns:repeat(6,minmax(0,1fr));
+
+    }
+
+}
+
+@media (max-width:1400px){
+
+    .kpi-grid{
+
+        grid-template-columns:repeat(4,minmax(0,1fr));
+
+    }
+
+    #map{
+
+        height:450px;
+
+        min-height:450px;
+
+    }
+
+    #guardsList,
+    #guardDetails{
+
+        height:450px;
+
+    }
+
+}
+
+@media (max-width:992px){
+
+    .kpi-grid{
+
+        grid-template-columns:repeat(2,minmax(0,1fr));
+
+    }
+
+    #map{
+
+        height:340px;
+
+        min-height:340px;
+
+    }
+
+    #guardsList,
+    #guardDetails{
+
+        height:340px;
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    .dashboard-v2{
+
+        padding:8px;
+
+    }
+
+    .dashboard-header{
+
+        flex-direction:column;
+
+        align-items:flex-start;
+
+        gap:10px;
+
+    }
+
+    .quick-btn{
+
+        min-height:58px;
+
+    }
+
+    #map{
+
+        height:280px;
+
+        min-height:280px;
+
+    }
+
+    #guardsList,
+    #guardDetails{
+
+        height:280px;
+
+    }
+
+}
+
+@media (max-width:576px){
+
+    .kpi-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:7px;
+
+    height:7px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#f3f5f8;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#c7cfda;
+
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#9ea7b3;
+
+}
+
+/* ==========================================================
+   UTILITIES
+========================================================== */
+
+.text-xs{
+
+    font-size:11px;
+
+}
+
+.shadow-soft{
+
+    box-shadow:0 4px 14px rgba(15,23,42,.06);
+
+}
+
+.border-soft{
+
+    border:1px solid #edf1f7;
+
+}
+
+.rounded-xl{
+
+    border-radius:12px;
+
+}
+
+/* ==========================================================
+   CARD EQUAL HEIGHT
+========================================================== */
+
+.row.g-4>.col-lg-6,
+.row.g-4>.col-xl-3,
+.row.g-4>.col-xl-8,
+.row.g-4>.col-xl-9{
+
+    display:flex;
+
+}
+
+.row.g-4>.col-lg-6>.card,
+.row.g-4>.col-xl-3>.card,
+.row.g-4>.col-xl-8>.card,
+.row.g-4>.col-xl-9>.card{
+
+    width:100%;
+
+}
+
+/* ==========================================================
+   SMOOTH ANIMATIONS
+========================================================== */
+
+.fade-in{
+
+    animation:fadeIn .35s ease;
+
+}
+
+@keyframes fadeIn{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* ==========================================================
+   END OF FILE
+========================================================== */

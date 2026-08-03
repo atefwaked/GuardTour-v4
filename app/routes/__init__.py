@@ -16,6 +16,8 @@ from .patrol_templates import router as patrol_templates_router
 from .reports import router as reports_router
 from .settings import router as settings_router
 from .users import router as users_router
+from .patrol_replay_api import router as patrol_replay_api_router
+
 
 routers = [
     auth_router,
@@ -36,4 +38,5 @@ routers = [
     about_router,
     alerts_router,
     users_router,
+    patrol_replay_api_router,
 ]

@@ -2,120 +2,239 @@
 
 {% block content %}
 
-<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
 
-<div class="container-fluid">
+<div class="container-fluid py-3">
 
-    <div class="row mb-3">
-        <div class="col">
-            <h2>
-                <i class="fa-solid fa-map-location-dot text-primary"></i>
-                Live Tracking
-            </h2>
-            <p class="text-muted">
-                Real-Time Guard Tracking
-            </p>
+    <!-- Header -->
+    <div class="card shadow-sm border-0 mb-3">
+
+        <div class="card-body d-flex justify-content-between align-items-center">
+
+            <div>
+
+                <h2 class="fw-bold mb-1">
+                    <i class="fa-solid fa-map-location-dot text-primary"></i>
+                    Live Tracking
+                </h2>
+
+                <small class="text-muted">
+                    Real-Time Guard Monitoring Center
+                </small>
+
+            </div>
+
+            <div class="d-flex gap-2">
+
+                <span class="badge bg-success px-3 py-2">
+                    System Online
+                </span>
+
+                <button class="btn btn-outline-primary">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                    Center Map
+                </button>
+
+                <button class="btn btn-primary" onclick="location.reload()">
+                    <i class="fa-solid fa-rotate"></i>
+                    Refresh
+                </button>
+
+            </div>
+
         </div>
+
     </div>
-    <div class="row mb-3">
+
+    <!-- KPI -->
+
+    <div class="row g-3 mb-3">
 
         <div class="col-md-3">
-            <div class="card shadow-sm text-center">
+
+            <div class="card border-0 shadow-sm text-center">
+
                 <div class="card-body">
-                    <h6>Total Guards</h6>
+
+                    <small>Total Guards</small>
+
                     <h2 id="totalGuards">0</h2>
+
                 </div>
+
             </div>
+
         </div>
 
         <div class="col-md-3">
-            <div class="card shadow-sm text-center">
+
+            <div class="card border-0 shadow-sm text-center">
+
                 <div class="card-body">
-                    <h6>Online</h6>
-                    <h2 class="text-success" id="onlineGuards">0</h2>
+
+                    <small class="text-success">Online</small>
+
+                    <h2 id="onlineGuards"
+                        class="text-success">
+                        0
+                    </h2>
+
                 </div>
+
             </div>
+
         </div>
 
         <div class="col-md-3">
-            <div class="card shadow-sm text-center">
+
+            <div class="card border-0 shadow-sm text-center">
+
                 <div class="card-body">
-                    <h6>Offline</h6>
-                    <h2 class="text-danger" id="offlineGuards">0</h2>
+
+                    <small class="text-danger">Offline</small>
+
+                    <h2 id="offlineGuards"
+                        class="text-danger">
+                        0
+                    </h2>
+
                 </div>
+
             </div>
+
         </div>
 
         <div class="col-md-3">
-            <div class="card shadow-sm text-center">
+
+            <div class="card border-0 shadow-sm text-center">
+
                 <div class="card-body">
-                    <h6>Low Battery</h6>
-                    <h2 class="text-warning" id="lowBattery">0</h2>
+
+                    <small class="text-warning">
+                        Low Battery
+                    </small>
+
+                    <h2 id="lowBattery"
+                        class="text-warning">
+                        0
+                    </h2>
+
                 </div>
+
             </div>
+
         </div>
 
     </div>
-    <div class="row">
 
-        <div class="col-lg-3">
-
-            <div class="card shadow-sm">
-
-                <div class="card-header">
-                    <b>Live Guards</b>
-                </div>
-                <div class="card-body pb-2">
-                    <input type="text" id="searchGuard" class="form-control" placeholder="Search Guard or Device...">
-                </div>
-                <div id="guardsList" class="list-group list-group-flush" style="height:700px;overflow:auto;">
-                </div>
-
-            </div>
-
-        </div>
-<div class="col-lg-9">
+    <!-- Main Layout -->
 
     <div class="row g-3">
 
-        <!-- Map -->
-        <div class="col-lg-8">
+        <!-- Guards -->
 
-            <div class="card shadow-sm">
+        <div class="col-xl-3">
 
-                <div class="card-body p-0">
-
-                    <div id="map" style="height:700px;"></div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <!-- Guard Details -->
-        <div class="col-lg-4">
-
-            <div class="card shadow-sm h-100">
+            <div class="card border-0 shadow-sm">
 
                 <div class="card-header">
+
                     <strong>
-                        <i class="fa-solid fa-user-shield"></i>
-                        Guard Details
+
+                        <i class="fa-solid fa-users"></i>
+
+                        Live Guards
+
                     </strong>
-                </div>
-
-                <div class="card-body" id="guardDetails">
-
-                    <div class="text-center text-muted mt-5">
-
-                        <i class="fa-solid fa-user-large fa-3x mb-3"></i>
-
-                        <p>Select a guard from the list.</p>
-
-                    </div>
 
                 </div>
+
+                <div class="card-body">
+
+                    <input
+
+                        id="searchGuard"
+
+                        class="form-control"
+
+                        placeholder="Search Guard..."
+
+                    >
+
+                </div>
+              <div
+    id="guardsList"
+    class="list-group list-group-flush">
+</div>
+            </div>
+
+        </div>
+
+        <!-- MAP -->
+
+        <div class="col-xl-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-header d-flex justify-content-between align-items-center">
+
+                    <strong>
+
+                        <i class="fa-solid fa-map"></i>
+
+                        Live Map
+
+                    </strong>
+                 <div class="d-flex gap-2">
+
+    <span class="badge bg-success">
+        GPS OK
+    </span>
+
+    <span class="badge bg-primary">
+        LIVE
+    </span>
+
+    <span class="badge bg-dark">
+        Online:
+        <span id="onlineCountBadge">0</span>
+    </span>
+
+    <span class="badge bg-warning text-dark">
+        Refresh 2s
+    </span>
+
+</div>
+                </div>
+
+                <div id="map"
+                     style="height:700px;"></div>
+
+            </div>
+
+        </div>
+
+       <!-- Guard Details -->
+<div class="col-xl-2 guard-sidebar">
+    <!-- Guard Details Card -->
+    <div class="card border-0 shadow-sm mb-3">
+
+        <div class="card-header">
+            <strong>
+                <i class="fa-solid fa-user-shield"></i>
+                Guard Details
+            </strong>
+        </div>
+
+        <div id="guardDetails" class="card-body">
+
+            <div class="text-center text-muted py-5">
+
+                <i class="fa-solid fa-user-large fa-4x mb-3"></i>
+
+                <h5>No Guard Selected</h5>
+
+                <p>Select a guard from the list.</p>
 
             </div>
 
@@ -123,11 +242,61 @@
 
     </div>
 
-</div>
+    <!-- Quick Actions -->
+    <div class="card border-0 shadow-sm">
+
+        <div class="card-header">
+            <strong>
+                <i class="fa-solid fa-bolt"></i>
+                Quick Actions
+            </strong>
+        </div>
+
+        <div class="card-body d-grid gap-2 quick-actions">
+
+            <button class="btn btn-primary">
+                <i class="fa-solid fa-location-crosshairs me-2"></i>
+                Follow Guard
+            </button>
+
+<a href="/patrol-replay" class="btn btn-success">
+
+    <i class="fa-solid fa-play me-2"></i>
+
+    Patrol Replay
+
+</a>               
+ <i class="fa-solid fa-play me-2"></i>
+                Patrol Replay
+            </button>
+
+            <button class="btn btn-outline-dark">
+                <i class="fa-solid fa-phone me-2"></i>
+                Call Guard
+            </button>
+
+            <button class="btn btn-outline-secondary">
+                <i class="fa-solid fa-comment me-2"></i>
+                Message
+            </button>
+
+            <button class="btn btn-outline-primary">
+                <i class="fa-solid fa-expand me-2"></i>
+                Full Screen
+            </button>
+
+        </div>
+
     </div>
 
-</div>
+</div> <!-- End col-xl-2 -->
+
+</div> <!-- End row -->
+
+</div> <!-- End container-fluid -->
 
 <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
 <script src="/static/js/live-tracking.js"></script>
+
 {% endblock %}
+     

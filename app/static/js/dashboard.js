@@ -81,3 +81,49 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 });
+function updateMapTime() {
+
+    const el = document.getElementById("mapLastUpdate");
+
+    if (!el) return;
+
+    const now = new Date();
+
+    el.innerHTML =
+        '<i class="fa-solid fa-clock me-1"></i>' +
+        now.toLocaleTimeString();
+
+}
+
+updateMapTime();
+
+setInterval(updateMapTime,1000);
+
+function toggleMapFullscreen() {
+
+    const map = document.getElementById("map");
+
+    if (!document.fullscreenElement) {
+
+        map.requestFullscreen();
+
+    } else {
+
+        document.exitFullscreen();
+
+    }
+
+}
+function updateClock(){
+
+    const now=new Date();
+
+    document.getElementById("clock").innerHTML=
+
+        now.toLocaleTimeString();
+
+}
+
+updateClock();
+
+setInterval(updateClock,1000);

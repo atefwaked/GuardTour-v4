@@ -1,93 +1,131 @@
 <div class="sidebar">
 
-    <!-- Logo -->
+    <!-- =========================
+         Logo
+    ========================== -->
     <div class="logo">
-        <i class="fa-solid fa-shield-halved"></i>
-        <span class="ms-2">GuardTour</span>
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+
+        <div class="logo-text">
+            <div class="logo-title">GuardTour</div>
+            <div class="logo-subtitle">Enterprise Security</div>
+        </div>
+
     </div>
 
-    <!-- Dashboard -->
-    <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">
-        <i class="fa-solid fa-gauge"></i>
-        <span>Dashboard</span>
-    </a>
+    <!-- =========================
+         Navigation
+    ========================== -->
+    <div class="sidebar-nav">
 
-    <!-- Live Tracking -->
-    <a href="/live-tracking" class="{% if request.url.path == '/live-tracking' %}active{% endif %}">
-        <i class="fa-solid fa-map-location-dot"></i>
-        <span>Live Tracking</span>
-    </a>
+        <!-- MAIN -->
+        <div class="menu-title">
+            MAIN
+        </div>
 
-    <!-- Alerts -->
-    <a href="/alerts" class="{% if request.url.path == '/alerts' %}active{% endif %}">
-        <i class="fa-solid fa-bell"></i>
-        <span>Alerts</span>
-    </a>
+        <a href="/" class="{% if request.url.path == '/' %}active{% endif %}">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Dashboard</span>
+        </a>
 
-    <hr>
+        <a href="/live-tracking" class="{% if request.url.path == '/live-tracking' %}active{% endif %}">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>Live Tracking</span>
+        </a>
 
-    <!-- Guards -->
-    <a href="/guards" class="{% if request.url.path == '/guards' %}active{% endif %}">
-        <i class="fa-solid fa-user-shield"></i>
-        <span>Guards</span>
-    </a>
+        <a href="/alerts" class="{% if request.url.path == '/alerts' %}active{% endif %}">
+            <i class="fa-solid fa-bell"></i>
+            <span>Alerts</span>
+        </a>
 
-    <!-- Companies -->
-    <a href="/companies" class="{% if request.url.path == '/companies' %}active{% endif %}">
-        <i class="fa-solid fa-building"></i>
-        <span>Companies</span>
-    </a>
+        <!-- OPERATIONS -->
+        <div class="menu-title">
+            OPERATIONS
+        </div>
 
-    <!-- Devices -->
-    <a href="/devices" class="{% if request.url.path == '/devices' %}active{% endif %}">
-        <i class="fa-solid fa-mobile-screen"></i>
-        <span>Devices</span>
-    </a>
+        <a href="/guards" class="{% if request.url.path == '/guards' %}active{% endif %}">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Guards</span>
+        </a>
 
-    <!-- Checkpoints -->
-    <a href="/checkpoints" class="{% if request.url.path == '/checkpoints' %}active{% endif %}">
-        <i class="fa-solid fa-location-dot"></i>
-        <span>Checkpoints</span>
-    </a>
+        <a href="/companies" class="{% if request.url.path == '/companies' %}active{% endif %}">
+            <i class="fa-solid fa-building"></i>
+            <span>Companies</span>
+        </a>
 
-    <!-- Patrol Templates -->
-    <a href="/patrol-templates" class="{% if request.url.path == '/patrol-templates' %}active{% endif %}">
-        <i class="fa-solid fa-route"></i>
-        <span>Patrol Templates</span>
-    </a>
+        <a href="/devices" class="{% if request.url.path == '/devices' %}active{% endif %}">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span>Devices</span>
+        </a>
 
-    <hr>
+        <a href="/checkpoints" class="{% if request.url.path == '/checkpoints' %}active{% endif %}">
+            <i class="fa-solid fa-location-dot"></i>
+            <span>Checkpoints</span>
+        </a>
 
-    <!-- Reports -->
-    <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}">
-        <i class="fa-solid fa-chart-column"></i>
-        <span>Reports</span>
-    </a>
+        <a href="/patrol-templates" class="{% if request.url.path == '/patrol-templates' %}active{% endif %}">
+            <i class="fa-solid fa-route"></i>
+            <span>Patrol Templates</span>
+        </a>
 
-    <!-- Audit Logs -->
-    <a href="/audit-logs" class="{% if request.url.path == '/audit-logs' %}active{% endif %}">
-        <i class="fa-solid fa-clock-rotate-left"></i>
-        <span>Audit Logs</span>
-    </a>
+        <!-- MANAGEMENT -->
+        <div class="menu-title">
+            MANAGEMENT
+        </div>
 
-    <hr>
+        <a href="/reports" class="{% if request.url.path == '/reports' %}active{% endif %}">
+            <i class="fa-solid fa-chart-column"></i>
+            <span>Reports</span>
+        </a>
 
-    <!-- Users -->
-    <a href="/users" class="{% if request.url.path == '/users' %}active{% endif %}">
-        <i class="fa-solid fa-users"></i>
-        <span>Users</span>
-    </a>
+        <a href="/audit-logs" class="{% if request.url.path == '/audit-logs' %}active{% endif %}">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>Audit Logs</span>
+        </a>
 
-    <!-- Settings -->
-    <a href="/settings" class="{% if request.url.path == '/settings' %}active{% endif %}">
-        <i class="fa-solid fa-gear"></i>
-        <span>Settings</span>
-    </a>
+        <!-- SYSTEM -->
+        <div class="menu-title">
+            SYSTEM
+        </div>
 
-    <!-- About -->
-    <a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}">
-        <i class="fa-solid fa-circle-info"></i>
-        <span>About</span>
-    </a>
+        <a href="/users" class="{% if request.url.path == '/users' %}active{% endif %}">
+            <i class="fa-solid fa-users"></i>
+            <span>Users</span>
+        </a>
+
+        <a href="/settings" class="{% if request.url.path == '/settings' %}active{% endif %}">
+            <i class="fa-solid fa-gear"></i>
+            <span>Settings</span>
+        </a>
+
+        <a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}">
+            <i class="fa-solid fa-circle-info"></i>
+            <span>About</span>
+        </a>
+
+    </div>
+
+    <!-- =========================
+         Footer
+    ========================== -->
+    <div class="sidebar-footer">
+
+        <div class="version">
+            v5.0 Enterprise
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            <span>System Online</span>
+        </div>
+
+        <div class="company-name">
+            GuardTour Enterprise
+        </div>
+
+    </div>
 
 </div>
